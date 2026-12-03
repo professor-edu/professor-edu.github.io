@@ -1890,6 +1890,7 @@
 /* ==========================================
    ESTADO DO JOGO
    ========================================== */
+	const STORAGE_KEY_HISTORICO = 'historico_missao_calendario_2ano';
 	let erradas = 0;
 	let desafioAtual = 0;
 	let totalDesafiosNivel = 5;
@@ -1928,6 +1929,25 @@
 			[array[i], array[j]] = [array[j], array[i]];
 		}
 		return array;
+	}
+	
+	function obterHistoricoNivel(idNivel) {
+		try {
+			const dados = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORICO)) || {};
+			return dados[idNivel] || [];
+		} catch (e) {
+			return [];
+		}
+	}
+
+	function guardarHistoricoNivel(idNivel, listaPerguntasUsadas) {
+		try {
+			const dados = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORICO)) || {};
+			dados[idNivel] = listaPerguntasUsadas;
+			localStorage.setItem(STORAGE_KEY_HISTORICO, JSON.stringify(dados));
+		} catch (e) {
+			console.warn("Não foi possível guardar o histórico.", e);
+		}
 	}
 	
 /* ==========================================
@@ -2081,29 +2101,50 @@ function animarMascote(estado) {
 	}
 	
 	function iniciarJogo(numQuestoes = 10, tituloNivel = "", idNivel = 1) {
-		erradas = 0;
-		desafioAtual = 0;
-		rondasParaDica = 0;
+			erradas = 0;
+			desafioAtual = 0;
+			rondasParaDica = 0;
 
-		nivelAtualId = idNivel;
-		nivelAtualTitulo = tituloNivel;
-		const nivelDados = CONFIG_JOGO.niveis.find(n => n.id === idNivel) || CONFIG_JOGO.niveis[0];
-		
-		totalDesafiosNivel = Math.min(numQuestoes, nivelDados.perguntas.length);
+			nivelAtualId = idNivel;
+			nivelAtualTitulo = tituloNivel;
+			const nivelDados = CONFIG_JOGO.niveis.find(n => n.id === idNivel) || CONFIG_JOGO.niveis[0];
+			
+			totalDesafiosNivel = Math.min(numQuestoes, nivelDados.perguntas.length);
 
-		const subtitulo = document.getElementById('subtitulo-header');
-		if (subtitulo && tituloNivel !== "") {
-			subtitulo.textContent = tituloNivel;
-		}
+			const subtitulo = document.getElementById('subtitulo-header');
+			if (subtitulo && tituloNivel !== "") {
+				subtitulo.textContent = tituloNivel;
+			}
 
-		rondasSorteadas = baralharArray(nivelDados.perguntas).slice(0, totalDesafiosNivel);
+			// --- LÓGICA ANTI-REPETIÇÃO ---
+			let perguntasJaUsadas = obterHistoricoNivel(idNivel);
+			
+			// Filtra usando o texto exato da pergunta como identificador
+			let perguntasDisponiveis = nivelDados.perguntas.filter(p => !perguntasJaUsadas.includes(p.pergunta));
 
-		limparConfetis();
-		atualizarPlacar();
-		atualizarBotaoDica();
-		mostrarEcra('ecra-jogo');
+			// Se sobrarem menos perguntas do que o tamanho da ronda, reinicia o ciclo deste nível
+			if (perguntasDisponiveis.length < totalDesafiosNivel) {
+				perguntasJaUsadas = [];
+				perguntasDisponiveis = [...nivelDados.perguntas];
+			}
 
-		carregarRonda();
+			rondasSorteadas = baralharArray(perguntasDisponiveis).slice(0, totalDesafiosNivel);
+
+			// Guarda as perguntas sorteadas agora para não se repetirem na 2.ª ronda
+			rondasSorteadas.forEach(p => {
+				if (!perguntasJaUsadas.includes(p.pergunta)) {
+					perguntasJaUsadas.push(p.pergunta);
+				}
+			});
+			guardarHistoricoNivel(idNivel, perguntasJaUsadas);
+			// -----------------------------
+
+			limparConfetis();
+			atualizarPlacar();
+			atualizarBotaoDica();
+			mostrarEcra('ecra-jogo');
+
+			carregarRonda();
 	}
 	
 	function atualizarPlacar() {
@@ -2282,6 +2323,22 @@ function simularErro(btn) {
 
 function finalizarJogo() {
 	document.getElementById('progress-fill').style.width = '100%';
+	
+	// Atualiza o subtítulo do botão "Jogar de Novo"
+	const subtituloJogarNovo = document.querySelector('.botoes-acao-container .btn-acao.primario .btn-subtitulo');
+	if (subtituloJogarNovo) {
+		const nivelDados = CONFIG_JOGO.niveis.find(n => n.id === nivelAtualId) || CONFIG_JOGO.niveis[0];
+		const jaUsadas = obterHistoricoNivel(nivelAtualId);
+		const restantesParaProxima = nivelDados.perguntas.length - jaUsadas.length;
+
+		if (restantesParaProxima >= totalDesafiosNivel) {
+			subtituloJogarNovo.textContent = "(questões diferentes)";
+			subtituloJogarNovo.style.display = "";
+		} else {
+			subtituloJogarNovo.style.display = "none";
+		}
+	}
+
 	setTimeout(() => {
 		mostrarEcra('ecra-fim');
 		document.getElementById('final-erros').textContent = erradas;
@@ -2289,7 +2346,6 @@ function finalizarJogo() {
 		dispararConfetis();
 	}, 500);
 }
-
 function reiniciarJogo() {
 	iniciarJogo(totalDesafiosNivel, nivelAtualTitulo, nivelAtualId);
 }

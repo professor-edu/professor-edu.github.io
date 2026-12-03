@@ -1,3 +1,6 @@
+// Chave única para guardar o histórico de perguntas já jogadas no browser
+const STORAGE_KEY_HISTORICO = 'historico_instituicoes_servicos_2ano';
+
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Aplica o tema visual (Cores)
     aplicarTemaVisual();
@@ -46,6 +49,26 @@ function gerarMenuInicial() {
     grid.innerHTML = htmlMenu;
 }
 
+/* Funções auxiliares para gerir o histórico sem repetição */
+function obterHistoricoNivel(idNivel) {
+    try {
+        const dados = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORICO)) || {};
+        return dados[idNivel] || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function guardarHistoricoNivel(idNivel, listaPerguntasUsadas) {
+    try {
+        const dados = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORICO)) || {};
+        dados[idNivel] = listaPerguntasUsadas;
+        localStorage.setItem(STORAGE_KEY_HISTORICO, JSON.stringify(dados));
+    } catch (e) {
+        console.warn("Não foi possível guardar o histórico no localStorage.", e);
+    }
+}
+
 // (Universal para qualquer jogo)
 function iniciarJogo(numQuestoes = 10, tituloNivel = "", idNivel = 1) {
     erradas = 0;
@@ -76,7 +99,29 @@ function iniciarJogo(numQuestoes = 10, tituloNivel = "", idNivel = 1) {
         subtitulo.textContent = tituloNivel;
     }
 
-    rondasSorteadas = baralharArray(poolPerguntas).slice(0, totalDesafiosNivel);
+    // --- LÓGICA ANTI-REPETIÇÃO ENTRE LOTES ---
+    let perguntasJaUsadas = obterHistoricoNivel(idNivel);
+    
+    // Filtra apenas as perguntas que ainda não saíram neste nível
+    let perguntasDisponiveis = poolPerguntas.filter(p => !perguntasJaUsadas.includes(p.pergunta));
+
+    // Se as perguntas que sobram não chegarem para completar um lote (ex: já saíram as 20), reinicia o histórico
+    if (perguntasDisponiveis.length < totalDesafiosNivel) {
+        perguntasJaUsadas = [];
+        perguntasDisponiveis = [...poolPerguntas];
+    }
+
+    // Baralha apenas as disponíveis e retira o lote necessário
+    rondasSorteadas = baralharArray(perguntasDisponiveis).slice(0, totalDesafiosNivel);
+
+    // Regista as perguntas sorteadas neste lote para não se repetirem no próximo
+    rondasSorteadas.forEach(p => {
+        if (!perguntasJaUsadas.includes(p.pergunta)) {
+            perguntasJaUsadas.push(p.pergunta);
+        }
+    });
+    guardarHistoricoNivel(idNivel, perguntasJaUsadas);
+    // -----------------------------------------
 
     limparConfetis();
     atualizarPlacar();

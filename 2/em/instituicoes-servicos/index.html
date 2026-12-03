@@ -2452,6 +2452,22 @@ function simularErro(btn) {
 
 function finalizarJogo() {
 	document.getElementById('progress-fill').style.width = '100%';
+	
+	// Atualiza o subtítulo do botão "Jogar de Novo"
+	const subtituloJogarNovo = document.querySelector('.botoes-acao-container .btn-acao.primario .btn-subtitulo');
+	if (subtituloJogarNovo) {
+		const nivelDados = CONFIG_JOGO.niveis.find(n => n.id === nivelAtualId) || CONFIG_JOGO.niveis[0];
+		const jaUsadas = obterHistoricoNivel(nivelAtualId);
+		const restantesParaProxima = nivelDados.perguntas.length - jaUsadas.length;
+
+		if (restantesParaProxima >= totalDesafiosNivel) {
+			subtituloJogarNovo.textContent = "(questões diferentes)";
+			subtituloJogarNovo.style.display = "";
+		} else {
+			subtituloJogarNovo.style.display = "none";
+		}
+	}
+
 	setTimeout(() => {
 		mostrarEcra('ecra-fim');
 		document.getElementById('final-erros').textContent = erradas;
