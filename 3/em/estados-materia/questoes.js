@@ -18,7 +18,7 @@ const CONFIG_JOGO = {
                 {
                     id: 101,
                     tipo: "opcoes-imagem",
-                    pergunta: "Qual destas imagens mostra água no <span class='destaque-amarelo'>estado sólido</span>?",
+                    pergunta: "Qual destas imagens mostra a água no <span class='destaque-amarelo'>estado sólido</span>?",
                     dica: "Procura a imagem onde a água está congelada.",
                     opcoesImagem: [
                         { img: "img/gelo_glaciar.jpg", alt: "Gelo", valor: "Gelo" },
