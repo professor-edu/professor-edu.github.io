@@ -54,6 +54,7 @@ const todosOsJogos =[
 	{ nome: "O Robô das Tabuadas", icone: "icones/robo_tabuadas.png", link: "mat/robo-tabuadas/", cat: "mat" },
 	{ nome: "Ordens e Classes", icone: "icones/ordens_classes.png", link: "mat/ordem-classes/", cat: "mat" },
 	{ nome: "Desafio de Ciclos", icone: "icones/desafio_ciclos.png", link: "mat/desafio-ciclos/", cat: "mat" },
+	{ nome: "Central de Transportes", icone: "icones/central_transportes.png", link: "mat/central-transportes/", cat: "mat" },
 	
     
     // ------------------------------------

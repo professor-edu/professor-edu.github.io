@@ -257,6 +257,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "O Robô das Tabuadas", icone: "3/icones/robo_tabuadas.png", link: "3/mat/robo-tabuadas/", ano: "3º Ano" },
 	{ nome: "Ordens e Classes", icone: "3/icones/ordens_classes.png", link: "3/mat/ordens-classes/", ano: "3º Ano" },
 	{ nome: "Desafio de Ciclos", icone: "3/icones/desafio_ciclos.png", link: "3/mat/desafio-ciclos/", ano: "3º Ano" },
+	{ nome: "Central de Transportes", icone: "3/icones/central_transportes.png", link: "3/mat/central-transportes/", ano: "3º Ano" },
 
 	// Estudo do Meio (em)
 	{ nome: "Direitos da Criança", icone: "3/icones/direitos_crianca.png", link: "3/em/direitos-crianca/", ano: "3º Ano" },

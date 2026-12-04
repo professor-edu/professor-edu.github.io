@@ -1,0 +1,2044 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3º Ano - Central de Transportes 🚚</title>
+    
+    <link rel="icon" type="image/png" href="../../logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        /* =========================================
+           CSS DO TEMPLATE BASE (CORES E ESTRUTURA)
+           ========================================= */
+        :root {
+            --bg-body: #f0f7ff;
+            --azul-vibrante: #0091ff; 
+            --cor-3ano: #ffabab;     
+            --cor-3ano-dark: #ff8a8a;
+            --cor-borda: #ff8a8a;            
+            --bg-header: #fff0f0;    
+            --azul-escuro: #0d47a1;
+            --text-main: #455a64;
+            --borda-cartao: #ced6e0;
+            --cor-pt: #ff6b6b;
+            --cor-mat: #4dabf7;
+            --cor-em: #51cf66;
+
+            /* NOVAS CORES DO MENU INICIAL */
+            --cor-btn-azul: #61A0FF;
+            --cor-btn-verde: #5DD279;
+            --cor-btn-amarelo: #FBC531;
+            --cor-btn-vermelho: #FF6B6B;
+            --cor-btn-roxo: #A55EEA;
+            --cor-btn-laranja: #FA983A;
+            
+            /* Cores de Feedback */
+            --cor-sucesso: #2ed573;
+            --cor-sucesso-dark: #219d53;
+            --cor-erro: #ff4757;
+            --cor-erro-dark: #d0303f;
+        }
+
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            text-align: center; 
+            background-color: var(--bg-body); 
+            margin: 0; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; 
+            overflow-x: hidden; 
+        }
+        
+        @media (min-width: 769px) and (min-height: 600px) { body { height: 100vh; overflow-y: auto; } }
+        
+        /* HEADER E NAVEGAÇÃO */
+        header {
+            background-color: var(--bg-header); padding: 25px 20px;
+            border-bottom: 1px solid var(--cor-3ano-dark);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: relative; flex-shrink: 0; z-index: 100;
+        }
+        .header-content { max-width: 1200px; margin: 0 auto; position: relative; display: flex; flex-direction: column; align-items: center; }
+        
+        .nav-container { width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 15px; position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; }
+        .hamburger { cursor: pointer; background: rgba(255,255,255,0.3); border: none; display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 8px; transition: background 0.4s ease; }
+        @media (hover: hover) { .hamburger:hover { background: #fff9c4; } }
+        .hamburger span { display: block; width: 20px; height: 2px; background: var(--azul-escuro); transition: 0.3s; transform-origin: center; }        
+        .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+        
+        h1 {
+    color: var(--azul-escuro);
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    text-shadow: 
+        -2px -2px 0 #ffffff,  
+         2px -2px 0 #ffffff,
+        -2px  2px 0 #ffffff,
+         2px  2px 0 #ffffff, 
+         0px  6px 12px rgba(0, 0, 0, 0.15); 
+}
+        .subtitulo { color: var(--azul-escuro); font-size: clamp(0.85rem, 3vw, 1.1rem); font-weight: 500; opacity: 0.8; margin-top: 15px; }
+
+        .btn-voltar { background: var(--cor-3ano); color: white; border: none; padding: 8px 20px; border-radius: 20px; font-weight: 700; text-decoration: none; font-size: 0.9rem; box-shadow: 0 3px 0 var(--cor-3ano-dark); display: flex; align-items: center; gap: 8px; transition: 0.2s; cursor: pointer;}
+        @media (hover: hover) { .btn-voltar:hover { transform: scale(1.05); } }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 10px; }
+            .header-content { display: grid; grid-template-columns: 50px 1fr 50px; grid-template-rows: auto auto; gap: 5px; }
+            .nav-container { position: static; transform: none; grid-column: 1 / -1; display: grid; grid-template-columns: 50px 1fr 50px; width: 100%; margin-bottom: 10px; }
+            .hamburger { grid-column: 1; justify-self: start; }
+            .btn-voltar { grid-column: 2; justify-self: center; width: fit-content; }
+            h1, .subtitulo { grid-column: 2; text-align: center; }
+            main { padding: 15px 10px; gap: 10px; } 
+            .cartao-jogo-container { padding: 15px; }
+        }
+
+        /* SIDEBAR */
+        .sidebar { position: fixed; left: -280px; top: 0; width: 280px; height: 100%; background: white; z-index: 200; transition: 0.4s; box-shadow: 10px 0 30px rgba(0,0,0,0.1); text-align: left; }
+        .sidebar.active { left: 0; }
+        .sidebar .btn-fechar { background: #fff5f5; color: #ff4757; padding: 20px 25px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; border-bottom: 1px solid #ffebeb; }
+        .sidebar ul { list-style: none; padding: 15px; margin: 0; }
+        .sidebar li a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; text-decoration: none; color: var(--text-main); background: #f8fafc; border-radius: 12px; margin-bottom: 8px; transition: 0.3s; }
+        @media (hover: hover) { .sidebar li a:hover { background: var(--cor-3ano); color: white; transform: translateX(8px); } }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 150; }
+        .overlay.active { display: block; }
+
+        /* CARTÃO PRINCIPAL */
+        main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 25px 20px; width: 100%; box-sizing: border-box; }
+        
+        .cartao-jogo-container { 
+            background: white; width: 100%; max-width: 950px; 
+            flex: 1; min-height: 0; 
+            padding: 25px 20px; border-radius: 30px; box-shadow: 0 4px 15px var(--cor-mat);  
+            border-top: 8px solid var(--cor-mat); 
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: relative; box-sizing: border-box;
+        }
+
+        /* CONTENTOR DOS CONFETIS */
+        .confetti-container { position: absolute; top:0; left:0; width:100%; height:100%; overflow:hidden; pointer-events:none; border-radius:30px; z-index: 10; }
+
+        footer { height: 45px; display: flex; align-items: center; justify-content: center; background: white; border-top: 1px solid var(--cor-3ano-dark); margin-top: auto; flex-shrink: 0;}
+        footer p { font-size: 0.8rem; color: var(--cor-3ano-dark); margin: 0; }
+        
+        /* =========================================
+           ECRÃS E MENUS
+           ========================================= */
+        .ecra { width: 100%; flex: 1; min-height: 0; display: none; flex-direction: column; align-items: center; justify-content: center; animation: fadeIn 0.4s ease; box-sizing: border-box; position: relative; z-index: 2;}
+        #ecra-selecao { display: flex; }
+        #ecra-jogo { justify-content: flex-start; }
+        .titulo-menu { font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--azul-escuro); margin-bottom: 20px; font-weight: 900;}
+
+        /* =========================================
+           MENU INICIAL E NOVA ANIMAÇÃO
+           ========================================= */
+/* =========================================
+   ANIMAÇÃO TUTORIAL PREMIUM (LOOP MULTI-CENA)
+   ========================================= */
+.animacao-tutorial-dummy {
+    width: 100%;
+    max-width: 450px;
+    height: 160px;
+    background: linear-gradient(180deg, #eef7ff 0%, #f8fbff 82%, #e2e8f0 82%, #cbd5e1 100%);
+    border: 3px dashed #bcdcff;
+    border-radius: 20px;
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 18px rgba(0, 145, 255, 0.07);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Linha tracejada do asfalto */
+.tut-estrada {
+    position: absolute;
+    bottom: 11px;
+    left: 0;
+    width: 200%;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #94a3b8 0 16px, transparent 16px 32px);
+    animation: tutEstradaMove 1.4s linear infinite;
+}
+
+@keyframes tutEstradaMove {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-32px); }
+}
+
+/* Cartão da Encomenda / Guia no topo esquerdo */
+.tut-alvo {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    background: #fffbeb;
+    border: 2px solid #f59e0b;
+    color: #b45309;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 rgba(245, 158, 11, 0.2);
+    opacity: 0;
+    z-index: 5;
+}
+.tut-alvo strong {
+    color: #d97706;
+    font-weight: 900;
+    font-size: 0.95rem;
+}
+
+/* Selo de Sucesso no topo direito */
+.tut-badge-ok {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: #dcfce7;
+    border: 2px solid #22c55e;
+    color: #15803d;
+    font-size: 0.9rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 3px 0 rgba(34, 197, 94, 0.2);
+    opacity: 0;
+    z-index: 5;
+}
+
+/* Contentor do Camião + Carga */
+.tut-camiao {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    width: 210px;
+    height: 92px;
+    transform: translateX(-460px);
+    z-index: 3;
+}
+.tut-svg-truck {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 4px 4px rgba(15, 23, 42, 0.12));
+}
+
+/* Pilhas de Ordens dentro da carroçaria */
+.tut-carga {
+    position: absolute;
+    bottom: 29px;
+    right: 62px;
+    width: 140px;
+    height: 62px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 3px;
+}
+
+.tut-pilha {
+    width: 31px;
+    border-radius: 4px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 2px 1px;
+    font-weight: 900;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+.tut-pilha span {
+    font-size: 0.78rem;
+    line-height: 1;
+    background: rgba(0, 0, 0, 0.25);
+    width: 90%;
+    text-align: center;
+    border-radius: 2px;
+    margin-bottom: 2px;
+    padding: 1px 0;
+}
+.tut-pilha small {
+    font-size: 0.52rem;
+    letter-spacing: -0.4px;
+    line-height: 1;
+}
+
+.p-dm { background: #9b59b6; border: 1.5px solid #6c3483; height: 58px; }
+.p-um { background: #e67e22; border: 1.5px solid #b33900; height: 48px; }
+.p-c  { background: #3498db; border: 1.5px solid #2980b9; height: 38px; }
+
+/* =========================================
+   CRONOGRAMA DO LOOP (9 SEGUNDOS TOTAL)
+   Cena 1: 0% -> 50% | Cena 2: 50% -> 100%
+   ========================================= */
+.tut-alvo-1   { animation: tutAlvo1 9s infinite; }
+.tut-camiao-1 { animation: tutCamiao1 9s infinite; }
+.tut-drop-1   { animation: tutDrop1 9s infinite; }
+.tut-drop-2   { animation: tutDrop2 9s infinite; }
+.tut-drop-3   { animation: tutDrop3 9s infinite; }
+.tut-ok-1     { animation: tutOk1 9s infinite; }
+
+.tut-alvo-2   { animation: tutAlvo2 9s infinite; }
+.tut-camiao-2 { animation: tutCamiao2 9s infinite; }
+.tut-drop-4   { animation: tutDrop4 9s infinite; }
+.tut-ok-2     { animation: tutOk2 9s infinite; }
+
+/* --- CENA 1 (0% a 48%) --- */
+@keyframes tutAlvo1 {
+    0%, 3%   { opacity: 0; transform: translateY(-8px); }
+    7%, 42%  { opacity: 1; transform: translateY(0); }
+    47%, 100%{ opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes tutCamiao1 {
+    0%        { transform: translateX(-460px); }
+    10%, 36%  { transform: translateX(-105px); }
+    47%, 100% { transform: translateX(340px); }
+}
+
+@keyframes tutDrop1 {
+    0%, 11%   { opacity: 0; transform: translateY(-55px) scale(0.8); }
+    16%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes tutDrop2 {
+    0%, 17%   { opacity: 0; transform: translateY(-55px) scale(0.8); }
+    22%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes tutDrop3 {
+    0%, 23%   { opacity: 0; transform: translateY(-55px) scale(0.8); }
+    28%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tutOk1 {
+    0%, 28%   { opacity: 0; transform: scale(0.7); }
+    32%, 42%  { opacity: 1; transform: scale(1); }
+    47%, 100% { opacity: 0; transform: scale(0.9); }
+}
+
+/* --- CENA 2 (50% a 98%) --- */
+@keyframes tutAlvo2 {
+    0%, 51%   { opacity: 0; transform: translateY(-8px); }
+    55%, 92%  { opacity: 1; transform: translateY(0); }
+    97%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes tutCamiao2 {
+    0%, 50%   { transform: translateX(-460px); }
+    60%, 84%  { transform: translateX(-105px); }
+    96%, 100% { transform: translateX(340px); }
+}
+
+@keyframes tutDrop4 {
+    0%, 64%   { opacity: 0; transform: translateY(-55px) scale(0.8); }
+    70%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tutOk2 {
+    0%, 73%   { opacity: 0; transform: scale(0.7); }
+    77%, 92%  { opacity: 1; transform: scale(1); }
+    97%, 100% { opacity: 0; transform: scale(0.9); }
+}
+
+/* =========================================
+   RESPONSIVIDADE MOBILE DA ANIMAÇÃO
+   ========================================= */
+@media (max-width: 650px) {
+    .animacao-tutorial-dummy {
+        height: 140px;
+        margin-bottom: 14px;
+    }
+    .tut-alvo {
+        top: 8px;
+        left: 8px;
+        font-size: 0.76rem;
+        padding: 3px 8px;
+    }
+    .tut-alvo strong {
+        font-size: 0.84rem;
+    }
+    .tut-badge-ok {
+        top: 8px;
+        right: 8px;
+        font-size: 0.78rem;
+        padding: 3px 7px;
+    }
+    .tut-camiao {
+        bottom: 12px;
+        width: 185px;
+        height: 82px;
+    }
+    .tut-carga {
+        bottom: 26px;
+        right: 54px;
+        width: 124px;
+    }
+    .tut-pilha {
+        width: 27px;
+    }
+    .p-dm { height: 50px; }
+    .p-um { height: 42px; }
+    .p-c  { height: 34px; }
+
+    @keyframes tutCamiao1 {
+        0%        { transform: translateX(-360px); }
+        10%, 36%  { transform: translateX(-92px); }
+        47%, 100% { transform: translateX(280px); }
+    }
+    @keyframes tutCamiao2 {
+        0%, 50%   { transform: translateX(-360px); }
+        60%, 84%  { transform: translateX(-92px); }
+        96%, 100% { transform: translateX(280px); }
+    }
+}
+        /* Grelha adaptada para 2x2 cartões alinhados */
+        .grid-niveis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; max-width: 600px; margin: 0 auto 20px; }
+
+        .btn-nivel-novo {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 20px;
+    border: 4px solid white;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    text-align: left;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    box-shadow: 0 6px 0 #e2e8f0, 0 10px 15px rgba(0, 0, 0, 0.08);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    touch-action: manipulation;
+    user-select: none;
+}
+
+/* Emblema circular/arredondado para o ícone grande à esquerda */
+.nivel-icone-wrap {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.nivel-icone-wrap img,
+.nivel-icone-wrap svg {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+    transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .btn-nivel-novo:hover .nivel-icone-wrap img,
+    .btn-nivel-novo:hover .nivel-icone-wrap svg {
+        transform: scale(1.1);
+    }
+}
+
+/* Coluna de Título e Subtítulo à direita */
+.nivel-texto-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    line-height: 1.15;
+}
+
+.nivel-titulo {
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+}
+
+.nivel-subtitulo {
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+@media (hover: hover) {
+    .btn-nivel-novo:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.04);
+    }
+    .btn-nivel-novo:hover .nivel-icone-wrap img {
+        transform: scale(1.08);
+        transition: transform 0.2s ease;
+    }
+}
+
+.btn-nivel-novo:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #e2e8f0;
+}
+
+        .bg-azul { background-color: var(--cor-btn-azul); }
+        .bg-verde { background-color: var(--cor-btn-verde); }
+        .bg-amarelo { background-color: var(--cor-btn-amarelo); }
+        .bg-vermelho { background-color: var(--cor-btn-vermelho); }
+		.bg-roxo { background-color: var(--cor-btn-roxo); }
+		.bg-laranja { background-color: var(--cor-btn-laranja); }
+        
+        /* =========================================
+           BARRA DE ESTADO DO JOGO
+           ========================================= */
+        .status-bar-jogo {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            width: 100%; background: #e0ecf3; padding: 8px 12px;
+            border-radius: 20px; border: 2px solid var(--cor-mat); margin-bottom: 15px; box-sizing: border-box; flex-shrink: 0;
+            max-width: 900px;
+        }
+
+        .btn-voltar-menu { background-color: white; color: var(--azul-escuro); border: 2px solid var(--cor-mat); padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s; touch-action: manipulation;}
+        @media (hover: hover) { .btn-voltar-menu:hover { border-color: var(--azul-escuro); transform: scale(1.05); } }
+        
+        .btn-dica { background-color: #fff9c4; border: 2px solid #fbc531; color: #b18500; padding: 6px 12px; border-radius: 20px; font-weight: 800; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.3s; touch-action: manipulation;}
+        @media (hover: hover) { .btn-dica:hover:not(.esgotada) { border-color: #b18500; transform: scale(1.05); } }
+        .btn-dica.esgotada { opacity: 0.5; pointer-events: none; filter: grayscale(100%); }
+
+        .badge-ronda { background: white; font-weight: 800; font-size: 1rem; padding: 6px 12px; border-radius: 15px; white-space: nowrap; }
+        .badge-ronda { border: 2px solid #219d53; color: #219d53; }
+        .badge-erros { background: white; border: 2px solid var(--cor-pt); color: var(--cor-mat); font-weight: 800; font-size: 1rem; padding: 6px 12px; border-radius: 15px; white-space: nowrap; }
+		.svg-icon { width: 1.2em; height: 1.2em; vertical-align: middle; margin-right: 5px; fill: currentColor; }
+
+        .progress-bg { background-color: #e2e8f0; border-radius: 20px; height: 35px; flex: 1; overflow: hidden; box-shadow: inset 0 3px 5px rgba(0,0,0,0.1); border: 2px solid white; margin: 0 10px; }
+        .progress-fill { height: 100%; width: 0%; border-radius: 20px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); background-color: var(--cor-3ano); background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent); background-size: 30px 30px; animation: moverRiscas 2s linear infinite; }
+        
+        .emoji-erro { font-size: 0.8rem; margin-right: 5px; filter: grayscale(20%); }
+        #val-erradas { font-size: 1rem; font-weight: 900; color: var(--cor-mat); }
+        
+
+
+        /* =========================================
+           ÁREA DE JOGO (ESPECÍFICO DO CAMIÃO)
+           ========================================= */
+        .area-jogo-custom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: radial-gradient(
+    ellipse at center,
+    #ffffff 30%,
+    color-mix(in srgb, var(--cor-mat) 4%, #ffffff) 70%,
+    color-mix(in srgb, var(--cor-mat) 10%, #ffffff) 100%
+  );
+  border-radius: 20px;
+  padding: 25px;
+  gap: 15px;
+  position: relative;
+  color: #1971c2;
+  font-weight: bold;
+  overflow: hidden;
+  box-shadow: inset 0 0 12px 2px rgba(77, 171, 247, 0.40), inset 0 0 25px 6px rgba(77, 171, 247, 0.15);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.area-jogo-custom::after {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16' viewBox='0 0 64 16' fill='none' stroke='%231971c2' stroke-width='2' stroke-linecap='round' opacity='0.45'%3E%3C!-- Mais --%3E%3Cline x1='8' y1='4' x2='8' y2='12'/%3E%3Cline x1='4' y1='8' x2='12' y2='8'/%3E%3C!-- Menos --%3E%3Cline x1='20' y1='8' x2='28' y2='8'/%3E%3C!-- Multiplicação --%3E%3Cline x1='36' y1='4' x2='44' y2='12'/%3E%3Cline x1='44' y1='4' x2='36' y2='12'/%3E%3C!-- Divisão --%3E%3Cline x1='52' y1='8' x2='60' y2='8'/%3E%3Ccircle cx='56' cy='4' r='1' fill='%231971c2'/%3E%3Ccircle cx='56' cy='12' r='1' fill='%231971c2'/%3E%3C/svg%3E");
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+        /* DESTAQUE DA ENCOMENDA */
+        .target-container { font-size: 1.1rem; font-weight: bold; color: var(--text-main); margin-bottom: 5px; background: #fff9c4; padding: 5px 15px; border-radius: 12px; border: 2px dashed #f1c40f; display: inline-flex; align-items: center; box-shadow: 0 2px 5px rgba(241, 196, 15, 0.15);}
+        .highlight-number { font-size: 2.2rem; color: #e67e22; font-weight: 900; padding: 0 8px; text-shadow: 1px 1px 0px rgba(0,0,0,0.1); line-height: 1;}
+
+        /* =========================================
+   O CAMIÃO TIR PREMIUM (IDÊNTICO À ANIMAÇÃO)
+   ========================================= */
+.cenario-estrada {
+    width: 100%;
+    max-width: 500px;
+    padding-bottom: 13px;
+    border-bottom: 3px solid #94a3b8;
+    margin-bottom: 12px;
+    overflow: hidden;
+    position: relative;
+    height: 118px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: linear-gradient(180deg, transparent 88%, #e2e8f0 88%, #cbd5e1 100%);
+    border-radius: 12px 12px 0 0;
+}
+
+/* Linha tracejada subtil na estrada */
+.cenario-estrada::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #94a3b8 0 18px, transparent 18px 36px);
+}
+
+.truck-wrapper {
+    display: flex;
+    align-items: flex-end;
+    transform: translateX(0);
+    z-index: 5;
+    filter: drop-shadow(0 5px 5px rgba(15, 23, 42, 0.14));
+}
+
+/* Plataforma / Atrelado (202px para caberem as 5 pilhas folgadas) */
+.truck-bed {
+    width: 202px;
+    height: 14px;
+    background: linear-gradient(180deg, #94a3b8 0%, #94a3b8 38%, #475569 38%, #334155 100%);
+    position: relative;
+    border-radius: 5px 0 0 5px;
+    display: flex;
+    flex-direction: column-reverse;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Para-choques traseiro e farolim */
+.truck-bed::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 3px;
+    width: 4px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 2px 0 0 2px;
+}
+
+/* Cabine Aerodinâmica Azul */
+.truck-cabin {
+    width: 68px;
+    height: 76px;
+    background: linear-gradient(180deg, #38bdf8 0%, #0091ff 36%, #0077e6 100%);
+    border-radius: 4px 20px 6px 0;
+    position: relative;
+    margin-left: 2px;
+    box-shadow: inset -2px 2px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Faixa decorativa e puxador da porta */
+.truck-cabin::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 24px;
+    width: 100%;
+    height: 5px;
+    background: #0284c7;
+}
+
+/* Farol dianteiro + Para-choques frontal */
+.truck-cabin::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    bottom: 10px;
+    width: 7px;
+    height: 10px;
+    background: #facc15;
+    border-radius: 2px 4px 4px 2px;
+    box-shadow: 2px 0 6px rgba(250, 204, 21, 0.6);
+}
+
+/* Para-brisas inclinado */
+.truck-window {
+    width: 40px;
+    height: 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 55%, #bae6fd 100%);
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border-radius: 3px 14px 3px 3px;
+    border: 2px solid #0284c7;
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* Rodas com Jante Metálica e Cubo Central */
+.wheel {
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle, #334155 0%, #334155 24%, #cbd5e1 26%, #94a3b8 46%, #1e293b 48%, #0f172a 100%);
+    border-radius: 50%;
+    position: absolute;
+    bottom: -13px;
+    z-index: 10;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.wheel-front { right: 14px; }
+.wheel-back1 { left: 46px; }
+.wheel-back2 { left: 12px; }
+
+/* =========================================
+   ITENS DE CARGA (PILHAS POR ORDEM DECIMAL)
+   ========================================= */
+.cargo-area {
+    width: 198px;
+    height: 92px;
+    position: absolute;
+    bottom: 14px;
+    right: 1px;
+    display: flex;
+    flex-direction: row; /* Alinha da esquerda (DM) para a direita (U) */
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 3px;
+}
+
+.pilha-ordem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 36px;
+    border-radius: 5px;
+    padding: 3px 2px;
+    color: white;
+    font-weight: 900;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+    transition: transform 0.15s ease;
+}
+
+.pilha-animada {
+    animation: dropIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pilha-qtd {
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.25);
+    width: 100%;
+    text-align: center;
+    border-radius: 3px;
+    margin-bottom: 3px;
+    padding: 1px 0;
+    line-height: 1.1;
+}
+
+.pilha-valor {
+    font-size: 0.6rem;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+}
+
+/* Alturas escalonadas (escada decimal visual) */
+.pilha-10000 { background: #9b59b6; border: 2px solid #6c3483; height: 84px; }
+.pilha-1000  { background: #e67e22; border: 2px solid #b33900; height: 72px; }
+.pilha-100   { background: #3498db; border: 2px solid #2980b9; height: 60px; }
+.pilha-10    { background: #2ecc71; border: 2px solid #27ae60; height: 48px; }
+.pilha-1     { background: #f1c40f; border: 2px solid #d35400; height: 36px; color: #7f3200; }
+.pilha-1 .pilha-qtd { background: rgba(255, 255, 255, 0.55); }
+
+/* =========================================
+   PAINEL DE CONTROLO / BOTÕES (DESKTOP)
+   ========================================= */
+.controls-container {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-cargo {
+    background: white;
+    border: 3px solid #ced6e0;
+    border-radius: 12px;
+    min-width: 72px;
+    padding: 0 8px;
+    height: 60px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--azul-escuro);
+    cursor: pointer;
+    box-shadow: 0 4px 0 #ced6e0;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.btn-cargo small {
+    font-size: 0.65rem;
+    color: var(--text-main);
+    margin-top: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+@media (hover: hover) {
+    .btn-cargo-10000:hover { border-color: #9b59b6; color: #8e44ad; transform: translateY(-2px); box-shadow: 0 6px 0 #9b59b6; }
+    .btn-cargo-1000:hover  { border-color: #e67e22; color: #e67e22; transform: translateY(-2px); box-shadow: 0 6px 0 #e67e22; }
+    .btn-cargo-100:hover   { border-color: #3498db; color: #2980b9; transform: translateY(-2px); box-shadow: 0 6px 0 #3498db; }
+    .btn-cargo-10:hover    { border-color: #2ecc71; color: #27ae60; transform: translateY(-2px); box-shadow: 0 6px 0 #2ecc71; }
+    .btn-cargo-1:hover     { border-color: #f1c40f; color: #d35400; transform: translateY(-2px); box-shadow: 0 6px 0 #f1c40f; }
+    .btn-undo:hover        { border-color: #d97706; transform: translateY(-2px); box-shadow: 0 6px 0 #d97706; }
+    .btn-clear:hover       { border-color: #e84118; transform: translateY(-2px); box-shadow: 0 6px 0 #e84118; }
+}
+
+.btn-undo  { background: #fff9db; border-color: #fcc419; color: #d97706; }
+.btn-clear { background: #ffefef; border-color: #ff6b6b; color: #e84118; }
+.btn-cargo:active { transform: translateY(4px) !important; box-shadow: 0 0px 0 transparent !important; }
+
+/* Ajuste para quando o alvo é texto longo (Nível 4 - Guia por Ordens) */
+.target-container.modo-extenso {
+    font-size: 1rem;
+    padding: 8px 14px;
+    line-height: 1.3;
+}
+.target-container.modo-extenso .highlight-number {
+    font-size: 1.25rem;
+    display: block;
+    margin-top: 4px;
+}
+
+        /* Botão Ação Enviar */
+.btn-acao-camiao { 
+    background-color: var(--cor-sucesso); 
+    color: white; 
+    border: none; 
+    padding: 12px 30px; 
+    font-size: 1.2rem; 
+    font-weight: 900; 
+    border-radius: 25px; 
+    cursor: pointer; 
+    box-shadow: 0 5px 0 var(--cor-sucesso-dark); 
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, filter 0.15s ease; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+@media (hover: hover) { 
+    .btn-acao-camiao:hover { 
+        background-color: #28c76a; 
+        filter: brightness(1.05); 
+        transform: translateY(-2px);
+        box-shadow: 0 7px 0 var(--cor-sucesso-dark);
+    } 
+}
+
+.btn-acao-camiao:active { 
+    transform: translateY(5px); 
+    box-shadow: 0 0px 0 transparent; 
+}
+
+/* =========================================
+           ECRÃ FIM, TRANSIÇÃO E BOTÕES DE AÇÃO PREMIUM
+           ========================================= */
+        #ecra-transicao {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            z-index: 20;
+            border-radius: 30px;
+            padding: 20px;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .icone-trofeu-fim {
+            font-size: 3.2rem;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .end-title { 
+            font-size: clamp(1.6rem, 4vw, 2.2rem); 
+            color: var(--azul-escuro); 
+            margin: 0 0 15px 0; 
+        }
+
+        .end-stats { 
+            font-size: 1.15rem; 
+            color: var(--text-main); 
+            margin-bottom: 20px; 
+            text-align: center; 
+            background: var(--bg-header); 
+            padding: 18px 25px; 
+            border-radius: 20px; 
+            border: 3px dashed var(--cor-mat); 
+            line-height: 1.4; 
+        }
+        .end-stats p { margin: 0; }
+
+        .botoes-acao-container { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 12px; 
+            width: 100%; 
+        }
+
+        .btn-acao { 
+            border: 3px solid white; 
+            color: white; 
+            padding: 12px 25px; 
+            font-size: 1.1rem; 
+            font-weight: 900; 
+            border-radius: 18px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            width: 100%; 
+            max-width: 300px; 
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2); 
+            touch-action: manipulation; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+        @media (hover: hover) { .btn-acao:hover { transform: translateY(-2px); filter: brightness(1.05); } }
+        .btn-acao:active { transform: translateY(5px) !important; box-shadow: 0 0px 0 transparent !important; }
+
+        .btn-acao.primario { background-color: var(--cor-btn-verde); box-shadow: 0 5px 0 #45b062, 0 8px 12px rgba(0,0,0,0.1); }
+        .btn-acao.secundario { background-color: var(--cor-btn-laranja); box-shadow: 0 5px 0 #d97d2c, 0 8px 12px rgba(0,0,0,0.1); }
+        .btn-acao.terciario { background-color: var(--cor-btn-azul); box-shadow: 0 5px 0 #4a8deb, 0 8px 12px rgba(0,0,0,0.1); }
+
+        @media (max-height: 850px) {
+            .icone-trofeu-fim { font-size: 2.4rem; margin-bottom: 5px; }
+            .end-title { font-size: 1.7rem; margin-bottom: 10px; }
+            .end-stats { padding: 12px 20px; margin-bottom: 15px; font-size: 1.05rem; }
+            .botoes-acao-container { gap: 10px; }
+            .btn-acao { padding: 10px 20px; font-size: 1rem; border-radius: 15px; }
+        }
+
+        /* Modal Ajuda */
+        .modal-ajuda-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 300; align-items: center; justify-content: center; animation: fadeIn 0.3s ease; padding: 20px; box-sizing: border-box;}
+        .modal-ajuda-overlay.active { display: flex; }
+        .modal-ajuda-box { background: white; width: 100%; max-width: 450px; border-radius: 25px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; border-top: 8px solid var(--cor-3ano);}
+        .btn-fechar-modal { position: absolute; top: 15px; right: 15px; background: #ffebeb; color: #ff4757; border: none; width: 35px; height: 35px; border-radius: 50%; font-weight: bold; font-size: 1.2rem; cursor: pointer; transition: 0.2s;}
+        .btn-fechar-modal:hover { background: #ff4757; color: white;}
+        .ajuda-icone { font-size: 4rem; margin-bottom: 10px; }
+        .ajuda-texto { font-size: 1rem; color: var(--text-main); line-height: 1.5; font-weight: 500;}
+
+        /* Animações Globais */
+        .toast-msg { position: absolute; top: 80px; left: 50%; transform: translateX(-50%) translateY(-10px); background: #fff9c4; border: 2px solid #fbc531; color: #b18500; padding: 8px 20px; border-radius: 20px; font-weight: 900; font-size: 1.1rem; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 50; }
+        .toast-msg.active { opacity: 1; transform: translateX(-50%) translateY(0); }
+        
+        @keyframes shakeError { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px) rotate(-2deg); } 75% { transform: translateX(6px) rotate(2deg); } }
+        .shake { animation: shakeError 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes moverRiscas { 0% { background-position: 0 0; } 100% { background-position: 30px 0; } }
+
+        /* Confetis Limitados ao Container */
+        .confetti { position: absolute; width: 12px; height: 12px; border-radius: 2px; opacity: 0; animation: fall linear forwards; pointer-events: none; z-index: 15; }
+        @keyframes fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(1000px) rotate(720deg); opacity: 0; } }
+
+        @media (max-height: 600px) {
+            body { height: auto !important; overflow-y: auto !important; }
+            main { justify-content: flex-start !important; padding-top: 15px; padding-bottom: 15px; overflow-y: visible !important; }
+            .cartao-jogo-container { margin: auto 0; }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+          body { height: auto !important; overflow-y: auto !important; }
+          main { justify-content: flex-start !important; overflow-y: visible !important; }
+          footer { margin-top: auto; }
+        }        
+
+        .icon-svg-menu { width: 20px; height: 20px; display: inline-block; vertical-align: middle; object-fit: contain; }
+        .icon-svg-voltar { width: 1.3em; height: 1.3em; vertical-align: middle; margin-right:0px; object-fit: contain; }
+        .icon-svg-footer { width: 2.3em; height: 2.3em; vertical-align: middle; margin-right:5px; margin-left: 7px; object-fit: contain; }
+        .icon-svg-titulo { width: 1em; height: 1em; vertical-align: middle; object-fit: contain; }
+		
+		/* Tamanho padrão para ícones SVG dentro de textos e botões */
+		.svg-inline {
+			width: 1.25em;
+			height: 1.25em;
+			vertical-align: middle;
+			display: inline-block;
+			object-fit: contain;
+		}
+
+		/* Tamanho específico para o camião na animação inicial */
+		.svg-anim-camiao {
+			width: 4.5rem;
+			height: 4.5rem;
+			display: block;
+			object-fit: contain;
+		}
+
+		/* Tamanho específico para o ícone do botão Esvaziar */
+		.svg-btn-clear {
+			width: 1.6rem;
+			height: 1.6rem;
+			margin-bottom: 2px;
+			object-fit: contain;
+		}
+
+		/* Tamanho específico para o troféu no ecrã de transição */
+		.svg-trofeu-fim {
+			width: 3.5rem;
+			height: 3.5rem;
+			margin: 0 auto;
+			display: block;
+			object-fit: contain;
+		}
+
+		@media (max-height: 850px) {
+			.svg-trofeu-fim {
+				width: 2.6rem;
+				height: 2.6rem;
+			}
+		}
+		
+		.btn-undo { background: #fff9db; border-color: #fcc419; color: #d97706; }
+		@media (hover: hover) {
+			.btn-undo:hover { border-color: #d97706; transform: translateY(-2px); box-shadow: 0 6px 0 #d97706; }
+		}
+		
+		
+		
+/* =========================================
+   OTIMIZAÇÃO MOBILE (VERTICAL E ESTREITO)
+   ========================================= */
+@media (max-width: 650px) {
+    main { padding: 10px 8px; }
+    .cartao-jogo-container { padding: 12px 10px; border-radius: 22px; }
+
+    /* Menu Inicial 2x2 */
+    .titulo-menu { font-size: 1.35rem; margin: 0 0 12px 0; }
+    .animacao-tutorial-dummy { height: 145px; margin-bottom: 25px; border-radius: 16px; }
+    .anim-novo-alvo { top: 10px; left: 10px; font-size: 0.9rem; padding: 4px 10px; }
+    .anim-novo-camiao { bottom: 2px; }
+    .svg-anim-camiao { width: 4rem; height: 4rem; }
+    .anim-novo-feedback { font-size: 1.35rem; animation: novaFeedbackMobile 4s infinite; }
+
+    @keyframes novaFeedbackMobile {
+        0%, 50% { opacity: 0; bottom: 55px; transform: translateX(-50%) scale(0.8); }
+        60%, 85% { opacity: 1; bottom: 72px; transform: translateX(-50%) scale(1.05); }
+        100% { opacity: 0; bottom: 80px; transform: translateX(-50%) scale(1); }
+    }
+
+    .grid-niveis {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px; max-width: 100%; margin-bottom: 5px;
+    }
+    .btn-nivel-novo {
+        padding: 10px 10px;
+        border-width: 3px;
+        border-radius: 16px;
+        gap: 9px;
+    }
+
+    .nivel-icone-wrap {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 11px;
+    }
+
+    .nivel-icone-wrap img,
+    .nivel-icone-wrap svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nivel-titulo {
+        font-size: 1.02rem;
+    }
+
+    .nivel-subtitulo {
+        font-size: 0.75rem;
+    }
+
+    /* Barra de estado compacta */
+    .status-bar-jogo {
+        flex-wrap: wrap; justify-content: space-between; gap: 6px;
+        padding: 6px 8px; margin-bottom: 8px; border-radius: 15px;
+    }
+    .btn-voltar-menu, .btn-dica, .badge-ronda, .badge-erros { padding: 4px 8px; font-size: 0.78rem; }
+    .progress-bg { order: 5; min-width: 100%; height: 14px; margin: 2px 0 0 0; }
+
+    /* Área de jogo compacta */
+    .area-jogo-custom { padding: 12px 8px; gap: 8px; border-radius: 16px; }
+    .target-container { font-size: 0.95rem; padding: 5px 10px; margin-bottom: 0; }
+    .highlight-number { font-size: 1.55rem; padding: 0 4px; }
+    .target-container.modo-extenso .highlight-number { font-size: 1.05rem; }
+
+    .cenario-estrada { height: 92px; margin-bottom: 2px; padding-bottom: 8px; }
+    .truck-wrapper { transform: scale(0.88); transform-origin: bottom center; }
+    .feedback-msg { font-size: 0.88rem; min-height: 18px; margin: 0; }
+
+    /* 2 Linhas de controlo: 5 ordens em cima, Desfazer + Esvaziar em baixo */
+    .controls-container {
+        display: grid !important;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 4px;
+        margin-bottom: 6px;
+        width: 100%;
+    }
+
+    /* 5 botões x 2 colunas = 10 colunas (100% da largura da 1.ª linha) */
+    .btn-cargo-10000,
+    .btn-cargo-1000,
+    .btn-cargo-100,
+    .btn-cargo-10,
+    .btn-cargo-1 {
+        grid-column: span 2;
+        min-width: 0;
+        width: 100%;
+        height: 46px;
+        font-size: 0.82rem;
+        letter-spacing: -0.4px;
+        border-width: 2px;
+        border-radius: 10px;
+        padding: 2px 1px;
+    }
+
+    /* No Nível 1 (+10 000 está oculto, sobram 4 botões: 2.5 cols não existe, ajustamos para 4 colunas) */
+    .controls-container.nivel-1-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .controls-container.nivel-1-grid .btn-cargo-1000,
+    .controls-container.nivel-1-grid .btn-cargo-100,
+    .controls-container.nivel-1-grid .btn-cargo-10,
+    .controls-container.nivel-1-grid .btn-cargo-1 {
+        grid-column: span 1;
+        font-size: 0.95rem;
+    }
+    .controls-container.nivel-1-grid .btn-undo,
+    .controls-container.nivel-1-grid .btn-clear {
+        grid-column: span 2;
+    }
+
+    /* 2 botões de ação x 5 colunas = 10 colunas (100% da largura da 2.ª linha) */
+    .btn-undo,
+    .btn-clear {
+        grid-column: span 5;
+        min-width: 0;
+        width: 100%;
+        height: 36px;
+        flex-direction: row;
+        gap: 5px;
+        border-width: 2px;
+        border-radius: 10px;
+        padding: 4px 6px;
+    }
+
+    .btn-cargo small { font-size: 0.58rem; margin-top: 1px; }
+    .btn-undo small, .btn-clear small { font-size: 0.7rem; margin-top: 0; }
+    .svg-btn-clear { width: 1rem; height: 1rem; margin-bottom: 0; }
+
+    .btn-acao-camiao { width: 100%; padding: 10px 15px; font-size: 1rem; border-radius: 18px; white-space: nowrap; }
+}
+</style>
+
+<style>
+  body {
+    background-image: radial-gradient(rgba(13, 71, 161, 0.06) 2px, transparent 2px);
+    background-size: 25px 25px;
+  }
+  
+  .titulo-jogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.icone-titulo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.15));
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<script src="/js/sidebar.js"></script>
+
+<header>
+    <div class="header-content">
+        <div class="nav-container">
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="../" class="btn-voltar"><img src="../../../SVG/voltar.svg" class="icon-svg-voltar" alt=""> Voltar</a>
+        </div>
+        
+        <h1 class="titulo-jogo">Central de Transportes <img src="img/camiao-logo.svg" alt="Camião TIR" class="icone-titulo"></h1>
+        <div class="subtitulo">Carrega o camião por ordens até 99 999!</div>
+    </div>
+</header>
+
+<main>
+    <div class="cartao-jogo-container" id="cartao-jogo">
+        
+        <div id="confetti-container" class="confetti-container"></div>
+        <div class="toast-msg" id="toast-msg">Mensagem entra aqui!</div>
+
+        <!-- ECRÃ DE SELEÇÃO -->
+        <div id="ecra-selecao" class="ecra">
+            <h2 class="titulo-menu">Escolhe o teu desafio:</h2>
+            
+            <!-- ANIMAÇÃO EXPLICATIVA (3.º ANO) -->
+            <div class="animacao-tutorial-dummy">
+    <!-- Estrada e Cenário -->
+    <div class="tut-estrada"></div>
+
+    <!-- CENA 1: Composição Direta (25 400) -->
+    <div class="tut-alvo tut-alvo-1">Encomenda: <strong>25 400</strong></div>
+
+    <div class="tut-camiao tut-camiao-1">
+        <!-- Pilhas na Carroçaria -->
+        <div class="tut-carga">
+            <div class="tut-pilha p-dm tut-drop-1"><span>2×</span><small>10 000</small></div>
+            <div class="tut-pilha p-um tut-drop-2"><span>5×</span><small>1 000</small></div>
+            <div class="tut-pilha p-c  tut-drop-3"><span>4×</span><small>100</small></div>
+        </div>
+        <!-- Camião TIR SVG Vetorial -->
+        <svg class="tut-svg-truck" viewBox="0 0 220 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Plataforma / Chassis -->
+            <rect x="6" y="68" width="152" height="10" rx="4" fill="#475569"/>
+            <rect x="6" y="64" width="148" height="5" rx="2" fill="#94a3b8"/>
+            <!-- Cabine -->
+            <path d="M158 24H192C197 24 201 27 203 32L212 52C213 55 214 58 214 61V72C214 75 211 78 208 78H158V24Z" fill="#0091ff"/>
+            <path d="M158 24H190C194 24 197 26 199 30L206 46H158V24Z" fill="#38bdf8"/>
+            <!-- Para-brisas -->
+            <path d="M166 30H191L198 46H166V30Z" fill="#e0f2fe"/>
+            <!-- Farol e Grelha -->
+            <rect x="208" y="60" width="6" height="8" rx="2" fill="#facc15"/>
+            <rect x="158" y="54" width="56" height="4" fill="#0284c7"/>
+            <!-- Rodas com Jantes -->
+            <circle cx="34" cy="79" r="12" fill="#1e293b"/><circle cx="34" cy="79" r="5" fill="#cbd5e1"/>
+            <circle cx="64" cy="79" r="12" fill="#1e293b"/><circle cx="64" cy="79" r="5" fill="#cbd5e1"/>
+            <circle cx="186" cy="79" r="12" fill="#1e293b"/><circle cx="186" cy="79" r="5" fill="#cbd5e1"/>
+        </svg>
+    </div>
+
+    <div class="tut-badge-ok tut-ok-1">
+        <span>25 400</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+
+    <!-- CENA 2: Carga Incompleta / Ordens (4 DM + 3 UM = 43 000) -->
+    <div class="tut-alvo tut-alvo-2">Guia: <strong>4 DM + 3 UM</strong></div>
+
+    <div class="tut-camiao tut-camiao-2">
+        <div class="tut-carga">
+            <!-- Já vem pré-carregada -->
+            <div class="tut-pilha p-dm"><span>4×</span><small>10 000</small></div>
+            <!-- Cai durante a cena -->
+            <div class="tut-pilha p-um tut-drop-4"><span>3×</span><small>1 000</small></div>
+        </div>
+        <svg class="tut-svg-truck" viewBox="0 0 220 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="68" width="152" height="10" rx="4" fill="#475569"/>
+            <rect x="6" y="64" width="148" height="5" rx="2" fill="#94a3b8"/>
+            <path d="M158 24H192C197 24 201 27 203 32L212 52C213 55 214 58 214 61V72C214 75 211 78 208 78H158V24Z" fill="#0091ff"/>
+            <path d="M158 24H190C194 24 197 26 199 30L206 46H158V24Z" fill="#38bdf8"/>
+            <path d="M166 30H191L198 46H166V30Z" fill="#e0f2fe"/>
+            <rect x="208" y="60" width="6" height="8" rx="2" fill="#facc15"/>
+            <rect x="158" y="54" width="56" height="4" fill="#0284c7"/>
+            <circle cx="34" cy="79" r="12" fill="#1e293b"/><circle cx="34" cy="79" r="5" fill="#cbd5e1"/>
+            <circle cx="64" cy="79" r="12" fill="#1e293b"/><circle cx="64" cy="79" r="5" fill="#cbd5e1"/>
+            <circle cx="186" cy="79" r="12" fill="#1e293b"/><circle cx="186" cy="79" r="5" fill="#cbd5e1"/>
+        </svg>
+    </div>
+
+    <div class="tut-badge-ok tut-ok-2">
+        <span>43 000</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+</div>
+            
+            <div class="grid-niveis">
+				<!-- NÍVEL 1: Palete com Contentores (Até 9 999) -->
+				<button class="btn-nivel-novo bg-roxo" onclick="iniciarJogo(1)">
+					<div class="nivel-icone-wrap">
+						<svg viewBox="0 0 48 48" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<!-- Base da Palete -->
+							<rect x="6" y="38" width="36" height="4" rx="1.5" fill="#d97706"/>
+							<rect x="9" y="34" width="6" height="4" fill="#b45309"/>
+							<rect x="21" y="34" width="6" height="4" fill="#b45309"/>
+							<rect x="33" y="34" width="6" height="4" fill="#b45309"/>
+							<!-- Contentor Laranja (1 000) -->
+							<rect x="8" y="18" width="15" height="16" rx="2.5" fill="#fb923c" stroke="#ffffff" stroke-width="1.5"/>
+							<line x1="12" y1="21" x2="12" y2="31" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round"/>
+							<line x1="19" y1="21" x2="19" y2="31" stroke="#ea580c" stroke-width="1.5" stroke-linecap="round"/>
+							<!-- Contentor Azul (100) -->
+							<rect x="25" y="21" width="15" height="13" rx="2.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+							<line x1="29" y1="24" x2="29" y2="31" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round"/>
+							<line x1="36" y1="24" x2="36" y2="31" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round"/>
+							<!-- Caixa Amarela no Topo (10) -->
+							<rect x="14" y="7" width="16" height="11" rx="2.5" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
+							<rect x="20" y="7" width="4" height="5" fill="#fef08a"/>
+						</svg>
+					</div>
+					<div class="nivel-texto-wrap">
+						<span class="nivel-titulo">Nível 1</span>
+						<small class="nivel-subtitulo">Até 9 999</small>
+					</div>
+				</button>
+				
+				<!-- NÍVEL 2: Camião TIR Pesado (Até 99 999) -->
+				<button class="btn-nivel-novo bg-amarelo" onclick="iniciarJogo(2)">
+					<div class="nivel-icone-wrap">
+						<svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<!-- Contentor Roxo (10 000) -->
+							<rect x="5" y="13" width="24" height="17" rx="3" fill="#a855f7" stroke="#ffffff" stroke-width="1.5"/>
+							<line x1="10" y1="16" x2="10" y2="27" stroke="#7e22ce" stroke-width="1.5" stroke-linecap="round"/>
+							<line x1="17" y1="16" x2="17" y2="27" stroke="#7e22ce" stroke-width="1.5" stroke-linecap="round"/>
+							<line x1="24" y1="16" x2="24" y2="27" stroke="#7e22ce" stroke-width="1.5" stroke-linecap="round"/>
+							<!-- Chassis -->
+							<rect x="4" y="30" width="27" height="4" rx="1.5" fill="#475569"/>
+							<!-- Cabine Azul -->
+							<path d="M31 16H38C39.5 16 40.7 16.9 41.2 18.3L43.5 24.5C43.8 25.3 44 26.2 44 27.1V32C44 33.1 43.1 34 42 34H31V16Z" fill="#0091ff" stroke="#ffffff" stroke-width="1.5"/>
+							<path d="M33.5 18.5H38.5L40.5 24H33.5V18.5Z" fill="#e0f2fe"/>
+							<circle cx="42.5" cy="29" r="1.5" fill="#facc15"/>
+							<!-- Rodas -->
+							<circle cx="10" cy="35" r="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+							<circle cx="19" cy="35" r="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+							<circle cx="37" cy="35" r="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+						</svg>
+					</div>
+					<div class="nivel-texto-wrap">
+						<span class="nivel-titulo">Nível 2</span>
+						<small class="nivel-subtitulo">Até 99 999</small>
+					</div>
+				</button>
+				
+				<!-- NÍVEL 3: Completar Carga (Carga Incompleta) -->
+				<button class="btn-nivel-novo bg-verde" onclick="iniciarJogo(3)">
+					<div class="nivel-icone-wrap">
+						<svg viewBox="0 0 48 48" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<!-- Base -->
+							<rect x="6" y="38" width="36" height="3.5" rx="1.5" fill="#475569"/>
+							<!-- Bloco já carregado à esquerda -->
+							<rect x="8" y="18" width="14" height="19" rx="2.5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5"/>
+							<!-- Espaço tracejado em falta à direita -->
+							<rect x="25" y="23" width="15" height="14" rx="2.5" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+							<!-- Bloco novo a descer para completar -->
+							<rect x="26.5" y="6" width="12" height="11" rx="2" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
+							<path d="M32.5 18V22M32.5 22L30 19.5M32.5 22L35 19.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+					</div>
+					<div class="nivel-texto-wrap">
+						<span class="nivel-titulo">Nível 3</span>
+						<small class="nivel-subtitulo">Carga Incompleta</small>
+					</div>
+				</button>
+
+				<!-- NÍVEL 4: Guia de Transporte + Escada de Ordens (Por Ordens) -->
+				<button class="btn-nivel-novo bg-azul" onclick="iniciarJogo(4)">
+					<div class="nivel-icone-wrap">
+						<svg viewBox="0 0 48 48" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<!-- Prancheta / Guia -->
+							<rect x="9" y="8" width="24" height="32" rx="3.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+							<rect x="16" y="5" width="10" height="5" rx="2" fill="#f59e0b"/>
+							<!-- Linhas da Guia -->
+							<line x1="13" y1="15" x2="27" y2="15" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+							<line x1="13" y1="20" x2="23" y2="20" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+							<!-- Mini Escada Decimal sobreposta no canto direito -->
+							<rect x="22" y="23" width="5" height="15" rx="1.2" fill="#9b59b6" stroke="#ffffff" stroke-width="1"/>
+							<rect x="27.5" y="26" width="5" height="12" rx="1.2" fill="#e67e22" stroke="#ffffff" stroke-width="1"/>
+							<rect x="33" y="29" width="5" height="9" rx="1.2" fill="#2ecc71" stroke="#ffffff" stroke-width="1"/>
+							<rect x="38.5" y="32" width="5" height="6" rx="1.2" fill="#f1c40f" stroke="#ffffff" stroke-width="1"/>
+						</svg>
+					</div>
+					<div class="nivel-texto-wrap">
+						<span class="nivel-titulo">Nível 4</span>
+						<small class="nivel-subtitulo">Por Ordens</small>
+					</div>
+				</button>
+			</div>
+        </div>
+
+        <!-- ECRÃ DE JOGO -->
+        <div id="ecra-jogo" class="ecra">
+            
+            <div class="status-bar-jogo">
+                <button class="btn-voltar-menu" onclick="voltarAoMenu()" id="btn-home-svg"></button>
+                <button id="btn-ajuda" class="btn-dica" onclick="abrirAjuda()"></button>
+                
+                <div class="badge-ronda"><span id="badge-ronda-svg"></span><span id="val-progresso">1</span>/<span id="val-total">10</span></div> 
+                <div class="progress-bg"><div id="progress-fill" class="progress-fill"></div></div>
+                
+                <div class="badge-erros"><span id="icone-erro-svg"></span> <span id="val-erradas">0</span></div>
+            </div>
+
+            <!-- Zona de Jogo do Camião -->
+            <div class="area-jogo-custom" id="game-area">
+                
+                <!-- ALVO DA ENCOMENDA -->
+                <div class="target-container" id="target-container">
+                    <span id="target-label">A encomenda é de</span> <span class="highlight-number" id="target-num">0</span>
+                </div>
+
+                <!-- O CAMIÃO -->
+                <div class="cenario-estrada">
+                    <div class="truck-wrapper" id="truck">
+                        <div class="truck-bed">
+                            <div id="cargo-area" class="cargo-area"></div>
+                            <div class="wheel wheel-back1"></div>
+                            <div class="wheel wheel-back2"></div>
+                        </div>
+                        <div class="truck-cabin">
+                            <div class="truck-window"></div>
+                            <div class="wheel wheel-front"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEEDBACK MENSAGEM -->
+                <div id="feedback-msg" class="feedback-msg">Faltam contentores!</div>
+
+                <!-- CONTROLOS DE CARGA (5 ORDENS + DESFAZER + ESVAZIAR) -->
+                <div class="controls-container" id="controls-container">
+                    <button id="btn-add-10000" class="btn-cargo btn-cargo-10000" onclick="adicionarCarga(10000)">+10 000<br><small>DM</small></button>
+                    <button id="btn-add-1000" class="btn-cargo btn-cargo-1000" onclick="adicionarCarga(1000)">+1 000<br><small>UM</small></button>
+                    <button id="btn-add-100" class="btn-cargo btn-cargo-100" onclick="adicionarCarga(100)">+100<br><small>C</small></button>
+                    <button id="btn-add-10" class="btn-cargo btn-cargo-10" onclick="adicionarCarga(10)">+10<br><small>D</small></button>
+                    <button id="btn-add-1" class="btn-cargo btn-cargo-1" onclick="adicionarCarga(1)">+1<br><small>U</small></button>
+                    
+                    <button class="btn-cargo btn-undo" onclick="desfazerUltimaCarga()">
+                        <img src="img/desfazer.svg" class="svg-btn-clear" alt="Desfazer">
+                        <small>Desfazer</small>
+                    </button>
+                    <button class="btn-cargo btn-clear" onclick="esvaziarCarga()">
+                        <img src="img/lixo.svg" class="svg-btn-clear" alt="Esvaziar">
+                        <small>Esvaziar</small>
+                    </button>
+                </div>
+
+                <!-- ENVIAR -->
+                <button class="btn-acao-camiao" id="btn-enviar" onclick="enviarCamiao()">
+                    ENVIAR CAMIÃO <img src="img/camiao.svg" class="svg-inline" alt="">
+                </button>
+            </div>
+            
+        </div>
+
+        <!-- ECRÃ DE TRANSIÇÃO (Nível Completo) -->
+        <div id="ecra-transicao" class="ecra">
+            <div class="icone-trofeu-fim">
+                <img src="img/trofeu.svg" class="svg-trofeu-fim" alt="Troféu">
+            </div>
+            <h2 class="end-title" id="transicao-title-text">
+                Nível Completo! <img src="img/estrela.svg" class="svg-inline" alt="">
+            </h2>
+            <div class="end-stats">
+                <p id="transicao-msg">Concluíste as entregas do nível!</p>
+            </div>
+            <div class="botoes-acao-container">
+                <button class="btn-acao secundario" onclick="reiniciarJogoAtual()">
+                    <img src="img/repetir.svg" class="svg-inline" alt=""> Repetir Nível
+                </button>
+                <button class="btn-acao primario" id="btn-proximo" onclick="proximoNivel()">
+                    Próximo Nível <img src="img/seta-direita.svg" class="svg-inline" alt="">
+                </button>
+                <button class="btn-acao terciario" onclick="voltarAoMenu()">
+                    Menu <img src="img/casa.svg" class="svg-inline" alt="">
+                </button>
+            </div>
+        </div>
+
+        <!-- ECRÃ DE FIM (Jogo Todo Completo) -->
+        <div id="ecra-fim" class="ecra">
+            <h2 class="end-title" id="end-title-text">
+                Missão Cumprida! <img src="img/festa.svg" class="svg-inline" alt="">
+            </h2>
+            <div class="end-stats">
+                Dominaste os números até 99 999! És um mestre da logística!<br><br>
+                Tiveste <strong id="final-erros" style="color:var(--cor-erro); font-size:2rem;">0</strong> erros no total.
+            </div>
+            <div class="botoes-acao-container">
+                <button class="btn-acao primario" onclick="voltarAoMenu()">
+                    JOGAR DE NOVO <img src="img/repetir.svg" class="svg-inline" alt="">
+                </button>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<div class="modal-ajuda-overlay" id="modal-ajuda">
+    <div class="modal-ajuda-box">
+        <button class="btn-fechar-modal" onclick="fecharAjuda()">✕</button>
+        <div class="ajuda-icone" id="ajuda-icone"><img src="img/lampada.svg" class="svg-inline" alt=""></div>
+        <div class="ajuda-texto" id="ajuda-texto">Dica: Adiciona as caixas certas para o valor exato. Podes usar a caixa de +10 e +5 nos níveis mais difíceis para ser mais rápido!</div>
+    </div>
+</div>
+
+<footer>
+    <p><span id="ano-atual"> </span><img src="../../../SVG/3_ano.webp" class="icon-svg-footer" alt=""> <a href="https://eb1pemarinheira.pt/" target="_blank" style="color:inherit; text-decoration:none; font-weight:700;">EB1/PE da Marinheira</a></p>
+</footer>
+
+<script>
+    if (document.getElementById('ano-atual')) {
+        document.getElementById('ano-atual').innerText = new Date().getFullYear();
+    }
+
+    // ==========================================
+    // SVGs BARRA DE ESTADO
+    // ==========================================
+    const SVG_HOME = `<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" style="margin-right:4px; vertical-align:middle;"><path d="M3 9.5L12 3l9 6.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.5z" fill="#fff" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="12" width="4" height="10" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/></svg> Menu`;
+    const SVG_STAR = `<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="#f1c40f" stroke="#f39c12" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px; vertical-align:middle;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+    const SVG_BULB = `<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px; vertical-align:middle;"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>`;
+    const SVG_ERRO = `<svg viewBox="0 0 14 14" width="0.8em" height="0.8em" style="margin-right: 5px; vertical-align: middle;"><path d="M2 2 L12 12 M12 2 L2 12" stroke="var(--cor-pt, #ff4757)" stroke-width="3" stroke-linecap="round" /></svg>`;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const btnHome = document.getElementById('btn-home-svg');
+        const badgeRonda = document.getElementById('badge-ronda-svg');
+        const btnAjuda = document.getElementById('btn-ajuda');
+        const iconeErro = document.getElementById('icone-erro-svg');
+
+        if (btnHome) btnHome.innerHTML = SVG_HOME;
+        if (btnAjuda) btnAjuda.innerHTML = SVG_BULB + ' Dica';
+        if (iconeErro) iconeErro.innerHTML = SVG_ERRO;
+        if (badgeRonda) badgeRonda.innerHTML = SVG_STAR;
+    });
+
+    function toggleMenu() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+        document.getElementById('hamburgerBtn').classList.toggle('open');
+    }
+
+    function abrirAjuda() {
+        const txtAjuda = document.getElementById('ajuda-texto');
+        if (txtAjuda) {
+            if (nivelAtual === 1) {
+                txtAjuda.innerHTML = "Usa os contentores de <strong>+1 000</strong> (UM), <strong>+100</strong> (C), <strong>+10</strong> (D) e <strong>+1</strong> (U) para formar o número exato!";
+            } else if (nivelAtual === 2) {
+                txtAjuda.innerHTML = "Atenção aos zeros! Tabela de ordens:<br><strong>DM</strong> (10 000) | <strong>UM</strong> (1 000) | <strong>C</strong> (100) | <strong>D</strong> (10) | <strong>U</strong> (1)";
+            } else if (nivelAtual === 3) {
+                txtAjuda.innerHTML = "O camião já traz alguma carga! Vê o que já está na carroçaria e adiciona <strong>apenas o que falta</strong> para atingir a encomenda.";
+            } else {
+                txtAjuda.innerHTML = "Lê cada ordem com atenção:<br><strong>DM</strong> = 10 000 | <strong>UM</strong> = 1 000 | <strong>C</strong> = 100 | <strong>D</strong> = 10 | <strong>U</strong> = 1";
+            }
+        }
+        document.getElementById('modal-ajuda').classList.add('active');
+        tocarSom('flip');
+    }
+
+    function fecharAjuda() {
+        document.getElementById('modal-ajuda').classList.remove('active');
+    }
+
+    /* =========================================
+       LÓGICA DO JOGO (3.º ANO - ATÉ 99 999)
+       ========================================= */
+    let erradas = 0;
+    let desafioAtual = 0;
+    const TOTAL_DESAFIOS = 10;
+
+    let nivelAtual = 1;
+    let targetNumber = 0;
+    let currentLoaded = 0;
+    let cargaInicialNivel3 = 0; // Guarda o valor total pré-carregado no Nível 3
+    let historicoCliques = [];   // Guarda cada clique do aluno para o Desfazer
+    let numerosUsadosNoNivel = new Set();
+    let isAnimating = false;
+
+    // DOM Elements
+    const elProgresso = document.getElementById('val-progresso');
+    const elTotal = document.getElementById('val-total');
+    const elErradas = document.getElementById('val-erradas');
+    const elProgressFill = document.getElementById('progress-fill');
+
+    const targetContainer = document.getElementById('target-container');
+    const elTargetLabel = document.getElementById('target-label');
+    const elTarget = document.getElementById('target-num');
+    const cargoArea = document.getElementById('cargo-area');
+    const controlsContainer = document.getElementById('controls-container');
+    const btnAdd10000 = document.getElementById('btn-add-10000');
+    const feedbackMsg = document.getElementById('feedback-msg');
+    const truck = document.getElementById('truck');
+
+	function atualizarVisualCarga(valorAlterado = null) {
+        cargoArea.innerHTML = '';
+
+        const ordens = [
+            { val: 10000, label: '10 000', qtd: Math.floor(currentLoaded / 10000) },
+            { val: 1000,  label: '1 000',  qtd: Math.floor((currentLoaded % 10000) / 1000) },
+            { val: 100,   label: '100',    qtd: Math.floor((currentLoaded % 1000) / 100) },
+            { val: 10,    label: '10',     qtd: Math.floor((currentLoaded % 100) / 10) },
+            { val: 1,     label: '1',      qtd: currentLoaded % 10 }
+        ];
+
+        ordens.forEach(o => {
+            if (o.qtd > 0) {
+                const pilha = document.createElement('div');
+                pilha.className = `pilha-ordem pilha-${o.val}`;
+                if (valorAlterado === o.val) {
+                    pilha.classList.add('pilha-animada');
+                }
+                pilha.innerHTML = `
+                    <span class="pilha-qtd">${o.qtd}×</span>
+                    <span class="pilha-valor">${o.label}</span>
+                `;
+                cargoArea.appendChild(pilha);
+            }
+        });
+    }
+
+
+
+    // Formata números com espaço nos milhares (ex: 43 250)
+    function formatarNum(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function mostrarEcra(id) {
+        document.querySelectorAll('.ecra').forEach(e => e.style.display = 'none');
+        document.getElementById(id).style.display = 'flex';
+    }
+
+    function iniciarJogo(nivel) {
+        nivelAtual = nivel;
+        erradas = 0;
+        desafioAtual = 0;
+        numerosUsadosNoNivel.clear();
+
+        document.getElementById('confetti-container').innerHTML = '';
+
+        // No Nível 1 (até 9 999) oculta +10 000; nos níveis 2, 3 e 4 mostra as 5 ordens
+        if (nivelAtual === 1) {
+            btnAdd10000.style.display = 'none';
+            controlsContainer.classList.add('nivel-1-grid');
+        } else {
+            btnAdd10000.style.display = 'flex';
+            controlsContainer.classList.remove('nivel-1-grid');
+        }
+
+        atualizarPlacar();
+        mostrarEcra('ecra-jogo');
+        novaEncomenda();
+    }
+
+    function reiniciarJogoAtual() { iniciarJogo(nivelAtual); }
+
+    function proximoNivel() {
+        if (nivelAtual < 4) iniciarJogo(nivelAtual + 1);
+        else voltarAoMenu();
+    }
+
+    function voltarAoMenu() {
+        document.getElementById('confetti-container').innerHTML = '';
+        mostrarEcra('ecra-selecao');
+    }
+
+    function atualizarPlacar() {
+        let desafioDisplay = Math.min(desafioAtual + 1, TOTAL_DESAFIOS);
+        if (elErradas) elErradas.textContent = erradas;
+        if (elProgresso) elProgresso.textContent = desafioDisplay;
+        if (elTotal) elTotal.textContent = TOTAL_DESAFIOS;
+
+        const percentagem = (desafioDisplay / TOTAL_DESAFIOS) * 100;
+        if (elProgressFill) elProgressFill.style.width = percentagem + '%';
+    }
+
+    /* =========================================
+       GERADOR DE NÚMEROS DO 3.º ANO
+       ========================================= */
+    function gerarNumeroUnico() {
+        let num = 0;
+        let tentativas = 0;
+
+        do {
+            tentativas++;
+            if (nivelAtual === 1) {
+                // Nível 1: 1 000 a 9 999 (evita ter demasiadas unidades/dezenas repetidas para não encher o camião de 27 caixas)
+                let um = Math.floor(Math.random() * 9) + 1;
+                let c  = Math.floor(Math.random() * 10);
+                let d  = Math.floor(Math.random() * 6);
+                let u  = Math.floor(Math.random() * 6);
+                num = um * 1000 + c * 100 + d * 10 + u;
+            } else {
+                // Níveis 2, 3 e 4: 10 000 a 99 999
+                let dm = Math.floor(Math.random() * 9) + 1;
+                let um = Math.floor(Math.random() * 6);
+                let c  = Math.floor(Math.random() * 6);
+                let d  = Math.floor(Math.random() * 6);
+                let u  = Math.floor(Math.random() * 6);
+
+                // Força zeros intercalados em metade das rondas (ex: 40 305, 72 040)
+                if (desafioAtual % 2 === 1) {
+                    const posZero = Math.floor(Math.random() * 3);
+                    if (posZero === 0) { um = 0; d = 0; }
+                    else if (posZero === 1) { c = 0; u = 0; }
+                    else { um = 0; c = 0; }
+                }
+
+                num = dm * 10000 + um * 1000 + c * 100 + d * 10 + u;
+            }
+        } while (numerosUsadosNoNivel.has(num) && tentativas < 50);
+
+        numerosUsadosNoNivel.add(num);
+        return num;
+    }
+
+    function formatarPorOrdens(num) {
+        const dm = Math.floor(num / 10000);
+        const um = Math.floor((num % 10000) / 1000);
+        const c  = Math.floor((num % 1000) / 100);
+        const d  = Math.floor((num % 100) / 10);
+        const u  = num % 10;
+
+        let partes = [];
+        if (dm > 0) partes.push(`${dm} DM`);
+        if (um > 0) partes.push(`${um} UM`);
+        if (c > 0)  partes.push(`${c} C`);
+        if (d > 0)  partes.push(`${d} D`);
+        if (u > 0)  partes.push(`${u} U`);
+
+        return partes.join(' + ');
+    }
+
+    function criarElementoCaixa(valor) {
+        let box = document.createElement('div');
+        box.dataset.valor = valor;
+        if (valor === 10000)      { box.className = 'box-10000'; box.textContent = '10 000'; }
+        else if (valor === 1000)  { box.className = 'box-1000';  box.textContent = '1 000'; }
+        else if (valor === 100)   { box.className = 'box-100';   box.textContent = '100'; }
+        else if (valor === 10)    { box.className = 'box-10';    box.textContent = '10'; }
+        else                      { box.className = 'box-1';     box.textContent = '1'; }
+        return box;
+    }
+
+    /* =========================================
+       MECÂNICA DO CAMIÃO DE CARGA
+       ========================================= */
+	function novaEncomenda() {
+        isAnimating = false;
+        cargaInicialNivel3 = 0;
+        historicoCliques = [];
+        currentLoaded = 0;
+        cargoArea.innerHTML = '';
+        feedbackMsg.style.opacity = '0';
+
+        targetNumber = gerarNumeroUnico();
+
+        targetContainer.classList.remove('modo-extenso');
+        if (nivelAtual === 4) {
+            targetContainer.classList.add('modo-extenso');
+            elTargetLabel.textContent = 'Carrega a carga:';
+            elTarget.textContent = formatarPorOrdens(targetNumber);
+        } else if (nivelAtual === 3) {
+            elTargetLabel.textContent = 'Completa até';
+            elTarget.textContent = formatarNum(targetNumber);
+            prepararCargaParcial(targetNumber);
+        } else {
+            elTargetLabel.textContent = 'A encomenda é de';
+            elTarget.textContent = formatarNum(targetNumber);
+        }
+
+        truck.style.transition = 'none';
+        truck.style.transform = 'translateX(-1000px)';
+        setTimeout(() => {
+            truck.style.transition = 'transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            truck.style.transform = 'translateX(0)';
+            tocarSom('driveIn');
+        }, 50);
+    }
+
+	function prepararCargaParcial(num) {
+        const ordens = [
+            { valor: 10000, qtd: Math.floor(num / 10000) },
+            { valor: 1000,  qtd: Math.floor((num % 10000) / 1000) },
+            { valor: 100,   qtd: Math.floor((num % 1000) / 100) },
+            { valor: 10,    qtd: Math.floor((num % 100) / 10) },
+            { valor: 1,     qtd: num % 10 }
+        ].filter(o => o.qtd > 0);
+
+        const qtdOrdensPre = Math.max(1, Math.floor(ordens.length / 2));
+        ordens.sort(() => Math.random() - 0.5);
+
+        let somaInicial = 0;
+        for (let i = 0; i < qtdOrdensPre; i++) {
+            somaInicial += ordens[i].valor * ordens[i].qtd;
+        }
+
+        cargaInicialNivel3 = somaInicial;
+        restaurarCargaInicial();
+    }
+
+    function restaurarCargaInicial() {
+        historicoCliques = [];
+        currentLoaded = cargaInicialNivel3;
+        atualizarVisualCarga();
+    }
+
+    function adicionarCarga(valor) {
+        if (isAnimating) return;
+
+        // Evita ultrapassar 99 999 (limite do currículo do 3.º ano)
+        if (currentLoaded + valor > 99999) {
+            feedbackMsg.textContent = 'Limite máximo do camião é 99 999!';
+            feedbackMsg.style.opacity = '1';
+            tocarSom('erro');
+            return;
+        }
+
+        // Verifica se este clique vai provocar um agrupamento de ordem (ex: passar de 900 para 1000)
+        const ordemAntes = Math.floor((currentLoaded % (valor * 10)) / valor);
+        const houveMerge = (ordemAntes === 9);
+
+        currentLoaded += valor;
+        historicoCliques.push(valor);
+        feedbackMsg.style.opacity = '0';
+
+        if (houveMerge) {
+            tocarSom('magia');
+            atualizarVisualCarga(valor * 10); // Anima a barra da ordem superior criada
+        } else {
+            tocarSom('plop');
+            atualizarVisualCarga(valor);
+        }
+    }
+
+    function verificarMerge() {
+        const regrasMerge = [
+            { origem: '.box-1',    destino: 10 },
+            { origem: '.box-10',   destino: 100 },
+            { origem: '.box-100',  destino: 1000 },
+            { origem: '.box-1000', destino: 10000 }
+        ];
+
+        for (let regra of regrasMerge) {
+            // Apenas agrupa caixas que não sejam fixas do Nível 3 (ou todas se houver 10)
+            let caixas = cargoArea.querySelectorAll(regra.origem);
+            if (caixas.length >= 10) {
+                isAnimating = true;
+                let elementsToRemove = [];
+                for (let i = 0; i < 10; i++) elementsToRemove.push(caixas[i]);
+
+                elementsToRemove.forEach(el => { el.style.animation = 'mergeOut 0.3s forwards'; });
+                tocarSom('magia');
+
+                setTimeout(() => {
+                    elementsToRemove.forEach(el => el.remove());
+
+                    let novaCaixa = criarElementoCaixa(regra.destino);
+                    novaCaixa.classList.add('merged-box');
+                    cargoArea.appendChild(novaCaixa);
+
+                    isAnimating = false;
+                    verificarMerge(); // Verifica em cascata (ex: 10x100 -> 1000)
+                }, 300);
+                return;
+            }
+        }
+    }
+
+    function desfazerUltimaCarga() {
+        if (isAnimating) return;
+
+        if (historicoCliques.length === 0) {
+            if (nivelAtual === 3 && cargaInicialNivel3 > 0) {
+                feedbackMsg.textContent = 'Essa carga já vinha na encomenda!';
+                feedbackMsg.style.opacity = '1';
+                tocarSom('erro');
+            }
+            return;
+        }
+
+        const ultimoValor = historicoCliques.pop();
+        currentLoaded = Math.max(cargaInicialNivel3, currentLoaded - ultimoValor);
+        feedbackMsg.style.opacity = '0';
+        tocarSom('clear');
+        atualizarVisualCarga(ultimoValor);
+    }
+
+    function esvaziarCarga(silencioso = false) {
+        if (isAnimating) return;
+
+        if (nivelAtual === 3 && cargaInicialNivel3 > 0) {
+            restaurarCargaInicial();
+        } else {
+            historicoCliques = [];
+            currentLoaded = 0;
+            atualizarVisualCarga();
+        }
+
+        feedbackMsg.style.opacity = '0';
+        if (!silencioso) tocarSom('clear');
+    }
+
+	function enviarCamiao() {
+        if (isAnimating) return;
+
+        if (currentLoaded === targetNumber) {
+            isAnimating = true;
+            desafioAtual++;
+            atualizarPlacar();
+            tocarSom('horn');
+
+            feedbackMsg.style.color = '#27ae60';
+            feedbackMsg.textContent = (nivelAtual === 4) 
+                ? `Excelente! Formaste o número ${formatarNum(targetNumber)}!` 
+                : `Perfeito! Encomenda de ${formatarNum(targetNumber)} pronta!`;
+            feedbackMsg.style.opacity = '1';
+
+            // 1. Tempo de leitura antes de o camião arrancar (1500ms = 1,5 segundos)
+            setTimeout(() => {
+                truck.style.transition = 'transform 1s ease-in';
+                truck.style.transform = 'translateX(1000px)';
+            }, 1500);
+
+            // 2. Tempo total até carregar o próximo desafio (1500ms + 1200ms da viagem = 2700ms)
+            setTimeout(() => {
+                feedbackMsg.style.opacity = '0';
+                feedbackMsg.style.color = '';
+                if (desafioAtual >= TOTAL_DESAFIOS) finalizarNivel();
+                else novaEncomenda();
+            }, 2700);
+
+        } else {
+            erradas++;
+            atualizarPlacar();
+            tocarSom('erro');
+
+            truck.classList.add('shake');
+            setTimeout(() => truck.classList.remove('shake'), 400);
+
+            feedbackMsg.style.color = '';
+            const loadedFmt = formatarNum(currentLoaded);
+            if (currentLoaded < targetNumber) {
+                feedbackMsg.textContent = `Atenção! Tens ${loadedFmt} no camião. Faltam contentores!`;
+            } else {
+                feedbackMsg.textContent = `Ups! Carregaste ${loadedFmt}. É demais!`;
+            }
+            feedbackMsg.style.opacity = '1';
+        }
+    }
+
+    function finalizarNivel() {
+        elProgressFill.style.width = `100%`;
+        tocarSom('vitoria');
+        dispararConfetis();
+
+        setTimeout(() => {
+            if (nivelAtual === 4) {
+                mostrarEcra('ecra-fim');
+                document.getElementById('final-erros').textContent = erradas;
+            } else {
+                mostrarEcra('ecra-transicao');
+                document.getElementById('transicao-msg').innerHTML = `Concluíste as ${TOTAL_DESAFIOS} entregas do nível!<br>Erraste ${erradas} vezes.`;
+            }
+        }, 500);
+    }
+
+    /* =========================================
+       SISTEMA DE SOM E CONFETIS DO TEMPLATE
+       ========================================= */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    document.body.addEventListener('click', function initAudio() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        document.body.removeEventListener('click', initAudio);
+    });
+
+    function tocarSom(tipo) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const agora = audioCtx.currentTime;
+
+        if (tipo === 'flip') {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(400, agora); osc.frequency.exponentialRampToValueAtTime(600, agora + 0.1);
+            gain.gain.setValueAtTime(0.05, agora); gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.1);
+            osc.start(agora); osc.stop(agora + 0.1);
+        } else if (tipo === 'erro') {
+            osc.type = 'square'; osc.frequency.setValueAtTime(150, agora);
+            gain.gain.setValueAtTime(0.1, agora); gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.3);
+            osc.start(agora); osc.stop(agora + 0.3);
+        } else if (tipo === 'vitoria') {
+            const notas = [523.25, 659.25, 783.99, 1046.50];
+            notas.forEach((freq, i) => {
+                const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+                o.connect(g); g.connect(audioCtx.destination); o.type = 'sine'; o.frequency.value = freq;
+                g.gain.setValueAtTime(0.1, agora + i * 0.15); g.gain.exponentialRampToValueAtTime(0.01, agora + i * 0.15 + 0.3);
+                o.start(agora + i * 0.15); o.stop(agora + i * 0.15 + 0.3);
+            });
+        } else if (tipo === 'plop') {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(400, agora); osc.frequency.exponentialRampToValueAtTime(800, agora + 0.1);
+            gain.gain.setValueAtTime(0.2, agora); gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.15);
+            osc.start(agora); osc.stop(agora + 0.15);
+        } else if (tipo === 'magia') {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(400, agora); osc.frequency.exponentialRampToValueAtTime(1000, agora + 0.2);
+            gain.gain.setValueAtTime(0, agora); gain.gain.linearRampToValueAtTime(0.15, agora + 0.1); gain.gain.linearRampToValueAtTime(0, agora + 0.3);
+            osc.start(agora); osc.stop(agora + 0.3);
+        } else if (tipo === 'clear') {
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(300, agora); osc.frequency.exponentialRampToValueAtTime(100, agora + 0.2);
+            gain.gain.setValueAtTime(0.1, agora); gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.2);
+            osc.start(agora); osc.stop(agora + 0.2);
+        } else if (tipo === 'horn') {
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(250, agora);
+            gain.gain.setValueAtTime(0.2, agora); gain.gain.setValueAtTime(0.2, agora + 0.15); gain.gain.setValueAtTime(0, agora + 0.16);
+            gain.gain.setValueAtTime(0.2, agora + 0.2); gain.gain.exponentialRampToValueAtTime(0.01, agora + 0.4);
+            osc.start(agora); osc.stop(agora + 0.4);
+        } else if (tipo === 'driveIn') {
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(100, agora); osc.frequency.linearRampToValueAtTime(150, agora + 0.5);
+            gain.gain.setValueAtTime(0, agora); gain.gain.linearRampToValueAtTime(0.1, agora + 0.2); gain.gain.linearRampToValueAtTime(0, agora + 0.6);
+            osc.start(agora); osc.stop(agora + 0.6);
+        }
+    }
+
+    function dispararConfetis() {
+        const container = document.getElementById('confetti-container');
+        if (!container) return;
+        container.innerHTML = "";
+        const colors = ['#ff4757', '#2ed573', '#0091ff', '#ffa502', '#9b59b6'];
+
+        for (let i = 0; i < 80; i++) {
+            let conf = document.createElement('div');
+            conf.className = 'confetti';
+            conf.style.left = Math.floor(Math.random() * 100) + '%';
+            conf.style.top = '-20px';
+            conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            conf.style.animationDelay = (Math.random() * 1.5) + 's';
+            container.appendChild(conf);
+        }
+    }
+
+    window.onload = () => mostrarEcra('ecra-selecao');
+</script>
+<script type="module" src="/contador.js"></script>
+</body>
+</html>
