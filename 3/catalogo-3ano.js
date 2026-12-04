@@ -72,6 +72,7 @@ const todosOsJogos =[
 	{ nome: "Primeiros Socorros", icone: "icones/primeiros_socorros.png", link: "em/primeiros-socorros/", cat: "em" },
 	{ nome: "Missão TIC", icone: "icones/missao_tic.png", link: "em/missao-tic/", cat: "em" },
 	{ nome: "Os Media", icone: "icones/os_media.png", link: "em/media/", cat: "em" },
-	{ nome: "Super Sopa de Letras", icone: "icones/sopa_letras_em.png", link: "em/sopa-letras/", cat: "em" }
+	{ nome: "Super Sopa de Letras", icone: "icones/sopa_letras_em.png", link: "em/sopa-letras/", cat: "em" },
+	{ nome: "Estados da Matéria", icone: "icones/estados_materia.png", link: "em/estados-materia/", cat: "em" }
 
 ];

@@ -272,6 +272,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "Missão TIC", icone: "3/icones/missao_tic.png", link: "3/em/missao-tic/", ano: "3º Ano" },
 	{ nome: "Os Media", icone: "3/icones/os_media.png", link: "3/em/media/", ano: "3º Ano" },
 	{ nome: "Super Sopa de Letras", icone: "3/icones/sopa_letras_em.png", link: "3/em/sopa-letras/", ano: "3º Ano" },
+	{ nome: "Estados da Matéria", icone: "3/icones/estados_materia.png", link: "3/em/estados-materia/", ano: "3º Ano" },
 
 	// ------------------------------------
 	// 4º ANO
