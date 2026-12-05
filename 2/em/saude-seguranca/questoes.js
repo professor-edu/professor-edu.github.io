@@ -18,9 +18,8 @@ const CONFIG_JOGO = {
                 {
                     id: 101,
                     tipo: "padrao",
-                    pergunta: "Como se chama o documento onde ficam registadas todas as vacinas que tomas ao longo da vida?",
+                    pergunta: "Como se chama o documento onde ficam registadas <span class='destaque-amarelo'>todas as vacinas</span> que tomas ao longo da vida?",
                     imagemPergunta: "img/boletim_saude.jpg",
-                    audio: "audios/n1_boletim.mp3",
                     dica: "É um documento próprio da área da saúde onde os enfermeiros anotam cada vacina.",
                     opcoes: [
                         "Boletim individual de saúde",
@@ -32,7 +31,7 @@ const CONFIG_JOGO = {
                 {
                     id: 102,
                     tipo: "padrao",
-                    pergunta: "Qual é a principal função das vacinas no nosso organismo?",
+                    pergunta: "Qual é a principal <span class='destaque-amarelo'>função das vacinas</span> no nosso organismo?",
                     imagemPergunta: "img/vacina.jpg",
                     dica: "As vacinas preparam o corpo antes de ficarmos doentes.",
                     opcoes: [
@@ -45,7 +44,7 @@ const CONFIG_JOGO = {
                 {
                     id: 103,
                     tipo: "padrao",
-                    pergunta: "Para que servem os antibióticos?",
+                    pergunta: "Para que servem os <span class='destaque-fundo'>antibióticos</span>?",
                     imagemPergunta: "img/antibiotico_xarope.jpg",
                     dica: { tipo: "50-50" },
                     opcoes: [
@@ -67,7 +66,7 @@ const CONFIG_JOGO = {
                 {
                     id: 105,
                     tipo: "lacuna",
-                    pergunta: "Os antibióticos e outros medicamentos só devem ser tomados quando receitados por um ________.",
+                    pergunta: "Os antibióticos e outros medicamentos <span class='destaque-texto-verde'>só devem ser tomados</span> quando receitados por um ________.",
                     imagemPergunta: "img/medico_consulta.jpg",
                     dica: { tipo: "highlight" },
                     opcoes: ["médico", "professor", "vizinho"],
@@ -85,7 +84,7 @@ const CONFIG_JOGO = {
                 {
                     id: 107,
                     tipo: "dupla-opcao",
-                    pergunta: "Os medicamentos são todos iguais e servem para curar qualquer doença.",
+                    pergunta: "Os <span class='destaque-badge'>medicamentos</span> são todos iguais e servem para curar qualquer doença.",
                     imagemPergunta: "img/medicamentos_varios.jpg",
                     dica: "Cada doença precisa de um tratamento específico indicado pelo médico.",
                     opcoes: ["Verdadeiro", "Falso"],
@@ -94,7 +93,7 @@ const CONFIG_JOGO = {
                 {
                     id: 108,
                     tipo: "dupla-opcao",
-                    pergunta: "As vacinas protegem-nos das doenças infeciosas.",
+                    pergunta: "As <span class='destaque-badge'>vacinas</span> protegem-nos das doenças infeciosas.",
                     imagemPergunta: "img/vacina.jpg",
                     dica: { tipo: "highlight" },
                     opcoes: ["Verdadeiro", "Falso"],
@@ -103,7 +102,7 @@ const CONFIG_JOGO = {
                 {
                     id: 109,
                     tipo: "dupla-opcao",
-                    pergunta: "Tomar antibióticos ajuda a curar uma simples dor de cabeça.",
+                    pergunta: "Tomar <span class='destaque-badge'>antibióticos</span> ajuda a curar uma simples dor de cabeça.",
                     imagemPergunta: "img/antibiotico_xarope.jpg",
                     dica: "Os antibióticos combatem apenas infeções causadas por bactérias.",
                     opcoes: ["Verdadeiro", "Falso"],
@@ -112,7 +111,7 @@ const CONFIG_JOGO = {
                 {
                     id: 110,
                     tipo: "dupla-opcao",
-                    pergunta: "É seguro tomar um antibiótico quando é receitado pelo médico.",
+                    pergunta: "É <span class='destaque-fundo'>seguro</span> tomar um antibiótico quando é receitado pelo médico.",
                     imagemPergunta: "img/medico_consulta.jpg",
                     dica: "O médico avalia o problema de saúde e indica a dose certa.",
                     opcoes: ["Verdadeiro", "Falso"],
@@ -121,7 +120,7 @@ const CONFIG_JOGO = {
                 {
                     id: 111,
                     tipo: "dupla-opcao",
-                    pergunta: "Quando tomamos as vacinas ao longo da vida, ajudamos a proteger a nossa saúde e a saúde de todos.",
+                    pergunta: "Quando tomamos as <span class='destaque-amarelo'>vacinas</span> ao longo da vida,\n ajudamos a proteger a nossa saúde e a saúde de todos.",
                     imagemPergunta: "img/vacina.jpg",
                     dica: { tipo: "50-50" },
                     opcoes: ["Verdadeiro", "Falso"],
@@ -130,7 +129,7 @@ const CONFIG_JOGO = {
                 {
                     id: 112,
                     tipo: "dupla-opcao",
-                    pergunta: "Uma criança pode mexer sozinha na caixa dos medicamentos lá de casa se sentir dor de barriga.",
+                    pergunta: "Uma criança pode <span class='destaque-texto-vermelho'>mexer</span> sozinha na caixa dos medicamentos lá de casa se sentir dor de barriga.",
                     imagemPergunta: "img/medicamentos_varios.jpg",
                     dica: "Os medicamentos mal utilizados podem causar intoxicações graves.",
                     opcoes: ["Verdadeiro", "Falso"],
@@ -176,8 +175,7 @@ const CONFIG_JOGO = {
                 {
                     id: 116,
                     tipo: "ordenar",
-                    pergunta: "Ordena os passos corretos quando ficas doente com uma infeção:",
-                    audio: "audios/n1_ordenar_medico.mp3",
+                    pergunta: "Ordena os <span class='destaque-fundo'>passos corretos</span> quando ficas doente com uma infeção:",
                     dica: "Primeiro vamos à consulta, depois compramos o remédio e só depois o tomamos.",
                     itens: [
                         { texto: "Ir à consulta com o médico", img: "img/medico_consulta.jpg" },
@@ -189,7 +187,7 @@ const CONFIG_JOGO = {
                 {
                     id: 117,
                     tipo: "dupla-opcao",
-                    pergunta: "Os antibióticos podem ser tomados sem receita médica sempre que nos apetecer.",
+                    pergunta: "Os <span class='destaque-amarelo'>antibióticos</span> podem ser tomados sem receita médica sempre que nos apetecer.",
                     imagemPergunta: "img/antibiotico_xarope.jpg",
                     dica: { tipo: "highlight" },
                     opcoes: ["Verdadeiro", "Falso"],
@@ -220,7 +218,7 @@ const CONFIG_JOGO = {
                 {
                     id: 120,
                     tipo: "dupla-opcao",
-                    pergunta: "As vacinas são a melhor forma de prevenir certas doenças graves ao longo da vida.",
+                    pergunta: "As vacinas são a melhor forma de <span class='destaque-texto-verde'>prevenir</span> certas doenças graves ao longo da vida.",
                     imagemPergunta: "img/boletim_saude.jpg",
                     dica: "Por isso existe um plano de vacinação desde que nascemos.",
                     opcoes: ["Verdadeiro", "Falso"],
@@ -243,8 +241,7 @@ const CONFIG_JOGO = {
                 {
                     id: 201,
                     tipo: "opcoes-imagem",
-                    pergunta: "Qual destas imagens mostra um comportamento de risco dentro de casa?",
-                    audio: "audios/n2_risco_casa.mp3",
+                    pergunta: "Qual destas imagens mostra um <span class='destaque-texto-vermelho'>comportamento de risco</span> dentro de casa?",
                     dica: "Mexer em objetos cortantes sem supervisão é muito perigoso.",
                     opcoesImagem: [
                         { img: "img/risco_faca.jpg", alt: "Criança a mexer numa faca", valor: "Mexer numa faca sozinho" },
@@ -256,9 +253,8 @@ const CONFIG_JOGO = {
                 {
                     id: 202,
                     tipo: "padrao",
-                    pergunta: "Se ocorrer um sismo e estiveres dentro de um edifício, quais são os 3 gestos de proteção?",
+                    pergunta: "Se ocorrer um <span class='destaque-amarelo'>sismo</span> e estiveres dentro de um edifício,\n quais são os 3 gestos de proteção?",
                     imagemPergunta: "img/sismo_protecao.jpg",
-                    audio: "audios/n2_sismo.mp3",
                     dica: "Procura abrigo debaixo de uma mesa resistente ou junto a uma parede mestra.",
                     opcoes: [
                         "Baixar, proteger e aguardar",
@@ -270,7 +266,7 @@ const CONFIG_JOGO = {
                 {
                     id: 203,
                     tipo: "padrao",
-                    pergunta: "Se estiveres na rua durante um sismo, o que deves fazer?",
+                    pergunta: "Se estiveres na rua durante um <span class='destaque-amarelo'>sismo</span>,\n o que deves fazer?",
                     imagemPergunta: "img/sismo_rua.jpg",
                     dica: { tipo: "50-50" },
                     opcoes: [
@@ -283,7 +279,7 @@ const CONFIG_JOGO = {
                 {
                     id: 204,
                     tipo: "padrao",
-                    pergunta: "Em caso de incêndio num edifício, como deves sair para a rua?",
+                    pergunta: "Em caso de <span class='destaque-amarelo'>incêndio</span> num edifício,\n como deves sair para a rua?",
                     imagemPergunta: "img/incendio_escadas.jpg",
                     dica: "Em caso de incêndio, a eletricidade pode falhar e ficarás preso.",
                     opcoes: [
@@ -305,7 +301,7 @@ const CONFIG_JOGO = {
                 {
                     id: 206,
                     tipo: "padrao",
-                    pergunta: "Em caso de cheias ou inundações dentro de casa, qual é a medida mais segura?",
+                    pergunta: "Em caso de cheias ou inundações dentro de casa,\n qual é a medida mais segura?",
                     imagemPergunta: "img/cheias_inundacao.jpg",
                     dica: "A água conduz eletricidade e pode subir rapidamente nos pisos baixos.",
                     opcoes: [
@@ -318,7 +314,7 @@ const CONFIG_JOGO = {
                 {
                     id: 207,
                     tipo: "padrao",
-                    pergunta: "Nos dias de temperaturas muito baixas (frio intenso), como te deves proteger?",
+                    pergunta: "Nos dias de temperaturas muito baixas (frio intenso),\n como te deves proteger?",
                     imagemPergunta: "img/frio_roupa.jpg",
                     dica: "Várias camadas ajudam a manter o calor do corpo.",
                     opcoes: [
@@ -331,16 +327,16 @@ const CONFIG_JOGO = {
                 {
                     id: 208,
                     tipo: "dupla-opcao",
-                    pergunta: "Atravessar a passadeira a olhar para o telemóvel é um comportamento de risco.",
+                    pergunta: "Atravessar a passadeira a olhar para o telemóvel é um...",
                     imagemPergunta: "img/risco_telemovel_rua.jpg",
                     dica: "Na rua precisamos de toda a atenção para ver e ouvir os carros.",
-                    opcoes: ["Comportamento de risco", "Comportamento seguro"],
+                    opcoes: ["Comportamento seguro", "Comportamento de risco"],
                     correta: "Comportamento de risco"
                 },
                 {
                     id: 209,
                     tipo: "dupla-opcao",
-                    pergunta: "Lavar bem as mãos e os alimentos crus antes das refeições:",
+                    pergunta: "Lavar bem as mãos e os alimentos crus antes das refeições é um...",
                     imagemPergunta: "img/lavar_maos.jpg",
                     dica: { tipo: "highlight" },
                     opcoes: ["Comportamento seguro", "Comportamento de risco"],
@@ -352,7 +348,7 @@ const CONFIG_JOGO = {
                     pergunta: "Comer um iogurte ou ovos fora do prazo de validade:",
                     imagemPergunta: "img/alimento_estragado.jpg",
                     dica: "Alimentos estragados podem causar uma intoxicação alimentar.",
-                    opcoes: ["Comportamento de risco", "Comportamento seguro"],
+                    opcoes: ["Comportamento seguro", "Comportamento de risco"],
                     correta: "Comportamento de risco"
                 },
                 {
@@ -370,13 +366,13 @@ const CONFIG_JOGO = {
                     pergunta: "Partilhar a escova de dentes ou o pente com os colegas:",
                     imagemPergunta: "img/higiene_pessoal.jpg",
                     dica: { tipo: "50-50" },
-                    opcoes: ["Comportamento de risco", "Comportamento seguro"],
+                    opcoes: ["Comportamento seguro", "Comportamento de risco"],
                     correta: "Comportamento de risco"
                 },
                 {
                     id: 213,
                     tipo: "padrao",
-                    pergunta: "O que significa encontrar um aviso de «Água não potável» junto a um fontanário?",
+                    pergunta: "O que significa encontrar um aviso de <span class='destaque-fundo'>Água não potável</span> junto a uma fonte?",
                     imagemPergunta: "img/agua_nao_potavel.jpg",
                     dica: "Água imprópria para consumo contém micróbios que fazem mal à saúde.",
                     opcoes: [
@@ -389,7 +385,7 @@ const CONFIG_JOGO = {
                 {
                     id: 214,
                     tipo: "opcoes-imagem",
-                    pergunta: "Qual destes alimentos NÃO deves comer para evitar ficar doente?",
+                    pergunta: "Qual destes alimentos <span class='destaque-texto-vermelho'>NÃO</span> deves comer para evitar ficar doente?",
                     dica: "Observa com atenção o aspeto dos alimentos.",
                     opcoesImagem: [
                         { img: "img/limao_bolor.jpg", alt: "Fruta com bolor", valor: "Fruta com bolor" },
@@ -432,19 +428,19 @@ const CONFIG_JOGO = {
                 {
                     id: 218,
                     tipo: "ordenar",
-                    pergunta: "Ordena a sequência correta de atuação quando começa um sismo na sala de aula:",
+                    pergunta: "Ordena a sequência correta de atuação quando começa um sismo na sala de aula.",
                     dica: "Primeiro baixas-te, depois proteges a cabeça e por fim aguardas que passe.",
                     itens: [
-                        { texto: "1. Baixar junto ao chão", img: "img/sismo_protecao.jpg" },
-                        { texto: "2. Proteger a cabeça debaixo da mesa", img: "img/sismo_protecao.jpg" },
-                        { texto: "3. Aguardar até o abalo terminar", img: "img/sismo_protecao.jpg" }
+                        { texto: "Baixar junto ao chão", img: "img/sismo_protecao.jpg" },
+                        { texto: "Proteger a cabeça debaixo da mesa", img: "img/sismo_protecao.jpg" },
+                        { texto: "Aguardar até o abalo terminar", img: "img/sismo_protecao.jpg" }
                     ],
-                    correta: "1. Baixar junto ao chão | 2. Proteger a cabeça debaixo da mesa | 3. Aguardar até o abalo terminar"
+                    correta: "Baixar junto ao chão | Proteger a cabeça debaixo da mesa | Aguardar até o abalo terminar"
                 },
                 {
                     id: 219,
                     tipo: "dupla-opcao",
-                    pergunta: "Mexe-se livremente em produtos de limpeza e fósforos porque têm cores bonitas.",
+                    pergunta: "Podemos mexer livremente em produtos de limpeza e fósforos porque têm cores bonitas.",
                     imagemPergunta: "img/produtos_limpeza.jpg",
                     dica: "Os produtos de limpeza são tóxicos e os fósforos podem provocar incêndios.",
                     opcoes: ["Verdadeiro", "Falso"],
@@ -476,9 +472,8 @@ const CONFIG_JOGO = {
                 {
                     id: 301,
                     tipo: "padrao",
-                    pergunta: "Para que servem os símbolos informativos que aparecem nas embalagens e nas etiquetas?",
+                    pergunta: "Para que servem os <span class='destaque-badge'>símbolos informativos</span> que aparecem nas embalagens e nas etiquetas?",
                     imagemPergunta: "img/caixa_simbolos.jpg",
-                    audio: "audios/n3_intro_simbolos.mp3",
                     dica: "Com um simples desenho percebemos logo como usar ou reciclar um produto.",
                     opcoes: [
                         "Dar informações rápidas sobre a utilização e segurança do produto",
@@ -490,9 +485,8 @@ const CONFIG_JOGO = {
                 {
                     id: 302,
                     tipo: "padrao",
-                    pergunta: "O que significa o símbolo com a cara de um bebé e «0-3» riscado na caixa de um brinquedo?",
+                    pergunta: "O que significa o símbolo com a cara de um bebé e <span class='destaque-badge'>0-3</span> riscado na caixa de um brinquedo?",
                     imagemPergunta: "img/simbolo_0_3.jpg",
-                    audio: "audios/n3_0_3.mp3",
                     dica: "Os brinquedos com peças muito pequenas podem ser engolidos pelos bebés.",
                     opcoes: [
                         "Não aconselhado a crianças menores de 3 anos",
@@ -517,7 +511,7 @@ const CONFIG_JOGO = {
                 {
                     id: 304,
                     tipo: "padrao",
-                    pergunta: "O que significa a marca «CE» impressa na caixa de um brinquedo ou aparelho?",
+                    pergunta: "O que significa a marca <span class='destaque-badge'>CE</span> impressa na caixa de um brinquedo ou aparelho?",
                     imagemPergunta: "img/simbolo_ce.jpg",
                     dica: "As letras significam Conformidade Europeia.",
                     opcoes: [
@@ -556,7 +550,7 @@ const CONFIG_JOGO = {
                 {
                     id: 307,
                     tipo: "padrao",
-                    pergunta: "Quando vês o símbolo «Ecoponto Amarelo» num pacote de leite ou garrafa de plástico, o que deves fazer?",
+                    pergunta: "Quando vês o símbolo <span class='destaque-amarelo'>Ecoponto Amarelo</span> num pacote de leite ou garrafa de plástico,\n o que deves fazer?",
                     imagemPergunta: "img/simbolo_ecoponto_amarelo.jpg",
                     dica: "O ecoponto amarelo destina-se às embalagens de plástico e metal.",
                     opcoes: [
@@ -569,7 +563,7 @@ const CONFIG_JOGO = {
                 {
                     id: 308,
                     tipo: "padrao",
-                    pergunta: "Nos alimentos, o que indica o símbolo verde com uma folha e a palavra «Biológico» ou «Orgânico»?",
+                    pergunta: "Nos alimentos, o que indica o símbolo verde com uma folha e a palavra\n <span class='destaque-fundo'>Biológico</span> ou <span class='destaque-fundo'>Orgânico</span>?",
                     imagemPergunta: "img/simbolo_organico.jpg",
                     dica: "Mostra que o alimento foi produzido respeitando a natureza.",
                     opcoes: [
@@ -582,7 +576,7 @@ const CONFIG_JOGO = {
                 {
                     id: 309,
                     tipo: "padrao",
-                    pergunta: "Num comando ou aparelho eletrónico, para que serve o botão com um círculo aberto e um traço vertical no topo?",
+                    pergunta: "Num comando ou aparelho eletrónico,\n para que serve o botão com um círculo aberto e um traço vertical no topo?",
                     imagemPergunta: "img/simbolo_ligar.jpg",
                     dica: { tipo: "50-50" },
                     opcoes: [
@@ -595,7 +589,7 @@ const CONFIG_JOGO = {
                 {
                     id: 310,
                     tipo: "padrao",
-                    pergunta: "Num leitor de música ou vídeo, o que significa o símbolo com duas barras verticais paralelas?",
+                    pergunta: "Num leitor de música ou vídeo,\n o que significa o símbolo com duas barras verticais paralelas?",
                     imagemPergunta: "img/simbolo_pausa.jpg",
                     dica: "Serve para interromper temporariamente o vídeo ou a música.",
                     opcoes: [
@@ -645,7 +639,7 @@ const CONFIG_JOGO = {
                 {
                     id: 314,
                     tipo: "opcoes-imagem",
-                    pergunta: "Qual destes símbolos alerta que um brinquedo tem peças pequenas perigosas para bebés?",
+                    pergunta: "Qual destes símbolos <span class='destaque-texto-vermelho'>alerta</span> que um brinquedo tem peças pequenas perigosas para bebés?",
                     dica: "Procura o círculo vermelho com um traço diagonal.",
                     opcoesImagem: [
                         { img: "img/simbolo_0_3.jpg", alt: "Não aconselhado 0-3 anos", valor: "Não aconselhado 0-3 anos" },
@@ -657,7 +651,7 @@ const CONFIG_JOGO = {
                 {
                     id: 315,
                     tipo: "dupla-opcao",
-                    pergunta: "Os símbolos informativos ajudam-nos a utilizar e a cuidar dos produtos com segurança e responsabilidade.",
+                    pergunta: "Os <span class='destaque-badge'>símbolos informativos</span> ajudam-nos a utilizar e a cuidar dos produtos com segurança e responsabilidade.",
                     imagemPergunta: "img/caixa_simbolos.jpg",
                     dica: "Por isso aparecem em brinquedos, roupas, alimentos e aparelhos.",
                     opcoes: ["Verdadeiro", "Falso"],
@@ -666,7 +660,7 @@ const CONFIG_JOGO = {
                 {
                     id: 316,
                     tipo: "dupla-opcao",
-                    pergunta: "Um brinquedo com o símbolo «0-3» riscado é seguro para oferecer a um bebé de 1 ano.",
+                    pergunta: "Um brinquedo com o símbolo <span class='destaque-amarelo'>0-3</span> riscado é seguro para oferecer a um bebé de 1 ano.",
                     imagemPergunta: "img/simbolo_0_3.jpg",
                     dica: { tipo: "50-50" },
                     opcoes: ["Verdadeiro", "Falso"],
@@ -693,7 +687,7 @@ const CONFIG_JOGO = {
                 {
                     id: 319,
                     tipo: "dupla-opcao",
-                    pergunta: "O símbolo do ecoponto amarelo indica que a embalagem deve ser colocada no contentor do lixo comum.",
+                    pergunta: "O símbolo do <span class='destaque-amarelo'>ecoponto amarelo</span> indica que\n a embalagem deve ser colocada no contentor do lixo comum.",
                     imagemPergunta: "img/simbolo_ecoponto_amarelo.jpg",
                     dica: "Deve ir para o contentor amarelo da reciclagem.",
                     opcoes: ["Verdadeiro", "Falso"],
