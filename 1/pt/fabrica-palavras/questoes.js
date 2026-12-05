@@ -458,12 +458,12 @@ const CONFIG_JOGO = {
                 {
                     id: 220,
                     tipo: "lacuna",
-                    pergunta: "Completa o nome da imagem:\n ____LHA",
+                    pergunta: "Completa o nome da imagem:\n O____LHA",
                     audio: "audios/nivel_2.mp3",
 					imagemPergunta: "img/ovelha.jpg",
                     dica: "Começa pela vogal O: O - VE - LHA.",
-                    opcoes: ["OVE", "ABE", "UVA"],
-                    correta: "OVE"
+                    opcoes: ["VE", "BE", "UVA"],
+                    correta: "VE"
                 }
             ]
         },

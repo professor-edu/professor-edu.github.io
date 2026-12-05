@@ -49,6 +49,7 @@ const todosOsJogos =[
 	{ nome: "Letra D", icone: "icones/letra_d.png", link: "pt/letra-d/", cat: "pt" },
 	{ nome: "Letra M", icone: "icones/letra_m.png", link: "pt/letra-m/", cat: "pt" },
 	{ nome: "Letras PTLDM", icone: "icones/letras.png", link: "pt/letras/", cat: "pt" },
+	{ nome: "Fábrica de Palavras", icone: "icones/fabrica_palavras.png", link: "pt/fabrica-palavras/", cat: "pt" },
     
     // ------------------------------------
     // MATEMÁTICA (cat: "mat") 
