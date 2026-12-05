@@ -78,5 +78,6 @@ const todosOsJogos =[
 	{ nome: "A Família", icone: "icones/familia.png", link: "em/familia/", cat: "em" },
 	{ nome: "Super Quiz", icone: "icones/quiz_estudo_meio.png", link: "em/quiz/", cat: "em" },
 	{ nome: "Missão Calendário", icone: "icones/missao_calendario.png", link: "em/missao-calendario/", cat: "em" },
-	{ nome: "Instituições e Serviços", icone: "icones/instituicoes_servicos.png", link: "em/instituicoes-servicos/", cat: "em" }
+	{ nome: "Instituições e Serviços", icone: "icones/instituicoes_servicos.png", link: "em/instituicoes-servicos/", cat: "em" },
+	{ nome: "Saúde e Segurança", icone: "icones/saude_seguranca.png", link: "em/saude-seguranca/", cat: "em" }
 ];
