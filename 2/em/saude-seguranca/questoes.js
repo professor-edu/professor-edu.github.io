@@ -724,12 +724,38 @@ const CONFIG_JOGO = {
     ]
 };
 
-// Seleciona 4 perguntas aleatórias de cada nível (total = 12) para manter o equilíbrio temático
+// Cria 6 rondas equilibradas de 10 questões (60 no total = 20 de cada nível)
+// Permite jogar 6 vezes seguidas com questões diferentes e equilíbrio temático!
 (function prepararNivelEquilibrado() {
-    const sortear = (lista, qtd) => [...lista].sort(() => Math.random() - 0.5).slice(0, qtd);
-    CONFIG_JOGO.niveis[3].perguntas = [
-        ...sortear(CONFIG_JOGO.niveis[0].perguntas, 3),
-        ...sortear(CONFIG_JOGO.niveis[1].perguntas, 4),
-        ...sortear(CONFIG_JOGO.niveis[2].perguntas, 3)
+    const baralhar = (lista) => [...lista].sort(() => Math.random() - 0.5);
+
+    const n1 = baralhar(CONFIG_JOGO.niveis[0].perguntas);
+    const n2 = baralhar(CONFIG_JOGO.niveis[1].perguntas);
+    const n3 = baralhar(CONFIG_JOGO.niveis[2].perguntas);
+
+    // Distribuição por ronda: 2 rondas (4+3+3), 2 rondas (3+4+3) e 2 rondas (3+3+4) = 20 de cada nível
+    const distribuicaoRondas = [
+        [4, 3, 3],
+        [3, 4, 3],
+        [3, 3, 4],
+        [4, 3, 3],
+        [3, 4, 3],
+        [3, 3, 4]
     ];
+
+    let idx1 = 0, idx2 = 0, idx3 = 0;
+    const poolEquilibrado = [];
+
+    distribuicaoRondas.forEach(([q1, q2, q3]) => {
+        poolEquilibrado.push(
+            ...n1.slice(idx1, idx1 + q1),
+            ...n2.slice(idx2, idx2 + q2),
+            ...n3.slice(idx3, idx3 + q3)
+        );
+        idx1 += q1;
+        idx2 += q2;
+        idx3 += q3;
+    });
+
+    CONFIG_JOGO.niveis[3].perguntas = poolEquilibrado;
 })();
