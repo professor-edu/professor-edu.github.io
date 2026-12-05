@@ -1101,7 +1101,9 @@ function aplicarDica5050(ronda) {
         return !isCorrect;
     });
 
-    const qtdEliminar = ronda.tipo === 'ordenar' ? 1 : 2;
+    // Deixa sempre 2 opções ativas no ecrã (com 4 botões remove 2; com 3 botões remove 1)
+    const qtdEliminar = ronda.tipo === 'ordenar' ? 1 : Math.max(1, botoes.length - 2);
+
     baralharArray(botoesErrados).slice(0, qtdEliminar).forEach(btn => {
         btn.style.opacity = '0.25';
         btn.style.pointerEvents = 'none';
