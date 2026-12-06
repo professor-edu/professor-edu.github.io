@@ -30,8 +30,9 @@
         document.head.appendChild(link);
     }
 
-    // 2. Deteta a cor do ano isolando a primeira pasta da URL
-    const pathSegments = window.location.pathname.split('/').filter(Boolean);
+    // 2. Deteta a cor do ano isolando a primeira pasta ou o nome da página na URL
+    const caminhoCompleto = window.location.pathname.toLowerCase();
+    const pathSegments = caminhoCompleto.split('/').filter(Boolean);
     const primeiraPasta = pathSegments[0] || '';
     
     // Cor padrão para a Página Inicial (#0091ff)
@@ -47,6 +48,11 @@
         corHoverAtual = 'var(--cor-3ano, #48dbfb)';
     } else if (primeiraPasta === '4' || primeiraPasta === 'ano4') {
         corHoverAtual = 'var(--cor-4ano, #1dd1a1)';
+    } else if (caminhoCompleto.includes('todos-os-jogos') || caminhoCompleto.includes('teste')) {
+        // Cor Laranja Vibrante exclusiva para a página "Todos os Jogos" (e teste.html)
+        corHoverAtual = '#f7a440';
+        document.documentElement.style.setProperty('--cor-hover', '#f7a440');
+        document.documentElement.style.setProperty('--cor-inicio', '#f7a440');
     }
 
     // 3. Injeta o HTML do Menu e da Modal
@@ -110,7 +116,7 @@
         const sidebarMenuHTML = `
             <nav class="sidebar" id="sidebar" style="--cor-hover: ${corHoverAtual};">
                 <div class="btn-fechar" onclick="toggleMenu()"><span>✕</span> Fechar</div>
-                <ul>
+                <ul style="padding-bottom: 15px;">
                     <li><a href="/"><img src="/SVG/home.svg" alt="Início" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">Início</a></li>
                     <li><a href="/pre"><img src="/SVG/pre.svg" alt="Pré-Escolar" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">Pré-Escolar</a></li>
                     <li><a href="/1"><img src="/SVG/ano1.svg" alt="1º Ano" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">1º Ano</a></li>
@@ -118,12 +124,15 @@
                     <li><a href="/3"><img src="/SVG/ano3.svg" alt="3º Ano" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">3º Ano</a></li>
                     <li><a href="/4"><img src="/SVG/ano4.svg" alt="4º Ano" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">4º Ano</a></li>
                 </ul>
-                <div class="sidebar-search-box">
+                <div class="sidebar-search-box" style="padding-top: 15px; border-top: 1px solid #f1f5f9; margin-top: 0;">
                     <button class="btn-sidebar-pesquisa" onclick="abrirPesquisa()">
                         <img src="/SVG/lupa.svg" alt="" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">
                         <span>Pesquisar jogos...</span>
                     </button>
                 </div>
+                <ul style="padding-top: 15px; border-top: 1px solid #f1f5f9; margin-top: 15px;">
+                    <li><a href="/todos-os-jogos.html"><img src="/SVG/todos_os_jogos.svg" alt="Todos os Jogos" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">Todos os Jogos</a></li>
+                </ul>
             </nav>
         `;
 
@@ -131,6 +140,8 @@
         document.body.insertAdjacentHTML('beforeend', htmlFinal);
     });
 })();
+
+
 
 // Funções de Controlo do Menu
 function toggleMenu() {

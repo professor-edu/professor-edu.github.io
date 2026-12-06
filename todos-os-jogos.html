@@ -1,660 +1,986 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Todos os Jogos Educativos | Brincar e Aprender</title>
-
+    <title>Todos os Jogos Educativos | Brincar e Aprender 🧩</title>
     <meta name="description" content="Mapa completo de todos os jogos educativos do portal Brincar e Aprender.">
-
     <meta name="robots" content="index,follow">
-
     <link rel="canonical" href="https://professor-edu.github.io/todos-os-jogos.html">
+    
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           CSS DO TEMPLATE BASE E MOLDE INTOCÁVEL
+           ========================================= */
+        :root {
+            /* Tema Geral (Laranja Vibrante - Neutro face aos anos e disciplinas) */
+            --bg-body: #fffaf5;
+            --cor-principal: #ff8c00; 
+            --cor-principal-dark: #e67300;
+            --bg-header: #fff3e0;    
+            --cor-texto-destaque: #7a2e00;
+            --text-main: #455a64;
+            
+            /* Cores das Disciplinas */
+            --cor-pt: #ff6b6b;
+            --cor-mat: #4dabf7;
+            --cor-em: #51cf66;
+
+            /* Cores dos Anos */
+            --cor-pre: #4fd1c5;
+            --cor-pre-dark: #285e61;
+            --cor-1ano: #0091ff;
+            --cor-1ano-dark: #005a9e;
+            --cor-2ano: #ecc94b;
+            --cor-2ano-dark: #744210;
+            --cor-3ano: #fc8181;
+            --cor-3ano-dark: #9b2c2c;
+            --cor-4ano: #9f7aea;
+            --cor-4ano-dark: #553c9a;
+        }
+
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            text-align: center; 
+            background-color: var(--bg-body); 
+            background-image: radial-gradient(rgba(230, 115, 0, 0.08) 2px, transparent 2px); 
+            background-size: 25px 25px; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+        }
+        
+        header { background-color: var(--bg-header); padding: 25px 20px; border-bottom: 1px solid var(--cor-principal); box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: relative; z-index: 100; }
+        .header-content { max-width: 1200px; margin: 0 auto; position: relative; display: flex; flex-direction: column; align-items: center; }
+        .nav-container { width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 15px; position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; }
+        
+        .hamburger { cursor: pointer; background: rgba(255, 255, 255, 0.6); border: none; display: flex; flex-direction: column; gap: 4px; padding: 10px; border-radius: 8px; transition: background 0.4s ease; }
+        .hamburger:hover { background: #ffe0b2; }
+        .hamburger span { display: block; width: 20px; height: 2px; background: var(--cor-texto-destaque); transition: 0.3s; transform-origin: center; }
+        .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+        
+        .btn-voltar { background: var(--cor-principal); color: white; border: none; padding: 8px 20px; border-radius: 20px; font-weight: 700; text-decoration: none; font-size: 0.9rem; box-shadow: 0 3px 0 var(--cor-principal-dark); display: flex; align-items: center; gap: 8px; transition: 0.2s; cursor: pointer; }
+        .btn-voltar:hover { transform: scale(1.05); }
+        
+        h1 {
+            color: var(--cor-texto-destaque);
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-shadow: 
+                -2px -2px 0 #ffffff,  
+                 2px -2px 0 #ffffff,
+                -2px  2px 0 #ffffff,
+                 2px  2px 0 #ffffff, 
+                 0px  6px 12px rgba(0, 0, 0, 0.12); 
+        }
+        .subtitulo { color: var(--cor-texto-destaque); font-size: clamp(0.85rem, 3vw, 1.1rem); font-weight: 500; opacity: 0.85; margin-top: 15px; }
+        
+        .sidebar { position: fixed; left: -280px; top: 0; width: 280px; height: 100%; background: white; z-index: 200; transition: 0.4s; box-shadow: 10px 0 30px rgba(0,0,0,0.1); text-align: left; }
+        .sidebar.active { left: 0; }
+        .sidebar .btn-fechar { background: #fff5f5; color: #ff4757; padding: 20px 25px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; border-bottom: 1px solid #ffebeb; }
+        .sidebar ul { list-style: none; padding: 15px; margin: 0; }
+        .sidebar li a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; text-decoration: none; color: var(--text-main); background: #f8fafc; border-radius: 12px; margin-bottom: 8px; transition: 0.3s; }
+        .sidebar li a:hover { background: var(--cor-principal); transform: translateX(8px); color: white; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 150; }
+        .overlay.active { display: block; }
+        
+        footer { height: 45px; display: flex; align-items: center; justify-content: center; background: white; border-top: 1px solid var(--cor-principal); margin-top: auto; }
+        footer p { font-size: 0.8rem; color: var(--cor-principal-dark); margin: 0; }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 10px; }
+            .header-content { display: grid; grid-template-columns: 50px 1fr 50px; grid-template-rows: auto auto; gap: 5px; }
+            .nav-container { position: static; transform: none; grid-column: 1 / -1; display: grid; grid-template-columns: 50px 1fr 50px; width: 100%; margin-bottom: 10px; }
+            .hamburger { grid-column: 1; justify-self: start; }
+            .btn-voltar { grid-column: 2; justify-self: center; width: fit-content; }
+            h1, .subtitulo { grid-column: 2; }
+        }
+		
+        .pincelada-dupla {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0; 
+            z-index: 1;
+        }
+
+        .pincelada-dupla::before {
+            content: '';
+            position: absolute;
+            bottom: -10px; 
+            left: -2%;
+            width: 104%;
+            height: 12px;
+            z-index: -1;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M0,4 C25,1 50,7 75,2 C90,4 100,2 100,2' fill='none' stroke='%23ff922b' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M10,9 C35,11 65,7 90,10' fill='none' stroke='%23ffd43b' stroke-width='2' stroke-linecap='round' opacity='0.8'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }		
+
+        .img-titulo-esq, .img-titulo-dir {
+            height: 1.1em; 
+            width: auto;
+            object-fit: contain;
+            margin: 0 clamp(5px, 2vw, 15px);
+            transform-origin: bottom center;
+        }
+        .img-titulo-esq { animation: acenoEsq 4s ease-in-out infinite; }
+        .img-titulo-dir { animation: acenoDir 4s ease-in-out infinite; }
+        @keyframes acenoEsq { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(0deg) scale(1.15); } }
+        @keyframes acenoDir { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(0deg) scale(1.15); } }
+
+        .icon-svg-menu { width: 20px; height: 20px; display: inline-block; vertical-align: middle; object-fit: contain; }
+        .icon-svg-voltar { width: 1.3em; height: 1.3em; vertical-align: middle; margin-right:0px; object-fit: contain; }
+        .icon-svg-footer { width: 2.3em; height: 2.3em; vertical-align: middle; margin-right:5px; margin-left: 7px; object-fit: contain; }
+        .icon-svg-titulo { width: 1em; height: 1em; vertical-align: middle; object-fit: contain; }
+
+        @media (max-width: 400px) { .img-titulo-esq, .img-titulo-dir { display: none !important; } }
+        @media (max-height: 500px) and (orientation: landscape) { .img-titulo-esq, .img-titulo-dir { height: 1em; } }
+
+        /* =========================================
+           ÁREA PRINCIPAL: FILTROS E CATÁLOGO DE JOGOS
+           ========================================= */
+        main { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 30px 20px 50px; 
+            gap: 25px; 
+            width: 100%; 
+            max-width: 1100px;
+            margin: 0 auto;
+            box-sizing: border-box; 
+        }
+
+        /* Barra de Filtros por Ano */
+        .filtros-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .btn-filtro {
+            background: white;
+            border: 2px solid #e2e8f0;
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+        }
+
+        .btn-filtro:hover { transform: translateY(-2px); }
+
+        .btn-filtro .contador-pill {
+            background: #f1f5f9;
+            color: var(--text-main);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        /* Estados Ativos dos Botões de Filtro */
+        .btn-filtro[data-filtro="todos"].ativo { background: var(--cor-principal); border-color: var(--cor-principal); color: white; }
+        .btn-filtro[data-filtro="pre"].ativo   { background: var(--cor-pre); border-color: var(--cor-pre); color: var(--cor-pre-dark); }
+        .btn-filtro[data-filtro="1"].ativo     { background: var(--cor-1ano); border-color: var(--cor-1ano); color: white; }
+        .btn-filtro[data-filtro="2"].ativo     { background: var(--cor-2ano); border-color: var(--cor-2ano); color: var(--cor-2ano-dark); }
+        .btn-filtro[data-filtro="3"].ativo     { background: var(--cor-3ano); border-color: var(--cor-3ano); color: white; }
+        .btn-filtro[data-filtro="4"].ativo     { background: var(--cor-4ano); border-color: var(--cor-4ano); color: white; }
+
+        .btn-filtro.ativo .contador-pill {
+            background: rgba(255, 255, 255, 0.9);
+            color: #1e293b;
+        }
+
+        /* Secções de Cada Ano */
+        .secao-ano {
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+            border-top: 8px solid var(--cor-ano, #ccc);
+            text-align: left;
+            transition: opacity 0.3s ease;
+        }
+
+        .secao-ano.oculta { display: none; }
+
+        /* Variáveis de Cor por Secção */
+        .ano-pre { --cor-ano: var(--cor-pre); --cor-ano-texto: var(--cor-pre-dark); }
+        .ano-1   { --cor-ano: var(--cor-1ano); --cor-ano-texto: var(--cor-1ano-dark); }
+        .ano-2   { --cor-ano: var(--cor-2ano); --cor-ano-texto: var(--cor-2ano-dark); }
+        .ano-3   { --cor-ano: var(--cor-3ano); --cor-ano-texto: var(--cor-3ano-dark); }
+        .ano-4   { --cor-ano: var(--cor-4ano); --cor-ano-texto: var(--cor-4ano-dark); }
+
+        /* Cabeçalho da Secção do Ano */
+        .cabecalho-ano {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #e2e8f0;
+        }
+
+        .titulo-ano-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Espaço reservado para o SVG do ícone de cada ano */
+        .icone-ano-slot {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--cor-ano), transparent 85%);
+            border: 1.5px dashed color-mix(in srgb, var(--cor-ano), transparent 40%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icone-ano-slot img, .icone-ano-slot svg {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .secao-ano h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--cor-ano-texto);
+        }
+
+        .badge-total-ano {
+            background: color-mix(in srgb, var(--cor-ano), transparent 82%);
+            color: var(--cor-ano-texto);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        /* Blocos de Disciplinas dentro do Ano */
+        .bloco-disciplina {
+            margin-bottom: 24px;
+        }
+        .bloco-disciplina:last-child {
+            margin-bottom: 0;
+        }
+
+        .secao-ano h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        /* Cores dos Títulos de Disciplina */
+        .disc-pt h3  { background-color: var(--cor-pt); }
+        .disc-mat h3 { background-color: var(--cor-mat); }
+        .disc-em h3  { background-color: var(--cor-em); }
+
+        .secao-ano h3 .sub-contador {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 1px 7px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+
+        /* Lista de Jogos em Grelha Simples (Sem Imagens) */
+        .secao-ano ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .secao-ano li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--cor-borda-item, var(--cor-ano));
+            border-radius: 12px;
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Borda lateral do item acompanha a disciplina (ou o ano no Pré-Escolar) */
+        .disc-pt ul li a  { --cor-borda-item: var(--cor-pt); }
+        .disc-mat ul li a { --cor-borda-item: var(--cor-mat); }
+        .disc-em ul li a  { --cor-borda-item: var(--cor-em); }
+
+        .secao-ano li a::after {
+            content: '›';
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #94a3b8;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .secao-ano li a:hover {
+            background: white;
+            border-color: var(--cor-borda-item, var(--cor-ano));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+            color: #0f172a;
+        }
+
+        .secao-ano li a:hover::after {
+            transform: translateX(3px);
+            color: var(--cor-borda-item, var(--cor-ano));
+        }
+
+        @media (max-width: 600px) {
+            main { padding: 20px 12px 40px; gap: 18px; }
+            .secao-ano { padding: 18px 15px; border-radius: 18px; }
+            .secao-ano h2 { font-size: 1.3rem; }
+            .secao-ano ul { grid-template-columns: 1fr; gap: 8px; }
+            .btn-filtro { padding: 6px 12px; font-size: 0.85rem; }
+        }
+		
+		/* Botão Voltar ao Topo */
+        .btn-back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--cor-principal);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(230, 115, 0, 0.35), 0 3px 0 var(--cor-principal-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 90;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: all 0.3s ease;
+        }
+        .btn-back-to-top.visivel { opacity: 1; visibility: visible; transform: translateY(0); }
+        .btn-back-to-top:hover { background: var(--cor-principal-dark); transform: translateY(-3px); }
+        .btn-back-to-top svg { width: 24px; height: 24px; }
+    </style>
 </head>
-
-<section>
-<h2>Pré‑Escolar</h2>
-
-<ul>
-<li><a href="/pre/sei-contar/">Já Sei Contar</a></li>
-<li><a href="/pre/super-cores/">Super Cores</a></li>
-<li><a href="/pre/diferencas/">Diferenças</a></li>
-<li><a href="/pre/memoria/">Memória Mágica</a></li>
-<li><a href="/pre/sombras/">Sombras</a></li>
-<li><a href="/pre/procurar/">Detetive</a></li>
-<li><a href="/pre/procurar-2/">Super Detetive</a></li>
-<li><a href="/pre/sequencias/">Sequências</a></li>
-<li><a href="/pre/frente-tras/">Frente e Trás</a></li>
-<li><a href="/pre/rimas/">Rimas</a></li>
-<li><a href="/pre/reciclagem/">Reciclagem</a></li>
-<li><a href="/pre/super-memoria/">Super Memória</a></li>
-<li><a href="/pre/contar-silabas/">Contar Sílabas</a></li>
-<li><a href="/pre/vogais/">Vogais</a></li>
-<li><a href="/pre/vamos-contar/">Vamos Contar!</a></li>
-<li><a href="/pre/vogais-faladas/">Vogais Faladas</a></li>
-<li><a href="/pre/labirintos/">Labirintos</a></li>
-<li><a href="/pre/sem-par/">Sem Par</a></li>
-<li><a href="/pre/puzzles-magicos/">Puzzles Mágicos</a></li>
-<li><a href="/pre/numeros-cores/">Números Coloridos</a></li>
-<li><a href="/pre/dados-magicos/">Dados Mágicos</a></li>
-<li><a href="/pre/sons_bichos/">Sons dos Bichos</a></li>
-<li><a href="/pre/quem-sou-eu/">Quem Sou Eu?</a></li>
-<li><a href="/pre/robo-construtor/">O Robô Construtor</a></li>
-<li><a href="/pre/pixel-art/">Pixel Art</a></li>
-<li><a href="/pre/vamos-colorir/">Vamos Colorir</a></li>
-<li><a href="/pre/memoria-falada/">Memória Falada</a></li>
-<li><a href="/pre/metades/">Metades</a></li>
-<li><a href="/pre/som-inicial/">Som Inicial</a></li>
-<li><a href="/pre/ouvir-descobrir/">Ouvir e Descobrir</a></li>
-<li><a href="/pre/ouvir-resolver/">Ouvir e Resolver</a></li>
-<li><a href="/pre/magia-numeros/">A Magia dos Números</a></li>
-<li><a href="/pre/magia-musical/">Magia Musical</a></li>
-<li><a href="/pre/comida-saudavel/">Os Cestos do Leo</a></li>
-<li><a href="/pre/monstro-formas/">O Monstro das Formas</a></li>
-<li><a href="/pre/cidade-sentidos/">A Cidade dos Sentidos</a></li>
-<li><a href="/pre/monstro-emocoes/">O Monstro das Emoções</a></li>
-<li><a href="/pre/roleta-maluca/">A Roleta Maluca</a></li>
-<li><a href="/pre/animal_favorito/">O Animal Favorito</a></li>
-<li><a href="/pre/casa-animais/">A Casa dos Animais</a></li>
-<li><a href="/pre/nossos-herois/">Os Nossos Heróis</a></li>
-<li><a href="/pre/detetives-planeta/">Detetives do Planeta</a></li>
-<li><a href="/pre/ratinho-comilao/">O Ratinho Comilão</a></li>
-<li><a href="/pre/polvo-pintor/">O Polvo Pintor</a></li>
-<li><a href="/pre/esquerda-direita/">Esquerda ou Direita?</a></li>
-<li><a href="/pre/tamanho-nomes/">Tamanhos dos Nomes</a></li>
-<li><a href="/pre/oceano-numeros/">Oceano dos Números</a></li>
-<li><a href="/pre/radar/">O Radar</a></li>
-</ul>
-
-</section>
-
-<section>
-
-<h2>1.º Ano</h2>
-
-<h3>Português</h3>
-
-<ul>
-
-<li><a href="/1/pt/meu-teclado/">O Meu Teclado</a></li>
-
-<li><a href="/1/pt/palavra-certa/">Palavra Certa</a></li>
-
-<li><a href="/1/pt/letras-em-falta/">Letras em Falta</a></li>
-
-<li><a href="/1/pt/contar-silabas/">Contar Sílabas</a></li>
-
-<li><a href="/1/pt/rimas/">Rimas</a></li>
-
-<li><a href="/1/pt/comboio-letras/">Comboio das Letras</a></li>
-
-<li><a href="/1/pt/codigo-secreto/">Código Secreto</a></li>
-
-<li><a href="/1/pt/primeira-silaba/">Primeira Sílaba</a></li>
-
-<li><a href="/1/pt/28-palavras/">28 Palavras</a></li>
-
-<li><a href="/1/pt/comboio-silabas/">Comboio das Sílabas</a></li>
-
-<li><a href="/1/pt/memoria-imagens/">Memória de Imagens</a></li>
-
-<li><a href="/1/pt/memoria/">Palavras e Imagens</a></li>
-
-<li><a href="/1/pt/ordenar-silabas/">Ordenar Sílabas</a></li>
-
-<li><a href="/1/pt/escrever-silabas/">Escrever Sílabas</a></li>
-
-<li><a href="/1/pt/bolhas/">Bolhas de Sabão</a></li>
-
-<li><a href="/1/pt/monstro-silabas/">Monstro das Sílabas</a></li>
-
-<li><a href="/1/pt/escrever-palavras/">Escrever Palavras</a></li>
-
-<li><a href="/1/pt/ditado-palavras/">Ditado de Palavras</a></li>
-
-<li><a href="/1/pt/sopa-letras/">Sopa de Letras</a></li>
-
-<li><a href="/1/pt/copia-frases/">Copiar Frases</a></li>
-
-<li><a href="/1/pt/lanterna-magica/">Lanterna Mágica</a></li>
-
-<li><a href="/1/pt/verdadeiro-falso/">Verdadeiro ou Falso</a></li>
-
-<li><a href="/1/pt/palavra-flash/">Palavra Flash</a></li>
-
-<li><a href="/1/pt/caixa-adivinhas/">Caixa das Adivinhas</a></li>
-
-<li><a href="/1/pt/forca/">Jogo da Forca</a></li>
-
-<li><a href="/1/pt/puzzle-silabas/">Puzzle das Sílabas</a></li>
-
-<li><a href="/1/pt/vogais/">Vogais</a></li>
-
-<li><a href="/1/pt/cruzadas-animais/">Cruzadas de Animais</a></li>
-
-<li><a href="/1/pt/roda-frase/">Roda a Frase</a></li>
-
-<li><a href="/1/pt/ordem-alfabetica/">Ordem Alfabética</a></li>
-
-<li><a href="/1/pt/ligar-letras/">Ligar Letras</a></li>
-
-<li><a href="/1/pt/monstro-imagens/">Monstro das Imagens</a></li>
-
-<li><a href="/1/pt/ritmo-palavras/">O Ritmo das Palavras</a></li>
-
-<li><a href="/1/pt/ditongos/">Ditongos</a></li>
-
-<li><a href="/1/pt/ditongos-nasais/">Ditongos Nasais</a></li>
-
-<li><a href="/1/pt/letra-p/">Letra P</a></li>
-
-<li><a href="/1/pt/letra-t/">Letra T</a></li>
-
-<li><a href="/1/pt/letra-l/">Letra L</a></li>
-
-<li><a href="/1/pt/letra-d/">Letra D</a></li>
-
-<li><a href="/1/pt/letra-m/">Letra M</a></li>
-
-<li><a href="/1/pt/letra-v/">Letra V</a></li>
-
-<li><a href="/1/pt/letra-n/">Letra N</a></li>
-
-<li><a href="/1/pt/letras/">Letras PTLDM</a></li>
-
-<li><a href="/1/pt/fabrica-palavras/">Fábrica de Palavras</a></li>
-
-<li><a href="/1/pt/primeiras-palavras/">Primeiras Palavras</a></li>
-
-</ul>
-
-</section>
-
-<section>
-
-<h2>1.º Ano</h2>
-
-<h3>Matemática</h3>
-
-<ul>
-
-<li><a href="/1/mat/contagens/">Vamos Contar!</a></li>
-
-<li><a href="/1/mat/detetive/">O Detetive</a></li>
-
-<li><a href="/1/mat/camiao-carga/">Camião de Carga</a></li>
-
-<li><a href="/1/mat/sapo-saltitao/">Sapo Saltitão</a></li>
-
-<li><a href="/1/mat/graficos/">Gráficos</a></li>
-
-<li><a href="/1/mat/ligar-quantidades/">Ligar Quantidades</a></li>
-
-<li><a href="/1/mat/quiz/">Desafio Final</a></li>
-
-<li><a href="/1/mat/memoria-numeros/">Memória de Números</a></li>
-
-<li><a href="/1/mat/maquina-somar/">Máquina de Somar</a></li>
-
-<li><a href="/1/mat/maquina-subtrair/">Máquina de Subtrair</a></li>
-
-<li><a href="/1/mat/sequencias/">Comboio das Sequências</a></li>
-
-<li><a href="/1/mat/missao-espacial/">Missão Espacial</a></li>
-
-<li><a href="/1/mat/torre-blocos/">Torre de Blocos</a></li>
-
-<li><a href="/1/mat/monstro-balanca/">O Monstro da Balança</a></li>
-
-<li><a href="/1/mat/viagem-numeros/">Viagem dos Números</a></li>
-
-<li><a href="/1/mat/calculo-decomposicao/">Cálculo por Decomposição</a></li>
-
-<li><a href="/1/mat/amigos-10/">Os Amigos do 10</a></li>
-
-<li><a href="/1/mat/grelha-100/">Grelha do 100</a></li>
-
-<li><a href="/1/mat/solidos-figuras/">Sólidos e Figuras</a></li>
-
-<li><a href="/1/mat/abaco/">O Ábaco Mágico</a></li>
-
-<li><a href="/1/mat/misterios-quinta/">Mistérios na Quinta</a></li>
-
-<li><a href="/1/mat/robo-contas/">O Robô das Contas</a></li>
-
-<li><a href="/1/mat/caminho-robo/">O Caminho do Robô</a></li>
-
-</ul>
-
-</section>
-
-<section>
-
-<h2>1.º Ano</h2>
-
-<h3>Estudo do Meio</h3>
-
-<ul>
-
-<li><a href="/1/em/reciclagem/">Reciclagem</a></li>
-
-<li><a href="/1/em/profissoes/">Profissões</a></li>
-
-<li><a href="/1/em/roupas-estacoes/">Roupas e Estações</a></li>
-
-<li><a href="/1/em/corpo/">Memória do Corpo</a></li>
-
-<li><a href="/1/em/vida-saudavel/">Memória Saudável</a></li>
-
-<li><a href="/1/em/vestuario/">Memória do Vestuário</a></li>
-
-<li><a href="/1/em/alimentos/">Memória dos Alimentos</a></li>
-
-<li><a href="/1/em/animais/">Memória dos Animais</a></li>
-
-<li><a href="/1/em/tempo/">Memória do Tempo</a></li>
-
-<li><a href="/1/em/familia/">A Família</a></li>
-
-<li><a href="/1/em/saude-seguranca/">Saúde e Segurança</a></li>
-
-<li><a href="/1/em/mapas-itinerarios/">Mapas e Itinerários</a></li>
-
-<li><a href="/1/em/super-quiz/">Desafio Final de Mestre</a></li>
-
-</ul>
-
-</section>
-
-<section>
-
-<h2>2.º Ano</h2>
-
-<h3>Português</h3>
-
-<ul>
-
-<li><a href="/2/pt/genero/">Masculino e Feminino</a></li>
-
-<li><a href="/2/pt/numero/">Singular e Plural</a></li>
-
-<li><a href="/2/pt/sinonimos/">Sinónimos</a></li>
-
-<li><a href="/2/pt/antonimos/">Antónimos</a></li>
-
-<li><a href="/2/pt/sinonimos-antonimos/">Sinónimos e Antónimos</a></li>
-
-<li><a href="/2/pt/pontos-acentos/">Pontos e Acentos</a></li>
-
-<li><a href="/2/pt/classes/">Chuva de Palavras</a></li>
-
-<li><a href="/2/pt/ordenar-frases/">Construtor de Frases</a></li>
-
-<li><a href="/2/pt/escrita-textos/">Ler e Copiar</a></li>
-
-<li><a href="/2/pt/letras-magicas/">Letras Mágicas</a></li>
-
-<li><a href="/2/pt/aventura-sons/">Aventura dos Sons</a></li>
-
-<li><a href="/2/pt/missao-sons/">Missão dos Sons</a></li>
-
-<li><a href="/2/pt/ditado-frases/">Ditado de Frases</a></li>
-
-<li><a href="/2/pt/cruzadas/">Mini Cruzadas</a></li>
-
-<li><a href="/2/pt/sopa-animais/">Sopa de Animais</a></li>
-
-<li><a href="/2/pt/sopa-letras/">Sopa de Letras</a></li>
-
-<li><a href="/2/pt/divisao-silabica/">Divisão Silábica</a></li>
-
-<li><a href="/2/pt/palavras-minuto/">Palavras por Minuto</a></li>
-
-<li><a href="/2/pt/quiz/">Super Quiz</a></li>
-
-<li><a href="/2/pt/determinantes-artigos/">Determinantes Artigos</a></li>
-
-<li><a href="/2/pt/numero-silabas/">Caça às Sílabas</a></li>
-
-<li><a href="/2/pt/detetive-genero/">Detetive do Género</a></li>
-
-<li><a href="/2/pt/missao-singular-plural/">Missão Singular Plural</a></li>
-
-</ul>
-
-<h3>Matemática</h3>
-
-<ul>
-
-<li><a href="/2/mat/tabuadas/">Máquina das Tabuadas</a></li>
-
-<li><a href="/2/mat/missao-matematica/">Missão Matemática</a></li>
-
-<li><a href="/2/mat/balanca-adicao/">Balança da Adição</a></li>
-
-<li><a href="/2/mat/balanca-subtracao/">Balança da Subtração</a></li>
-
-<li><a href="/2/mat/comparar/">O Monstro Guloso</a></li>
-
-<li><a href="/2/mat/construtor-numeros/">Construtor de Números</a></li>
-
-<li><a href="/2/mat/trator-mab/">O Trator MAB</a></li>
-
-<li><a href="/2/mat/problemas-magicos/">Problemas Mágicos</a></li>
-
-<li><a href="/2/mat/fracoes/">Frações Divertidas</a></li>
-
-<li><a href="/2/mat/cruzadas-numericas/">Cruzadas Numéricas</a></li>
-
-<li><a href="/2/mat/estrategias-calculo/">Estratégias de Cálculo</a></li>
-
-<li><a href="/2/mat/tabuadas-flash/">Tabuadas Flash</a></li>
-
-<li><a href="/2/mat/sequencias-repeticao/">Sequências de Repetição</a></li>
-
-<li><a href="/2/mat/sequencias-crescimento/">Sequências de Crescimento</a></li>
-
-<li><a href="/2/mat/comboio-sequencias/">Comboio das Sequências</a></li>
-
-<li><a href="/2/mat/sequencias-revisoes/">Revisão de Sequências</a></li>
-
-<li><a href="/2/mat/simetria/">Simetria</a></li>
-
-<li><a href="/2/mat/graficos/">Gráficos</a></li>
-
-<li><a href="/2/mat/figuras-solidos/">Figuras e Sólidos</a></li>
-
-<li><a href="/2/mat/quiz/">Super Quiz</a></li>
-
-<li><a href="/2/mat/enigmas-selva/">Enigmas da Selva</a></li>
-
-<li><a href="/2/mat/problemas-caderno/">Problemas no Caderno</a></li>
-
-<li><a href="/2/mat/robo-contas/">O Robô das Contas</a></li>
-
-<li><a href="/2/mat/robo-explorador/">O Robô Explorador</a></li>
-
-<li><a href="/2/mat/dinheiro/">O Dinheiro</a></li>
-
-<li><a href="/2/mat/detetive-numeros/">O Detetive dos Números</a></li>
-
-</ul>
-
-<h3>Estudo do Meio</h3>
-
-<ul>
-
-<li><a href="/2/em/animais/">Animais</a></li>
-
-<li><a href="/2/em/corpo-humano/">O Corpo Humano</a></li>
-
-<li><a href="/2/em/estados-agua/">Estados da Água</a></li>
-
-<li><a href="/2/em/plantas/">As Plantas</a></li>
-
-<li><a href="/2/em/sopa-letras/">Sopa de Letras</a></li>
-
-<li><a href="/2/em/maquina-tempo/">Máquina do Tempo</a></li>
-
-<li><a href="/2/em/flutua-afunda/">Flutua ou Afunda?</a></li>
-
-<li><a href="/2/em/5-sentidos/">Os 5 Sentidos</a></li>
-
-<li><a href="/2/em/familia/">A Família</a></li>
-
-<li><a href="/2/em/quiz/">Super Quiz</a></li>
-
-<li><a href="/2/em/missao-calendario/">Missão Calendário</a></li>
-
-<li><a href="/2/em/instituicoes-servicos/">Instituições e Serviços</a></li>
-
-<li><a href="/2/em/saude-seguranca/">Saúde e Segurança</a></li>
-
-</ul>
-
-</section>
-
-<section>
-
-<h2>3.º Ano</h2>
-
-<h3>Português</h3>
-
-<ul>
-
-<li><a href="/3/pt/determinantes-artigos/">Determinantes Artigos</a></li>
-
-<li><a href="/3/pt/sinonimos-antonimos/">Sinónimos e Antónimos</a></li>
-
-<li><a href="/3/pt/graus/">Graus das Palavras</a></li>
-
-<li><a href="/3/pt/revisoes/">Revisões</a></li>
-
-<li><a href="/3/pt/pronomes-pessoais/">Pronomes Pessoais</a></li>
-
-<li><a href="/3/pt/acentuacao/">Acentuação</a></li>
-
-<li><a href="/3/pt/sinais/">O Mistério dos Sinais</a></li>
-
-<li><a href="/3/pt/quantificadores-numerais/">Quantificadores Numerais</a></li>
-
-<li><a href="/3/pt/viagem-verbos/">A Viagem dos Verbos</a></li>
-
-<li><a href="/3/pt/grupos-frases/">Grupos nas Frases</a></li>
-
-<li><a href="/3/pt/adverbios/">Advérbios</a></li>
-
-<li><a href="/3/pt/conectores-discursivos/">Conectores Discursivos</a></li>
-
-<li><a href="/3/pt/determinantes/">Determinantes</a></li>
-
-<li><a href="/3/pt/fabrica-palavras/">Fábrica das Palavras</a></li>
-
-<li><a href="/3/pt/misterios-portugues/">Mistérios do Português</a></li>
-
-<li><a href="/3/pt/comuns-coletivos/">Nomes Comuns Coletivos</a></li>
-
-<li><a href="/3/pt/escrita-rapida/">Escrita Rápida</a></li>
-
-<li><a href="/3/pt/sopa-letras/">Sopa de Letras</a></li>
-
-</ul>
-
-<h3>Matemática</h3>
-
-<ul>
-
-<li><a href="/3/mat/tabuadas-turbo/">Tabuadas Turbo</a></li>
-
-<li><a href="/3/mat/desafios-mar/">Desafios do Mar</a></li>
-
-<li><a href="/3/mat/adicao/">Adição</a></li>
-
-<li><a href="/3/mat/subtracao/">Subtração</a></li>
-
-<li><a href="/3/mat/subtracao-milhares/">Subtração com Milhares</a></li>
-
-<li><a href="/3/mat/jacare-comilao/">O Jacaré Comilão</a></li>
-
-<li><a href="/3/mat/igualdades/">Laboratório do Equilíbrio</a></li>
-
-<li><a href="/3/mat/coordenadas/">Detetive das Coordenadas</a></li>
-
-<li><a href="/3/mat/abaco/">O Robô do Ábaco</a></li>
-
-<li><a href="/3/mat/fracoes/">O Chefe das Frações</a></li>
-
-<li><a href="/3/mat/fabrica-calculo/">Fábrica de Cálculos</a></li>
-
-<li><a href="/3/mat/sapo-saltador/">O Sapo Saltador</a></li>
-
-<li><a href="/3/mat/perimetro-area/">Perímetro e Área</a></li>
-
-<li><a href="/3/mat/numeracao-romana/">Numeração Romana</a></li>
-
-<li><a href="/3/mat/horas/">As Horas</a></li>
-
-<li><a href="/3/mat/arredondamentos/">Arredondamentos</a></li>
-
-<li><a href="/3/mat/grelha-tabuadas/">Grelha das Tabuadas</a></li>
-
-<li><a href="/3/mat/calculo-mental/">Cálculo Mental</a></li>
-
-<li><a href="/3/mat/problemas-caderno/">Problemas no Caderno</a></li>
-
-<li><a href="/3/mat/robo-tabuadas/">O Robô das Tabuadas</a></li>
-
-<li><a href="/3/mat/ordens-classes/">Ordens e Classes</a></li>
-
-<li><a href="/3/mat/desafio-ciclos/">Desafio de Ciclos</a></li>
-
-<li><a href="/3/mat/central-transportes/">Central de Transportes</a></li>
-
-</ul>
-
-<h3>Estudo do Meio</h3>
-
-<ul>
-
-<li><a href="/3/em/direitos-crianca/">Direitos da Criança</a></li>
-
-<li><a href="/3/em/saude/">Saúde e Bem-Estar</a></li>
-
-<li><a href="/3/em/maquina-tempo/">A Máquina do Tempo</a></li>
-
-<li><a href="/3/em/portugal-europa/">Portugal e a Europa</a></li>
-
-<li><a href="/3/em/teia-vida/">A Teia da Vida</a></li>
-
-<li><a href="/3/em/terra-lua-luz/">Terra, Lua e Luz</a></li>
-
-<li><a href="/3/em/relevo/">Relevo e Rios</a></li>
-
-<li><a href="/3/em/continentes-oceanos/">Continentes e Oceanos</a></li>
-
-<li><a href="/3/em/primeiros-socorros/">Primeiros Socorros</a></li>
-
-<li><a href="/3/em/missao-tic/">Missão TIC</a></li>
-
-<li><a href="/3/em/media/">Os Media</a></li>
-
-<li><a href="/3/em/sopa-letras/">Super Sopa de Letras</a></li>
-
-<li><a href="/3/em/estados-materia/">Estados da Matéria</a></li>
-
-</ul>
-
-</section>
-
-<section>
-
-<h2>4.º Ano</h2>
-
-<h3>Português</h3>
-
-<ul>
-
-<li><a href="/4/pt/fabrica-plurais/">Fábrica dos Plurais</a></li>
-
-<li><a href="/4/pt/fabrica-femininos/">Fábrica dos Femininos</a></li>
-
-<li><a href="/4/pt/graus-adjetivos/">Graus dos Adjetivos</a></li>
-
-<li><a href="/4/pt/comboio-passado/">O Comboio do Passado</a></li>
-
-<li><a href="/4/pt/maquina-tempo/">A Máquina do Tempo</a></li>
-
-<li><a href="/4/pt/misterio-perguntas/">O Mistério das Perguntas</a></li>
-
-<li><a href="/4/pt/preposicoes/">O Mundo das Preposições</a></li>
-
-<li><a href="/4/pt/truques-escrita/">Truques de Escrita</a></li>
-
-<li><a href="/4/pt/expressoes/">Expressões Idiomáticas</a></li>
-
-<li><a href="/4/pt/coletivos/">Nomes Comuns Coletivos</a></li>
-
-<li><a href="/4/pt/pronomes/">O Comboio dos Pronomes</a></li>
-
-<li><a href="/4/pt/conectores/">A Ponte dos Conectores</a></li>
-
-<li><a href="/4/pt/afixos/">A Oficina dos Afixos</a></li>
-
-<li><a href="/4/pt/adverbios/">O Mapa dos Advérbios</a></li>
-
-<li><a href="/4/pt/pontuacao/">O Polícia da Pontuação</a></li>
-
-<li><a href="/4/pt/silaba-tonica/">A Montanha das Sílabas</a></li>
-
-<li><a href="/4/pt/detetive-textos/">O Detetive dos Textos</a></li>
-
-<li><a href="/4/pt/hospital-palavras/">O Hospital das Palavras</a></li>
-
-</ul>
-
-<h3>Matemática</h3>
-
-<ul>
-
-<li><a href="/4/mat/mestre-abaco/">Mestre do Ábaco</a></li>
-
-<li><a href="/4/mat/detetive-numeros/">Detetive dos Números</a></li>
-
-<li><a href="/4/mat/mestre-tabuadas/">Mestre das Tabuadas</a></li>
-
-<li><a href="/4/mat/mestre-vizinhos/">Mestre dos Vizinhos</a></li>
-
-<li><a href="/4/mat/missao-aterragem/">Missão Aterragem</a></li>
-
-<li><a href="/4/mat/multiplicacao-1/">Multiplicação X1</a></li>
-
-<li><a href="/4/mat/multiplicacao-2/">Multiplicação X2</a></li>
-
-<li><a href="/4/mat/divisao/">Divisão</a></li>
-
-<li><a href="/4/mat/mestre-ordens/">Mestre das Ordens</a></li>
-
-<li><a href="/4/mat/explorador-decimais/">Explorador de Decimais</a></li>
-
-<li><a href="/4/mat/mente-decimal/">Super Mente Decimal</a></li>
-
-<li><a href="/4/mat/regresso-inicio/">Regresso ao Início</a></li>
-
-<li><a href="/4/mat/problemas-caderno/">Problemas no Caderno</a></li>
-
-<li><a href="/4/mat/missao-limpeza/">Missão Limpeza</a></li>
-
-</ul>
-
-<h3>Estudo do Meio</h3>
-
-<ul>
-
-<li><a href="/4/em/sistemas/">Sistemas do Corpo</a></li>
-
-<li><a href="/4/em/sistemas-quiz/">Quiz dos Sistemas</a></li>
-
-<li><a href="/4/em/antes-portugal/">Antes de Portugal</a></li>
-
-<li><a href="/4/em/dinastias/">As Dinastias</a></li>
-
-<li><a href="/4/em/portugal-seculo-xx/">Portugal: O Século XX</a></li>
-
-<li><a href="/4/em/reis/">Reis de Portugal</a></li>
-
-<li><a href="/4/em/datas/">Datas Históricas</a></li>
-
-<li><a href="/4/em/direitos-humanos/">Direitos Humanos</a></li>
-
-<li><a href="/4/em/uniao-europeia/">União Europeia</a></li>
-
-<li><a href="/4/em/missao-espaco/">Missão: Espaço</a></li>
-
-<li><a href="/4/em/terra-viva/">Terra Viva</a></li>
-
-<li><a href="/4/em/sopa-letras/">Sopa de Letras</a></li>
-
-<li><a href="/4/em/sopa-letras-tec/">Sopa de Letras - Tecnologia</a></li>
-
-</ul>
-
-</section>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<script src="/js/sidebar.js"></script>
+
+<header>
+    <div class="header-content">
+        <div class="nav-container">
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="/" class="btn-voltar"><img src="/SVG/home.svg" class="icon-svg-voltar" alt=""> Início</a>
+        </div>
+        <h1><img src="img/esq.png" alt="Esquerda" class="img-titulo-esq">Vamos Brincar e Aprender<img src="img/dir.png" alt="Direita" class="img-titulo-dir"></h1>
+        <div class="subtitulo">Todos os <span class="pincelada-dupla">jogos divertidos</span> que temos para ti!</div>
+    </div>
+</header>
+
+<main>
+    <!-- BOTÕES DE FILTRO POR ANO (Contadores preenchidos automaticamente) -->
+    <nav class="filtros-container" aria-label="Filtrar jogos por ano escolar">
+        <button class="btn-filtro ativo" data-filtro="todos" onclick="filtrarAno('todos', this)">
+            Todos <span class="contador-pill" id="count-todos">0</span>
+        </button>
+        <button class="btn-filtro" data-filtro="pre" onclick="filtrarAno('pre', this)">
+            Pré-Escolar <span class="contador-pill" id="count-pre">0</span>
+        </button>
+        <button class="btn-filtro" data-filtro="1" onclick="filtrarAno('1', this)">
+            1.º Ano <span class="contador-pill" id="count-1">0</span>
+        </button>
+        <button class="btn-filtro" data-filtro="2" onclick="filtrarAno('2', this)">
+            2.º Ano <span class="contador-pill" id="count-2">0</span>
+        </button>
+        <button class="btn-filtro" data-filtro="3" onclick="filtrarAno('3', this)">
+            3.º Ano <span class="contador-pill" id="count-3">0</span>
+        </button>
+        <button class="btn-filtro" data-filtro="4" onclick="filtrarAno('4', this)">
+            4.º Ano <span class="contador-pill" id="count-4">0</span>
+        </button>
+    </nav>
+
+    <!-- =========================================================
+         PRÉ-ESCOLAR (Ordem Alfabética)
+         ========================================================= -->
+    <section class="secao-ano ano-pre" data-ano="pre">
+        <div class="cabecalho-ano">
+            <div class="titulo-ano-wrapper">
+                <!-- ESPAÇO PARA O SVG DO PRÉ-ESCOLAR -->
+				<div class="icone-ano-slot" title="Ícone Pré-Escolar"><img src="SVG/pre.svg" alt="Pré-Escolar"></div>
+                <h2>Pré‑Escolar</h2>
+            </div>
+            <span class="badge-total-ano">0 jogos</span>
+        </div>
+
+        <ul>
+            <li><a href="/pre/casa-animais/">A Casa dos Animais</a></li>
+            <li><a href="/pre/cidade-sentidos/">A Cidade dos Sentidos</a></li>
+            <li><a href="/pre/magia-numeros/">A Magia dos Números</a></li>
+            <li><a href="/pre/roleta-maluca/">A Roleta Maluca</a></li>
+            <li><a href="/pre/contar-silabas/">Contar Sílabas</a></li>
+            <li><a href="/pre/dados-magicos/">Dados Mágicos</a></li>
+            <li><a href="/pre/procurar/">Detetive</a></li>
+            <li><a href="/pre/detetives-planeta/">Detetives do Planeta</a></li>
+            <li><a href="/pre/diferencas/">Diferenças</a></li>
+            <li><a href="/pre/esquerda-direita/">Esquerda ou Direita?</a></li>
+            <li><a href="/pre/frente-tras/">Frente e Trás</a></li>
+            <li><a href="/pre/sei-contar/">Já Sei Contar</a></li>
+            <li><a href="/pre/labirintos/">Labirintos</a></li>
+            <li><a href="/pre/magia-musical/">Magia Musical</a></li>
+            <li><a href="/pre/memoria-falada/">Memória Falada</a></li>
+            <li><a href="/pre/memoria/">Memória Mágica</a></li>
+            <li><a href="/pre/metades/">Metades</a></li>
+            <li><a href="/pre/numeros-cores/">Números Coloridos</a></li>
+            <li><a href="/pre/animal_favorito/">O Animal Favorito</a></li>
+            <li><a href="/pre/monstro-emocoes/">O Monstro das Emoções</a></li>
+            <li><a href="/pre/monstro-formas/">O Monstro das Formas</a></li>
+            <li><a href="/pre/polvo-pintor/">O Polvo Pintor</a></li>
+            <li><a href="/pre/radar/">O Radar</a></li>
+            <li><a href="/pre/ratinho-comilao/">O Ratinho Comilão</a></li>
+            <li><a href="/pre/robo-construtor/">O Robô Construtor</a></li>
+            <li><a href="/pre/oceano-numeros/">Oceano dos Números</a></li>
+            <li><a href="/pre/comida-saudavel/">Os Cestos do Leo</a></li>
+            <li><a href="/pre/nossos-herois/">Os Nossos Heróis</a></li>
+            <li><a href="/pre/ouvir-descobrir/">Ouvir e Descobrir</a></li>
+            <li><a href="/pre/ouvir-resolver/">Ouvir e Resolver</a></li>
+            <li><a href="/pre/pixel-art/">Pixel Art</a></li>
+            <li><a href="/pre/puzzles-magicos/">Puzzles Mágicos</a></li>
+            <li><a href="/pre/quem-sou-eu/">Quem Sou Eu?</a></li>
+            <li><a href="/pre/reciclagem/">Reciclagem</a></li>
+            <li><a href="/pre/rimas/">Rimas</a></li>
+            <li><a href="/pre/sem-par/">Sem Par</a></li>
+            <li><a href="/pre/sequencias/">Sequências</a></li>
+            <li><a href="/pre/som-inicial/">Som Inicial</a></li>
+            <li><a href="/pre/sombras/">Sombras</a></li>
+            <li><a href="/pre/sons_bichos/">Sons dos Bichos</a></li>
+            <li><a href="/pre/super-cores/">Super Cores</a></li>
+            <li><a href="/pre/procurar-2/">Super Detetive</a></li>
+            <li><a href="/pre/super-memoria/">Super Memória</a></li>
+            <li><a href="/pre/tamanho-nomes/">Tamanhos dos Nomes</a></li>
+            <li><a href="/pre/vamos-colorir/">Vamos Colorir</a></li>
+            <li><a href="/pre/vamos-contar/">Vamos Contar!</a></li>
+            <li><a href="/pre/vogais/">Vogais</a></li>
+            <li><a href="/pre/vogais-faladas/">Vogais Faladas</a></li>
+        </ul>
+    </section>
+
+    <!-- =========================================================
+         1.º ANO (Ordem Alfabética por Disciplina)
+         ========================================================= -->
+    <section class="secao-ano ano-1" data-ano="1">
+        <div class="cabecalho-ano">
+            <div class="titulo-ano-wrapper">
+				<div class="icone-ano-slot" title="Ícone 1º Ano"><img src="SVG/ano1.svg" alt="1º Ano"></div>
+                <h2>1.º Ano</h2>
+            </div>
+            <span class="badge-total-ano">0 jogos</span>
+        </div>
+
+        <div class="bloco-disciplina disc-pt">
+            <h3>Português</h3>
+            <ul>
+                <li><a href="/1/pt/28-palavras/">28 Palavras</a></li>
+                <li><a href="/1/pt/bolhas/">Bolhas de Sabão</a></li>
+                <li><a href="/1/pt/caixa-adivinhas/">Caixa das Adivinhas</a></li>
+                <li><a href="/1/pt/codigo-secreto/">Código Secreto</a></li>
+                <li><a href="/1/pt/comboio-letras/">Comboio das Letras</a></li>
+                <li><a href="/1/pt/comboio-silabas/">Comboio das Sílabas</a></li>
+                <li><a href="/1/pt/contar-silabas/">Contar Sílabas</a></li>
+                <li><a href="/1/pt/copia-frases/">Copiar Frases</a></li>
+                <li><a href="/1/pt/cruzadas-animais/">Cruzadas de Animais</a></li>
+                <li><a href="/1/pt/ditado-palavras/">Ditado de Palavras</a></li>
+                <li><a href="/1/pt/ditongos/">Ditongos</a></li>
+                <li><a href="/1/pt/ditongos-nasais/">Ditongos Nasais</a></li>
+                <li><a href="/1/pt/escrever-palavras/">Escrever Palavras</a></li>
+                <li><a href="/1/pt/escrever-silabas/">Escrever Sílabas</a></li>
+                <li><a href="/1/pt/fabrica-palavras/">Fábrica de Palavras</a></li>
+                <li><a href="/1/pt/forca/">Jogo da Forca</a></li>
+                <li><a href="/1/pt/lanterna-magica/">Lanterna Mágica</a></li>
+                <li><a href="/1/pt/letra-d/">Letra D</a></li>
+                <li><a href="/1/pt/letra-l/">Letra L</a></li>
+                <li><a href="/1/pt/letra-m/">Letra M</a></li>
+                <li><a href="/1/pt/letra-p/">Letra P</a></li>
+                <li><a href="/1/pt/letra-t/">Letra T</a></li>
+                <li><a href="/1/pt/letra-v/">Letra V</a></li>
+				<li><a href="/1/pt/letra-n/">Letra N</a></li>
+                <li><a href="/1/pt/letras-em-falta/">Letras em Falta</a></li>
+                <li><a href="/1/pt/letras/">Letras PTLDM</a></li>
+                <li><a href="/1/pt/ligar-letras/">Ligar Letras</a></li>
+                <li><a href="/1/pt/memoria-imagens/">Memória de Imagens</a></li>
+                <li><a href="/1/pt/monstro-imagens/">Monstro das Imagens</a></li>
+                <li><a href="/1/pt/monstro-silabas/">Monstro das Sílabas</a></li>
+                <li><a href="/1/pt/meu-teclado/">O Meu Teclado</a></li>
+                <li><a href="/1/pt/ritmo-palavras/">O Ritmo das Palavras</a></li>
+                <li><a href="/1/pt/ordem-alfabetica/">Ordem Alfabética</a></li>
+                <li><a href="/1/pt/ordenar-silabas/">Ordenar Sílabas</a></li>
+                <li><a href="/1/pt/palavra-certa/">Palavra Certa</a></li>
+                <li><a href="/1/pt/palavra-flash/">Palavra Flash</a></li>
+                <li><a href="/1/pt/memoria/">Palavras e Imagens</a></li>
+                <li><a href="/1/pt/primeira-silaba/">Primeira Sílaba</a></li>
+                <li><a href="/1/pt/primeiras-palavras/">Primeiras Palavras</a></li>
+                <li><a href="/1/pt/puzzle-silabas/">Puzzle das Sílabas</a></li>
+                <li><a href="/1/pt/rimas/">Rimas</a></li>
+                <li><a href="/1/pt/roda-frase/">Roda a Frase</a></li>
+                <li><a href="/1/pt/sopa-letras/">Sopa de Letras</a></li>
+                <li><a href="/1/pt/verdadeiro-falso/">Verdadeiro ou Falso</a></li>
+                <li><a href="/1/pt/vogais/">Vogais</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-mat">
+            <h3>Matemática</h3>
+            <ul>
+                <li><a href="/1/mat/calculo-decomposicao/">Cálculo por Decomposição</a></li>
+                <li><a href="/1/mat/camiao-carga/">Camião de Carga</a></li>
+                <li><a href="/1/mat/sequencias/">Comboio das Sequências</a></li>
+                <li><a href="/1/mat/quiz/">Desafio Final</a></li>
+                <li><a href="/1/mat/graficos/">Gráficos</a></li>
+                <li><a href="/1/mat/grelha-100/">Grelha do 100</a></li>
+                <li><a href="/1/mat/ligar-quantidades/">Ligar Quantidades</a></li>
+                <li><a href="/1/mat/maquina-somar/">Máquina de Somar</a></li>
+                <li><a href="/1/mat/maquina-subtrair/">Máquina de Subtrair</a></li>
+                <li><a href="/1/mat/memoria-numeros/">Memória de Números</a></li>
+                <li><a href="/1/mat/missao-espacial/">Missão Espacial</a></li>
+                <li><a href="/1/mat/misterios-quinta/">Mistérios na Quinta</a></li>
+                <li><a href="/1/mat/abaco/">O Ábaco Mágico</a></li>
+                <li><a href="/1/mat/caminho-robo/">O Caminho do Robô</a></li>
+                <li><a href="/1/mat/detetive/">O Detetive</a></li>
+                <li><a href="/1/mat/monstro-balanca/">O Monstro da Balança</a></li>
+                <li><a href="/1/mat/robo-contas/">O Robô das Contas</a></li>
+                <li><a href="/1/mat/amigos-10/">Os Amigos do 10</a></li>
+                <li><a href="/1/mat/sapo-saltitao/">Sapo Saltitão</a></li>
+                <li><a href="/1/mat/solidos-figuras/">Sólidos e Figuras</a></li>
+                <li><a href="/1/mat/torre-blocos/">Torre de Blocos</a></li>
+                <li><a href="/1/mat/contagens/">Vamos Contar!</a></li>
+                <li><a href="/1/mat/viagem-numeros/">Viagem dos Números</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-em">
+            <h3>Estudo do Meio</h3>
+            <ul>
+                <li><a href="/1/em/familia/">A Família</a></li>
+                <li><a href="/1/em/super-quiz/">Desafio Final de Mestre</a></li>
+                <li><a href="/1/em/mapas-itinerarios/">Mapas e Itinerários</a></li>
+                <li><a href="/1/em/corpo/">Memória do Corpo</a></li>
+                <li><a href="/1/em/tempo/">Memória do Tempo</a></li>
+                <li><a href="/1/em/vestuario/">Memória do Vestuário</a></li>
+                <li><a href="/1/em/alimentos/">Memória dos Alimentos</a></li>
+                <li><a href="/1/em/animais/">Memória dos Animais</a></li>
+                <li><a href="/1/em/vida-saudavel/">Memória Saudável</a></li>
+                <li><a href="/1/em/profissoes/">Profissões</a></li>
+                <li><a href="/1/em/reciclagem/">Reciclagem</a></li>
+                <li><a href="/1/em/roupas-estacoes/">Roupas e Estações</a></li>
+                <li><a href="/1/em/saude-seguranca/">Saúde e Segurança</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2.º ANO (Ordem Alfabética por Disciplina)
+         ========================================================= -->
+    <section class="secao-ano ano-2" data-ano="2">
+        <div class="cabecalho-ano">
+            <div class="titulo-ano-wrapper">
+				<div class="icone-ano-slot" title="Ícone 2º Ano"><img src="SVG/ano2.svg" alt="2º Ano"></div>
+                <h2>2.º Ano</h2>
+            </div>
+            <span class="badge-total-ano">0 jogos</span>
+        </div>
+
+        <div class="bloco-disciplina disc-pt">
+            <h3>Português</h3>
+            <ul>
+                <li><a href="/2/pt/antonimos/">Antónimos</a></li>
+                <li><a href="/2/pt/aventura-sons/">Aventura dos Sons</a></li>
+                <li><a href="/2/pt/numero-silabas/">Caça às Sílabas</a></li>
+                <li><a href="/2/pt/classes/">Chuva de Palavras</a></li>
+                <li><a href="/2/pt/ordenar-frases/">Construtor de Frases</a></li>
+                <li><a href="/2/pt/determinantes-artigos/">Determinantes Artigos</a></li>
+                <li><a href="/2/pt/detetive-genero/">Detetive do Género</a></li>
+                <li><a href="/2/pt/ditado-frases/">Ditado de Frases</a></li>
+                <li><a href="/2/pt/divisao-silabica/">Divisão Silábica</a></li>
+                <li><a href="/2/pt/escrita-textos/">Ler e Copiar</a></li>
+                <li><a href="/2/pt/letras-magicas/">Letras Mágicas</a></li>
+                <li><a href="/2/pt/genero/">Masculino e Feminino</a></li>
+                <li><a href="/2/pt/cruzadas/">Mini Cruzadas</a></li>
+                <li><a href="/2/pt/missao-sons/">Missão dos Sons</a></li>
+                <li><a href="/2/pt/missao-singular-plural/">Missão Singular Plural</a></li>
+                <li><a href="/2/pt/palavras-minuto/">Palavras por Minuto</a></li>
+                <li><a href="/2/pt/pontos-acentos/">Pontos e Acentos</a></li>
+                <li><a href="/2/pt/sinonimos/">Sinónimos</a></li>
+                <li><a href="/2/pt/sinonimos-antonimos/">Sinónimos e Antónimos</a></li>
+                <li><a href="/2/pt/numero/">Singular e Plural</a></li>
+                <li><a href="/2/pt/sopa-animais/">Sopa de Animais</a></li>
+                <li><a href="/2/pt/sopa-letras/">Sopa de Letras</a></li>
+                <li><a href="/2/pt/quiz/">Super Quiz</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-mat">
+            <h3>Matemática</h3>
+            <ul>
+                <li><a href="/2/mat/balanca-adicao/">Balança da Adição</a></li>
+                <li><a href="/2/mat/balanca-subtracao/">Balança da Subtração</a></li>
+                <li><a href="/2/mat/comboio-sequencias/">Comboio das Sequências</a></li>
+                <li><a href="/2/mat/construtor-numeros/">Construtor de Números</a></li>
+                <li><a href="/2/mat/cruzadas-numericas/">Cruzadas Numéricas</a></li>
+                <li><a href="/2/mat/enigmas-selva/">Enigmas da Selva</a></li>
+                <li><a href="/2/mat/estrategias-calculo/">Estratégias de Cálculo</a></li>
+                <li><a href="/2/mat/figuras-solidos/">Figuras e Sólidos</a></li>
+                <li><a href="/2/mat/fracoes/">Frações Divertidas</a></li>
+                <li><a href="/2/mat/graficos/">Gráficos</a></li>
+                <li><a href="/2/mat/tabuadas/">Máquina das Tabuadas</a></li>
+                <li><a href="/2/mat/missao-matematica/">Missão Matemática</a></li>
+                <li><a href="/2/mat/detetive-numeros/">O Detetive dos Números</a></li>
+                <li><a href="/2/mat/dinheiro/">O Dinheiro</a></li>
+                <li><a href="/2/mat/comparar/">O Monstro Guloso</a></li>
+                <li><a href="/2/mat/robo-contas/">O Robô das Contas</a></li>
+                <li><a href="/2/mat/robo-explorador/">O Robô Explorador</a></li>
+                <li><a href="/2/mat/trator-mab/">O Trator MAB</a></li>
+                <li><a href="/2/mat/problemas-magicos/">Problemas Mágicos</a></li>
+                <li><a href="/2/mat/problemas-caderno/">Problemas no Caderno</a></li>
+                <li><a href="/2/mat/sequencias-revisoes/">Revisão de Sequências</a></li>
+                <li><a href="/2/mat/sequencias-crescimento/">Sequências de Crescimento</a></li>
+                <li><a href="/2/mat/sequencias-repeticao/">Sequências de Repetição</a></li>
+                <li><a href="/2/mat/simetria/">Simetria</a></li>
+                <li><a href="/2/mat/quiz/">Super Quiz</a></li>
+                <li><a href="/2/mat/tabuadas-flash/">Tabuadas Flash</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-em">
+            <h3>Estudo do Meio</h3>
+            <ul>
+                <li><a href="/2/em/familia/">A Família</a></li>
+                <li><a href="/2/em/animais/">Animais</a></li>
+                <li><a href="/2/em/plantas/">As Plantas</a></li>
+                <li><a href="/2/em/estados-agua/">Estados da Água</a></li>
+                <li><a href="/2/em/flutua-afunda/">Flutua ou Afunda?</a></li>
+                <li><a href="/2/em/instituicoes-servicos/">Instituições e Serviços</a></li>
+                <li><a href="/2/em/maquina-tempo/">Máquina do Tempo</a></li>
+                <li><a href="/2/em/missao-calendario/">Missão Calendário</a></li>
+                <li><a href="/2/em/corpo-humano/">O Corpo Humano</a></li>
+                <li><a href="/2/em/5-sentidos/">Os 5 Sentidos</a></li>
+                <li><a href="/2/em/saude-seguranca/">Saúde e Segurança</a></li>
+                <li><a href="/2/em/sopa-letras/">Sopa de Letras</a></li>
+                <li><a href="/2/em/quiz/">Super Quiz</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3.º ANO (Ordem Alfabética por Disciplina)
+         ========================================================= -->
+    <section class="secao-ano ano-3" data-ano="3">
+        <div class="cabecalho-ano">
+            <div class="titulo-ano-wrapper">
+                <div class="icone-ano-slot" title="Ícone 3º Ano"><img src="SVG/ano3.svg" alt="3º Ano"></div>
+                <h2>3.º Ano</h2>
+            </div>
+            <span class="badge-total-ano">0 jogos</span>
+        </div>
+
+        <div class="bloco-disciplina disc-pt">
+            <h3>Português</h3>
+            <ul>
+                <li><a href="/3/pt/viagem-verbos/">A Viagem dos Verbos</a></li>
+                <li><a href="/3/pt/acentuacao/">Acentuação</a></li>
+                <li><a href="/3/pt/adverbios/">Advérbios</a></li>
+                <li><a href="/3/pt/conectores-discursivos/">Conectores Discursivos</a></li>
+                <li><a href="/3/pt/determinantes/">Determinantes</a></li>
+                <li><a href="/3/pt/determinantes-artigos/">Determinantes Artigos</a></li>
+                <li><a href="/3/pt/escrita-rapida/">Escrita Rápida</a></li>
+                <li><a href="/3/pt/fabrica-palavras/">Fábrica das Palavras</a></li>
+                <li><a href="/3/pt/graus/">Graus das Palavras</a></li>
+                <li><a href="/3/pt/grupos-frases/">Grupos nas Frases</a></li>
+                <li><a href="/3/pt/misterios-portugues/">Mistérios do Português</a></li>
+                <li><a href="/3/pt/comuns-coletivos/">Nomes Comuns Coletivos</a></li>
+                <li><a href="/3/pt/sinais/">O Mistério dos Sinais</a></li>
+                <li><a href="/3/pt/pronomes-pessoais/">Pronomes Pessoais</a></li>
+                <li><a href="/3/pt/quantificadores-numerais/">Quantificadores Numerais</a></li>
+                <li><a href="/3/pt/revisoes/">Revisões</a></li>
+                <li><a href="/3/pt/sinonimos-antonimos/">Sinónimos e Antónimos</a></li>
+                <li><a href="/3/pt/sopa-letras/">Sopa de Letras</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-mat">
+            <h3>Matemática</h3>
+            <ul>
+                <li><a href="/3/mat/adicao/">Adição</a></li>
+                <li><a href="/3/mat/arredondamentos/">Arredondamentos</a></li>
+                <li><a href="/3/mat/horas/">As Horas</a></li>
+                <li><a href="/3/mat/calculo-mental/">Cálculo Mental</a></li>
+                <li><a href="/3/mat/central-transportes/">Central de Transportes</a></li>
+                <li><a href="/3/mat/desafio-ciclos/">Desafio de Ciclos</a></li>
+                <li><a href="/3/mat/desafios-mar/">Desafios do Mar</a></li>
+                <li><a href="/3/mat/coordenadas/">Detetive das Coordenadas</a></li>
+                <li><a href="/3/mat/fabrica-calculo/">Fábrica de Cálculos</a></li>
+                <li><a href="/3/mat/grelha-tabuadas/">Grelha das Tabuadas</a></li>
+                <li><a href="/3/mat/igualdades/">Laboratório do Equilíbrio</a></li>
+                <li><a href="/3/mat/numeracao-romana/">Numeração Romana</a></li>
+                <li><a href="/3/mat/fracoes/">O Chefe das Frações</a></li>
+                <li><a href="/3/mat/jacare-comilao/">O Jacaré Comilão</a></li>
+                <li><a href="/3/mat/robo-tabuadas/">O Robô das Tabuadas</a></li>
+                <li><a href="/3/mat/abaco/">O Robô do Ábaco</a></li>
+                <li><a href="/3/mat/sapo-saltador/">O Sapo Saltador</a></li>
+                <li><a href="/3/mat/ordens-classes/">Ordens e Classes</a></li>
+                <li><a href="/3/mat/perimetro-area/">Perímetro e Área</a></li>
+                <li><a href="/3/mat/problemas-caderno/">Problemas no Caderno</a></li>
+                <li><a href="/3/mat/subtracao/">Subtração</a></li>
+                <li><a href="/3/mat/subtracao-milhares/">Subtração com Milhares</a></li>
+                <li><a href="/3/mat/tabuadas-turbo/">Tabuadas Turbo</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-em">
+            <h3>Estudo do Meio</h3>
+            <ul>
+                <li><a href="/3/em/maquina-tempo/">A Máquina do Tempo</a></li>
+                <li><a href="/3/em/teia-vida/">A Teia da Vida</a></li>
+                <li><a href="/3/em/continentes-oceanos/">Continentes e Oceanos</a></li>
+                <li><a href="/3/em/direitos-crianca/">Direitos da Criança</a></li>
+                <li><a href="/3/em/estados-materia/">Estados da Matéria</a></li>
+                <li><a href="/3/em/missao-tic/">Missão TIC</a></li>
+                <li><a href="/3/em/media/">Os Media</a></li>
+                <li><a href="/3/em/portugal-europa/">Portugal e a Europa</a></li>
+                <li><a href="/3/em/primeiros-socorros/">Primeiros Socorros</a></li>
+                <li><a href="/3/em/relevo/">Relevo e Rios</a></li>
+                <li><a href="/3/em/saude/">Saúde e Bem-Estar</a></li>
+                <li><a href="/3/em/sopa-letras/">Super Sopa de Letras</a></li>
+                <li><a href="/3/em/terra-lua-luz/">Terra, Lua e Luz</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4.º ANO (Ordem Alfabética por Disciplina)
+         ========================================================= -->
+    <section class="secao-ano ano-4" data-ano="4">
+        <div class="cabecalho-ano">
+            <div class="titulo-ano-wrapper">
+                <div class="icone-ano-slot" title="Ícone 4º Ano"><img src="SVG/ano4.svg" alt="4º Ano"></div>
+                <h2>4.º Ano</h2>
+            </div>
+            <span class="badge-total-ano">0 jogos</span>
+        </div>
+
+        <div class="bloco-disciplina disc-pt">
+            <h3>Português</h3>
+            <ul>
+                <li><a href="/4/pt/maquina-tempo/">A Máquina do Tempo</a></li>
+                <li><a href="/4/pt/silaba-tonica/">A Montanha das Sílabas</a></li>
+                <li><a href="/4/pt/afixos/">A Oficina dos Afixos</a></li>
+                <li><a href="/4/pt/conectores/">A Ponte dos Conectores</a></li>
+                <li><a href="/4/pt/expressoes/">Expressões Idiomáticas</a></li>
+                <li><a href="/4/pt/fabrica-femininos/">Fábrica dos Femininos</a></li>
+                <li><a href="/4/pt/fabrica-plurais/">Fábrica dos Plurais</a></li>
+                <li><a href="/4/pt/graus-adjetivos/">Graus dos Adjetivos</a></li>
+                <li><a href="/4/pt/coletivos/">Nomes Comuns Coletivos</a></li>
+                <li><a href="/4/pt/comboio-passado/">O Comboio do Passado</a></li>
+                <li><a href="/4/pt/pronomes/">O Comboio dos Pronomes</a></li>
+                <li><a href="/4/pt/detetive-textos/">O Detetive dos Textos</a></li>
+                <li><a href="/4/pt/hospital-palavras/">O Hospital das Palavras</a></li>
+                <li><a href="/4/pt/adverbios/">O Mapa dos Advérbios</a></li>
+                <li><a href="/4/pt/misterio-perguntas/">O Mistério das Perguntas</a></li>
+                <li><a href="/4/pt/preposicoes/">O Mundo das Preposições</a></li>
+                <li><a href="/4/pt/pontuacao/">O Polícia da Pontuação</a></li>
+                <li><a href="/4/pt/truques-escrita/">Truques de Escrita</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-mat">
+            <h3>Matemática</h3>
+            <ul>
+                <li><a href="/4/mat/detetive-numeros/">Detetive dos Números</a></li>
+                <li><a href="/4/mat/divisao/">Divisão</a></li>
+                <li><a href="/4/mat/explorador-decimais/">Explorador de Decimais</a></li>
+                <li><a href="/4/mat/mestre-ordens/">Mestre das Ordens</a></li>
+                <li><a href="/4/mat/mestre-tabuadas/">Mestre das Tabuadas</a></li>
+                <li><a href="/4/mat/mestre-abaco/">Mestre do Ábaco</a></li>
+                <li><a href="/4/mat/mestre-vizinhos/">Mestre dos Vizinhos</a></li>
+                <li><a href="/4/mat/missao-aterragem/">Missão Aterragem</a></li>
+                <li><a href="/4/mat/missao-limpeza/">Missão Limpeza</a></li>
+                <li><a href="/4/mat/multiplicacao-1/">Multiplicação X1</a></li>
+                <li><a href="/4/mat/multiplicacao-2/">Multiplicação X2</a></li>
+                <li><a href="/4/mat/problemas-caderno/">Problemas no Caderno</a></li>
+                <li><a href="/4/mat/regresso-inicio/">Regresso ao Início</a></li>
+                <li><a href="/4/mat/mente-decimal/">Super Mente Decimal</a></li>
+            </ul>
+        </div>
+
+        <div class="bloco-disciplina disc-em">
+            <h3>Estudo do Meio</h3>
+            <ul>
+                <li><a href="/4/em/antes-portugal/">Antes de Portugal</a></li>
+                <li><a href="/4/em/dinastias/">As Dinastias</a></li>
+                <li><a href="/4/em/datas/">Datas Históricas</a></li>
+                <li><a href="/4/em/direitos-humanos/">Direitos Humanos</a></li>
+                <li><a href="/4/em/missao-espaco/">Missão: Espaço</a></li>
+                <li><a href="/4/em/portugal-seculo-xx/">Portugal: O Século XX</a></li>
+                <li><a href="/4/em/sistemas-quiz/">Quiz dos Sistemas</a></li>
+                <li><a href="/4/em/reis/">Reis de Portugal</a></li>
+                <li><a href="/4/em/sistemas/">Sistemas do Corpo</a></li>
+                <li><a href="/4/em/sopa-letras/">Sopa de Letras</a></li>
+                <li><a href="/4/em/sopa-letras-tec/">Sopa de Letras - Tecnologia</a></li>
+                <li><a href="/4/em/terra-viva/">Terra Viva</a></li>
+                <li><a href="/4/em/uniao-europeia/">União Europeia</a></li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<button id="btnBackToTop" class="btn-back-to-top" onclick="voltarAoTopo()" title="Voltar ao topo" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+
+<footer>
+    <p><span id="ano-atual"> </span><img src="../SVG/todos_anos.webp" class="icon-svg-footer" alt=""> <a href="https://eb1pemarinheira.pt/" target="_blank" style="color:inherit; text-decoration:none; font-weight:700;">EB1/PE da Marinheira</a></p>
+</footer>
+
+<script>
+    // Atualiza o ano no rodapé
+    document.getElementById('ano-atual').innerText = new Date().getFullYear();
+    
+    // Controla o menu lateral (Sidebar)
+    function toggleMenu() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const hamburger = document.getElementById('hamburgerBtn');
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+        hamburger.classList.toggle('open');
+    }
+
+    // Filtra as secções por ano escolar
+    function filtrarAno(ano, botaoClicado) {
+        // Atualiza o estado ativo dos botões
+        document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('ativo'));
+        botaoClicado.classList.add('ativo');
+
+        // Mostra ou esconde as secções correspondentes
+        document.querySelectorAll('.secao-ano').forEach(secao => {
+            if (ano === 'todos' || secao.dataset.ano === ano) {
+                secao.classList.remove('oculta');
+            } else {
+                secao.classList.add('oculta');
+            }
+        });
+    }
+
+    // Conta automaticamente todos os jogos ao carregar a página
+    function atualizarContadoresJogos() {
+        let totalGeral = 0;
+
+        document.querySelectorAll('.secao-ano').forEach(secao => {
+            const ano = secao.dataset.ano;
+            const totalAno = secao.querySelectorAll('ul li').length;
+            totalGeral += totalAno;
+
+            // Atualiza a etiqueta no cabeçalho da secção
+            const badgeSecao = secao.querySelector('.badge-total-ano');
+            if (badgeSecao) {
+                badgeSecao.textContent = `${totalAno} ${totalAno === 1 ? 'jogo' : 'jogos'}`;
+            }
+
+            // Atualiza o contador no botão de filtro
+            const pillFiltro = document.getElementById(`count-${ano}`);
+            if (pillFiltro) {
+                pillFiltro.textContent = totalAno;
+            }
+
+            // Adiciona também um pequeno contador ao lado de cada disciplina (PT, MAT, EM)
+            secao.querySelectorAll('.bloco-disciplina').forEach(bloco => {
+                const h3 = bloco.querySelector('h3');
+                const totalDisc = bloco.querySelectorAll('ul li').length;
+                if (h3) {
+                    const span = document.createElement('span');
+                    span.className = 'sub-contador';
+                    span.textContent = totalDisc;
+                    h3.appendChild(span);
+                }
+            });
+        });
+
+        // Atualiza o botão "Todos"
+        const pillTodos = document.getElementById('count-todos');
+        if (pillTodos) {
+            pillTodos.textContent = totalGeral;
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', atualizarContadoresJogos);
+	
+	// Botão Voltar ao Topo
+    const btnBackToTop = document.getElementById('btnBackToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            btnBackToTop.classList.add('visivel');
+        } else {
+            btnBackToTop.classList.remove('visivel');
+        }
+    });
+
+    function voltarAoTopo() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
