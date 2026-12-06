@@ -131,7 +131,7 @@
                     </button>
                 </div>
                 <ul style="padding-top: 15px; border-top: 1px solid #f1f5f9; margin-top: 15px;">
-                    <li><a href="/todos-os-jogos.html"><img src="/SVG/todos_os_jogos.svg" alt="Todos os Jogos" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">Todos os Jogos</a></li>
+                    <li><a href="/todos-os-jogos"><img src="/SVG/todos_os_jogos.svg" alt="Todos os Jogos" class="icon-svg-menu" style="width:24px; height:24px;" onerror="this.style.display='none'">Todos os Jogos</a></li>
                 </ul>
             </nav>
         `;
