@@ -98,6 +98,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "Letra D", icone: "1/icones/letra_d.png", link: "1/pt/letra-d", ano: "1º Ano" },
 	{ nome: "Letra M", icone: "1/icones/letra_m.png", link: "1/pt/letra-m", ano: "1º Ano" },
 	{ nome: "Letra V", icone: "1/icones/letra_v.png", link: "1/pt/letra-v", ano: "1º Ano" },
+	{ nome: "Letra N", icone: "1/icones/letra_n.png", link: "1/pt/letra-n", ano: "1º Ano" },
 	{ nome: "Letras PTLDM", icone: "1/icones/letras.png", link: "1/pt/letras", ano: "1º Ano" },
 	{ nome: "Fábrica de Palavras", icone: "1/icones/fabrica_palavras.png", link: "1/pt/fabrica-palavras", ano: "1º Ano" },
 	{ nome: "Primeiras Palavras", icone: "1/icones/primeiras_palavras.png", link: "1/pt/primeiras-palavras", ano: "1º Ano" },
