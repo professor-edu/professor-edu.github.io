@@ -551,8 +551,8 @@ function carregarRonda() {
         </button>` : '';
 
     const textoPerguntaFormatado = (ronda.tipo === 'texto' || ronda.tipo === 'lacuna')
-        ? ronda.pergunta.replace(/_{3,}/g, '<span class="lacuna-slot" id="lacuna-slot">________</span>')
-        : ronda.pergunta;
+    ? ronda.pergunta.replace(/_{2,}/g, '<span class="lacuna-slot" id="lacuna-slot">&nbsp;</span>')
+    : ronda.pergunta;
 
     html += `
         <div class="pergunta-container">
