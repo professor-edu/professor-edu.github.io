@@ -50,6 +50,7 @@ const todosOsJogos =[
 	{ nome: "Letra M", icone: "icones/letra_m.png", link: "pt/letra-m/", cat: "pt" },
 	{ nome: "Letra V", icone: "icones/letra_v.png", link: "pt/letra-v/", cat: "pt" },
 	{ nome: "Letra N", icone: "icones/letra_n.png", link: "pt/letra-n/", cat: "pt" },
+	{ nome: "Letra C", icone: "icones/letra_c.png", link: "pt/letra-c/", cat: "pt" },
 	{ nome: "Letras PTLDM", icone: "icones/letras.png", link: "pt/letras/", cat: "pt" },
 	{ nome: "Oficina do R", icone: "icones/oficina_r.png", link: "pt/oficina-r/", cat: "pt" },
 	{ nome: "Fábrica de Palavras", icone: "icones/fabrica_palavras.png", link: "pt/fabrica-palavras/", cat: "pt" },
