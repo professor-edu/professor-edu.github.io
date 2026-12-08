@@ -976,6 +976,14 @@ function carregarRonda() {
                     <button type="button" id="btn-confirmar-input" class="btn-confirmar-input" onclick="verificarInputEscape()">Confirmar</button>
                 </div>
             `;
+
+            const ehComputador = window.matchMedia('(pointer: fine)').matches && !('ontouchstart' in window && window.innerWidth <= 1024);
+            if (ehComputador) {
+                setTimeout(() => {
+                    const campoInput = document.getElementById('resposta-input-escape');
+                    if (campoInput) campoInput.focus();
+                }, 80);
+            }
             break;
         }	
 		case 'ordenar': {
@@ -1339,8 +1347,8 @@ function simularErro(btn) {
 
     if (btn) {
         btn.classList.add('erro-vibrante');
-        // Se for um botão de opção (não o campo de input), desativa-o para não clicar 2x no mesmo
-        if (btn.tagName === 'BUTTON') {
+        // Bloqueia o botão apenas se NÃO for um item de ordenação (que precisará de ser clicado nos passos seguintes)
+        if (btn.tagName === 'BUTTON' && !btn.classList.contains('btn-opcao-ordenar')) {
             btn.classList.add('btn-disabled');
             btn.style.pointerEvents = 'none';
         }

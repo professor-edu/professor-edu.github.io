@@ -682,7 +682,7 @@
 			border: 1px dashed #22c55e;
 			display: inline-block;
 			font-size: 0.95em;
-			margin: 0 4px;
+			margin: 4px 4px;
 		}
 
         .destaque-texto-vermelho { color: var(--cor-btn-vermelho); font-weight: 900; }
@@ -697,7 +697,7 @@
             border: 1px dashed var(--cor-btn-amarelo);
             display: inline-block;
             font-size: 0.95em;
-            margin: 0 4px;
+            margin: 4px 4px;
         }
 
         .destaque-badge {
@@ -711,6 +711,7 @@
             display: inline-block;
             border: 2px solid white;
             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+			margin: 4px 4px;
         }
 		
 		/* Mantém o teu .destaque-badge intacto e garante contraste na lacuna interior */
@@ -720,6 +721,16 @@
 			padding: 0 8px;
 			border-radius: 10px;
 			text-shadow: none;
+		}
+		
+		.destaque-amarelo,
+		.destaque-fundo,
+		.destaque-badge {
+			display: inline-block;
+			line-height: 1.2;
+			padding: 3px 8px;
+			margin: 4px 4px;
+			vertical-align: middle;
 		}
 
         /* Pergunta e Áudio */
@@ -1613,24 +1624,166 @@
            CSS ESPECÍFICO DA ANIMAÇÃO INICIAL
         ========================================= */
 		
-		.animacao-tutorial {
-            width: 100%;
-            max-width: 400px;
-            height: 180px;
-            background: #f4faff;
-            border: 3px dashed #bcdcff;
-            border-radius: 20px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 0 15px rgba(0, 145, 255, 0.05);
-            color: var(--azul-vibrante);
-            font-size: 1.2rem;
-            font-weight: 900;
-            overflow: hidden;
-        }
+.animacao-tutorial .btn-ouvir-pergunta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+}
 		
+/* 1. Contentor da Animação Tutorial (mais largo e mais baixo para poupar altura) */
+.animacao-tutorial {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    height: 125px;
+    background: linear-gradient(135deg, #f4faff 0%, #ebf5ff 100%);
+    border: 3px dashed #bcdcff;
+    border-radius: 20px;
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 15px rgba(0, 145, 255, 0.06);
+    overflow: hidden;
+    padding: 4px 44px 4px 10px; /* Folga à direita para o botão de som */
+}
+
+.svg-tutorial-escape {
+    width: 100%;
+    height: 100%;
+    max-height: 165px;
+}
+
+/* Botão de áudio integrado no canto superior direito */
+.btn-audio-tutorial {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid var(--cor-btn-amarelo, #fbc531);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    animation: pulsoSuaveAudio 2.5s infinite ease-in-out;
+}
+
+.btn-audio-tutorial:hover {
+    transform: scale(1.1);
+    background: #fffde7;
+}
+
+/* 2. HUD do Cofre numa só linha no PC (mesmo com "Abrir Cofre" visível) */
+#escape-hud {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    margin: 0 auto 14px auto;
+    padding: 8px 14px;
+}
+
+/* 3. Animações da sequência do tutorial (ciclo contínuo de 6 segundos) */
+.linha-progresso-anim {
+    stroke-dasharray: 470;
+    stroke-dashoffset: 470;
+    animation: desenharCaminho 6s infinite ease-in-out;
+}
+
+.passo-anim {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.passo-1 { animation: destacarPasso1 6s infinite ease-in-out; }
+.passo-2 { animation: destacarPasso2 6s infinite ease-in-out; }
+.passo-3 { animation: destacarPasso3 6s infinite ease-in-out; }
+.passo-4 { animation: destacarPasso4 6s infinite ease-in-out; }
+.passo-cofre { animation: destacarCofre 6s infinite ease-in-out; }
+
+@keyframes desenharCaminho {
+    0%, 8%   { stroke-dashoffset: 470; }
+    68%, 92% { stroke-dashoffset: 0; }
+    100%     { stroke-dashoffset: 470; }
+}
+
+@keyframes destacarPasso1 {
+    0%, 100% { transform: scale(1); }
+    12%, 22% { transform: scale(1.14) translateY(-3px); }
+    30%      { transform: scale(1); }
+}
+
+@keyframes destacarPasso2 {
+    0%, 24%  { transform: scale(1); }
+    28%, 38% { transform: scale(1.14) translateY(-3px); }
+    46%      { transform: scale(1); }
+}
+
+@keyframes destacarPasso3 {
+    0%, 40%  { transform: scale(1); }
+    44%, 54% { transform: scale(1.14) translateY(-3px); }
+    62%      { transform: scale(1); }
+}
+
+@keyframes destacarPasso4 {
+    0%, 56%  { transform: scale(1); }
+    60%, 70% { transform: scale(1.14) translateY(-3px); }
+    78%      { transform: scale(1); }
+}
+
+@keyframes destacarCofre {
+    0%, 70%  { transform: scale(1) rotate(0deg); }
+    75%      { transform: scale(1.16) rotate(-4deg); }
+    80%      { transform: scale(1.16) rotate(4deg); }
+    85%, 92% { transform: scale(1.12) rotate(0deg); }
+    100%     { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes pulsoSuaveAudio {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(251, 197, 49, 0.45); }
+    50%      { box-shadow: 0 0 0 7px rgba(251, 197, 49, 0); }
+}
+
+/* 4. Ajustes para Mobile Vertical */
+@media (max-width: 600px) {
+    .animacao-tutorial {
+        height: 98px;
+        margin-bottom: 10px;
+        padding: 4px 36px 4px 6px;
+        border-radius: 16px;
+    }
+
+    .btn-audio-tutorial {
+        width: 32px;
+        height: 32px;
+        top: 6px;
+        right: 6px;
+        font-size: 0.95rem;
+    }
+
+    #escape-hud {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 10px;
+        margin-bottom: 12px;
+    }
+
+    #escape-hud button {
+        flex: 1 1 44%;
+        justify-content: center;
+        font-size: 0.85rem;
+        padding: 8px 10px;
+    }
+}		
 		
 		
 
@@ -1669,20 +1822,84 @@
         <div id="toast-msg" class="toast-msg"></div>
 
         <!-- ECRÃ DE SELEÇÃO -->
-        <div id="ecra-selecao" class="ecra">
-            <div class="animacao-tutorial">
-                [ Espaço para Animação / Tutorial ]
-            </div>
-
-            <div class="instrucao-menu-container">
-                <button type="button" class="btn-ouvir-pergunta" onclick="tocarVoz('audios/instrucao_menu.mp3')" title="Ouvir instrução">
+<div id="ecra-selecao" class="ecra">
+    <div class="animacao-tutorial">
+        <!-- Botão de áudio integrado no canto superior direito -->
+        <button type="button" class="btn-ouvir-pergunta" onclick="tocarVoz('audio/instrucao_menu.mp3')" title="Ouvir instrução">
                     <img src="../../../SVG/audio.svg" alt="Ouvir instrução" class="icon-som">
                 </button>
-                <span class="instrucao-texto">Qual é a tua missão de hoje? Escolhe um desafio!</span>
-            </div>
-            <div class="grid-niveis"></div>
-        </div>
 
+        <!-- Animação Tutorial Premium SVG -->
+        <svg class="svg-tutorial-escape" viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#eff6ff"/>
+                    <stop offset="100%" stop-color="#dbeafe"/>
+                </linearGradient>
+                <filter id="sombraSuave" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1e3a8a" flood-opacity="0.12"/>
+                </filter>
+            </defs>
+
+            <!-- Linha de progresso animada que liga as 4 salas ao cofre -->
+            <line x1="75" y1="54" x2="545" y2="54" stroke="#bfdbfe" stroke-width="5" stroke-linecap="round"/>
+            <line x1="75" y1="54" x2="545" y2="54" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" class="linha-progresso-anim"/>
+
+            <!-- Passo 1: Sala 1 (Azul/Teal) -->
+            <g class="passo-anim passo-1" filter="url(#sombraSuave)">
+                <rect x="40" y="24" width="60" height="60" rx="14" fill="#0d9488"/>
+                <text x="70" y="52" font-family="sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">123</text>
+                <rect x="54" y="64" width="32" height="14" rx="5" fill="#fef08a"/>
+                <text x="70" y="74" font-family="sans-serif" font-size="10" font-weight="900" fill="#854d0e" text-anchor="middle">1.º Nº</text>
+                <text x="70" y="106" font-family="sans-serif" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">Sala 1</text>
+            </g>
+
+            <!-- Passo 2: Sala 2 (Laranja) -->
+            <g class="passo-anim passo-2" filter="url(#sombraSuave)">
+                <rect x="155" y="24" width="60" height="60" rx="14" fill="#f97316"/>
+                <text x="185" y="52" font-family="sans-serif" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">3/4</text>
+                <rect x="169" y="64" width="32" height="14" rx="5" fill="#fef08a"/>
+                <text x="185" y="74" font-family="sans-serif" font-size="10" font-weight="900" fill="#854d0e" text-anchor="middle">2.º Nº</text>
+                <text x="185" y="106" font-family="sans-serif" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">Sala 2</text>
+            </g>
+
+            <!-- Passo 3: Sala 3 (Roxo) -->
+            <g class="passo-anim passo-3" filter="url(#sombraSuave)">
+                <rect x="270" y="24" width="60" height="60" rx="14" fill="#8b5cf6"/>
+                <polygon points="300,34 314,56 286,56" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="284" y="64" width="32" height="14" rx="5" fill="#fef08a"/>
+                <text x="300" y="74" font-family="sans-serif" font-size="10" font-weight="900" fill="#854d0e" text-anchor="middle">3.º Nº</text>
+                <text x="300" y="106" font-family="sans-serif" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">Sala 3</text>
+            </g>
+
+            <!-- Passo 4: Sala 4 (Verde) -->
+            <g class="passo-anim passo-4" filter="url(#sombraSuave)">
+                <rect x="385" y="24" width="60" height="60" rx="14" fill="#10b981"/>
+                <text x="415" y="52" font-family="sans-serif" font-size="17" font-weight="900" fill="#ffffff" text-anchor="middle">? €</text>
+                <rect x="399" y="64" width="32" height="14" rx="5" fill="#fef08a"/>
+                <text x="415" y="74" font-family="sans-serif" font-size="10" font-weight="900" fill="#854d0e" text-anchor="middle">4.º Nº</text>
+                <text x="415" y="106" font-family="sans-serif" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">Sala 4</text>
+            </g>
+
+            <!-- Passo 5: Cofre Final (Dourado/Azul Escuro) -->
+            <g class="passo-anim passo-cofre" filter="url(#sombraSuave)">
+                <rect x="505" y="16" width="84" height="76" rx="16" fill="#1e293b" stroke="#f59e0b" stroke-width="3.5"/>
+                <!-- Mostrador do código -->
+                <rect x="517" y="26" width="60" height="22" rx="6" fill="#0f172a"/>
+                <text x="547" y="41" font-family="monospace" font-size="13" font-weight="900" fill="#4ade80" text-anchor="middle" letter-spacing="2">****</text>
+                <!-- Manípulo do cofre -->
+                <circle cx="547" cy="68" r="13" fill="#f59e0b"/>
+                <circle cx="547" cy="68" r="5" fill="#1e293b"/>
+                <line x1="547" y1="53" x2="547" y2="83" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="532" y1="68" x2="562" y2="68" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="547" y="108" font-family="sans-serif" font-size="11" font-weight="900" fill="#b45309" text-anchor="middle">ABRE O COFRE!</text>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Mantém aqui o teu #escape-hud e a tua .grid-niveis exatamente como já tens -->
+		<div class="grid-niveis"></div>
+</div>
         <!-- ECRÃ DE JOGO -->
         <div id="ecra-jogo" class="ecra">
             <div id="mascote-feedback" style="display: none;">
