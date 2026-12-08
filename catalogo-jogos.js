@@ -202,6 +202,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "O Dinheiro", icone: "2/icones/dinheiro.png", link: "2/mat/dinheiro/", ano: "2º Ano" },
 	{ nome: "O Detetive dos Números", icone: "2/icones/detetive_numeros.png", link: "2/mat/detetive-numeros/", ano: "2º Ano" },
 	{ nome: "Sala de Fuga", icone: "2/icones/sala_fuga.png", link: "2/mat/sala-fuga/", ano: "2º Ano" },
+	{ nome: "Cálculo Mental", icone: "2/icones/calculo_mental.png", link: "2/mat/calculo-mental/", ano: "2º Ano" },
 
 	// Estudo do Meio (em)
 	{ nome: "Animais", icone: "2/icones/animais.png", link: "2/em/animais/", ano: "2º Ano" },

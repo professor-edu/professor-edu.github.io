@@ -63,6 +63,7 @@ const todosOsJogos =[
 	{ nome: "O Dinheiro", icone: "icones/dinheiro.png", link: "mat/dinheiro/", cat: "mat" },
 	{ nome: "O Detetive dos Números", icone: "icones/detetive_numeros.png", link: "mat/detetive-numeros/", cat: "mat" },
 	{ nome: "Sala de Fuga", icone: "icones/sala_fuga.png", link: "mat/sala-fuga/", cat: "mat" },
+	{ nome: "Cálculo Mental", icone: "icones/calculo_mental.png", link: "mat/calculo-mental/", cat: "mat" },
 	
     
     // ------------------------------------

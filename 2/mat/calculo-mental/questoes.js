@@ -29,7 +29,7 @@ function gerarContaNivel1() {
         return {
             operacao: `${a} + ${b}`,
             resultado: a + b,
-            dica: `Soma primeiro as dezenas (${d1 * 10} + ${d2 * 10}) e depois as unidades (${u1} + ${u2}).`
+            dica: `Junta (soma) primeiro as dezenas (${d1 * 10} + ${d2 * 10}) e depois as unidades (${u1} + ${u2}).`
         };
     } else {
         const d1 = randInt(3, 9), d2 = randInt(1, d1 - 1);
@@ -39,7 +39,7 @@ function gerarContaNivel1() {
         return {
             operacao: `${a} − ${b}`,
             resultado: a - b,
-            dica: `Subtrai primeiro as dezenas (${d1 * 10} − ${d2 * 10}) e depois as unidades (${u1} − ${u2}).`
+            dica: `Tira (subtrai) primeiro as dezenas (${d1 * 10} − ${d2 * 10}) e depois as unidades (${u1} − ${u2}).`
         };
     }
 }
@@ -56,7 +56,7 @@ function gerarContaNivel2() {
         return {
             operacao: `${a} + ${b}`,
             resultado: a + b,
-            dica: `Soma as unidades (${u1} + ${u2} = ${u1 + u2}) e junta às dezenas (${d1 * 10 + d2 * 10}).`
+            dica: `Junta (soma) as unidades (${u1} + ${u2} = ${u1 + u2}) e depois junta às dezenas (${d1 * 10 + d2 * 10}).`
         };
     } else {
         const u1 = randInt(0, 7);
@@ -68,7 +68,7 @@ function gerarContaNivel2() {
         return {
             operacao: `${a} − ${b}`,
             resultado: a - b,
-            dica: `Tira primeiro ${d2 * 10} a ${a} (fica ${a - d2 * 10}) e depois tira ${u2}.`
+            dica: `Tira (subtrai) primeiro ${d2 * 10} a ${a} (fica ${a - d2 * 10}) e depois tira ${u2}.`
         };
     }
 }
