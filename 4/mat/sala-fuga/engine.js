@@ -691,7 +691,7 @@ function gerarMenuInicial() {
 
     const todosDescobertos = estado.digitosDescobertos.every(d => d !== null);
     const btnAbrirCofreMenu = todosDescobertos
-        ? `<button type="button" class="btn-abrir-cofre" style="padding: 8px 16px; font-size: 0.9rem;" onclick="abrirModalCofreMenu()">
+        ? `<button type="button" class="btn-abrir-cofre" style="padding: 7px 14px; font-size: 0.9rem;" onclick="abrirModalCofreMenu()">
                <img src="img/cofre.svg" alt="" style="width:18px; height:18px; vertical-align:middle; margin-right:5px;">
                Abrir Cofre
            </button>`
@@ -699,7 +699,7 @@ function gerarMenuInicial() {
 
     hud.innerHTML = `
         <div class="escape-pistas">
-            <span>Código do Cofre:</span>
+            <span>Código:</span>
             ${badgesHTML}
         </div>
         ${btnAbrirCofreMenu}
