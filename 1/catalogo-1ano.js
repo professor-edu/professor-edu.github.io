@@ -55,6 +55,7 @@ const todosOsJogos =[
 	{ nome: "Oficina do R", icone: "icones/oficina_r.png", link: "pt/oficina-r/", cat: "pt" },
 	{ nome: "Fábrica de Palavras", icone: "icones/fabrica_palavras.png", link: "pt/fabrica-palavras/", cat: "pt" },
 	{ nome: "Primeiras Palavras", icone: "icones/primeiras_palavras.png", link: "pt/primeiras-palavras/", cat: "pt" },
+	{ nome: "Missão Caligrafia", icone: "icones/missao_caligrafia.png", link: "pt/missao-caligrafia/", cat: "pt" },
     
     // ------------------------------------
     // MATEMÁTICA (cat: "mat") 

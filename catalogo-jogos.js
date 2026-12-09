@@ -104,6 +104,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "Oficina do R", icone: "1/icones/oficina_r.png", link: "1/pt/oficina-r", ano: "1º Ano" },
 	{ nome: "Fábrica de Palavras", icone: "1/icones/fabrica_palavras.png", link: "1/pt/fabrica-palavras", ano: "1º Ano" },
 	{ nome: "Primeiras Palavras", icone: "1/icones/primeiras_palavras.png", link: "1/pt/primeiras-palavras", ano: "1º Ano" },
+	{ nome: "Missão Caligrafia", icone: "1/icones/missao_caligrafia.png", link: "1/pt/missao-caligrafia", ano: "1º Ano" },
 
 	// Matemática (mat)
 	{ nome: "Vamos Contar!", icone: "1/icones/vamos_contar.png", link: "1/mat/contagens/", ano: "1º Ano" },

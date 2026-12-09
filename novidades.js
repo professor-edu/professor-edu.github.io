@@ -9,10 +9,10 @@ const novidadesSite = [
     {
         ano: "ano1",
         rotulo: "1º ANO",
-        nome: "Saúde e Segurança",
-		disciplina: "EM",
-        icone: "1/icones/saude_seguranca.png",
-        link: "1/em/saude-seguranca/"
+        nome: "Missão Caligrafia",
+		disciplina: "PT",
+        icone: "1/icones/missao_caligrafia.png",
+        link: "1/pt/missao-caligrafia/"
     },
     {
         ano: "ano2",
