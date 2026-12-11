@@ -217,7 +217,7 @@ function gerarRondasNivel(nivel, total = 10) {
 // ============================================================================
 const CONFIG_JOGO = {
     titulo: "Missão caligrafia",
-    subtitulo: "1.º Ano • Letra Manuscrita e de Imprensa",
+    subtitulo: "Letra Manuscrita e de Imprensa",
     audioInstrucao: "audio/instrucao_menu.mp3",
     totalRondas: 10,
     niveis: [
