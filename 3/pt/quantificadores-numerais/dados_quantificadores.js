@@ -23,9 +23,9 @@ const dbQuantificadores = {
   nivel2: [
     {
       id: "textoA",
-      texto: `O esquilo reuniu <span class="palavra-clicavel" data-alvo="três">três</span> amigos para colher bolotas no pinhal. Eles conseguiram colher o <span class="palavra-clicavel" data-alvo="dobro">dobro</span> do ano passado. No caminho de volta, comeram <span class="palavra-clicavel" data-alvo="metade">metade</span> das amoras que encontraram. No final, dividiram as bolotas e cada um comeu <span class="palavra-clicavel" data-alvo="um terço">um terço</span> delas. No dia seguinte, encontraram mais <span class="palavra-clicavel" data-alvo="dez">dez</span> nozes caídas.`,
+      texto: `O esquilo reuniu <span class="palavra-clicavel" data-alvo="dois">dois</span> amigos para colher bolotas no pinhal. Eles conseguiram colher o <span class="palavra-clicavel" data-alvo="dobro">dobro</span> do ano passado. No caminho de volta, comeram <span class="palavra-clicavel" data-alvo="metade">metade</span> das amoras que encontraram. No final, dividiram as bolotas pelos três e cada um comeu <span class="palavra-clicavel" data-alvo="um terço">um terço</span> delas. No dia seguinte, encontraram mais <span class="palavra-clicavel" data-alvo="dez">dez</span> nozes caídas.`,
       perguntas: [
-        { instrucao: "Clica no <span class='destaque-fundo'>quantificador cardinal</span> que diz quantos amigos o esquilo reuniu!", resposta: "três", dica: "Diz o número exato de amigos convidados. " },
+        { instrucao: "Clica no <span class='destaque-fundo'>quantificador cardinal</span> que diz quantos amigos o esquilo reuniu!", resposta: "dois", dica: "Diz o número exato de amigos convidados. " },
         { instrucao: "Clica no <span class='destaque-fundo'>quantificador multiplicativo</span> correspondente à colheita de bolotas!", resposta: "dobro", dica: "Qual é a palavra que significa duas vezes mais? " },
         { instrucao: "Clica no <span class='destaque-fundo'>quantificador fracionário</span> correspondente às amoras comidas!", resposta: "metade", dica: "Procura a palavra que representa uma parte dividida em 2! " },
         { instrucao: "Clica no <span class='destaque-fundo'>quantificador fracionário</span> que indica a parte de bolotas de cada um!", resposta: "um terço", dica: "Qual é a palavra que significa dividir em 3 partes iguais? " },
@@ -45,7 +45,7 @@ const dbQuantificadores = {
     },
     {
       id: "textoC",
-      texto: `A Ritinha plantou <span class="palavra-clicavel" data-alvo="cinco">cinco</span> laranjeiras no pomar do avô. Este ano, ela colheu o <span class="palavra-clicavel" data-alvo="quádruplo">quádruplo</span> de laranjas. Muito generosa, deu <span class="palavra-clicavel" data-alvo="metade">metade</span> da colheita à sua avó. Com o resto das laranjas, fez doce e usou <span class="palavra-clicavel" data-alvo="un quinto">um quinto</span> do pacote de açúcar. No fim, convidou <span class="palavra-clicavel" data-alvo="oito">oito</span> amigos para lanchar.`,
+      texto: `A Ritinha plantou <span class="palavra-clicavel" data-alvo="cinco">cinco</span> laranjeiras no pomar do avô. Este ano, ela colheu o <span class="palavra-clicavel" data-alvo="quádruplo">quádruplo</span> de laranjas. Muito generosa, deu <span class="palavra-clicavel" data-alvo="metade">metade</span> da colheita à sua avó. Com o resto das laranjas, fez doce e usou <span class="palavra-clicavel" data-alvo="um quinto">um quinto</span> do pacote de açúcar. No fim, convidou <span class="palavra-clicavel" data-alvo="oito">oito</span> amigos para lanchar.`,
       perguntas: [
         { instrucao: "Clica no <span class='destaque-fundo'>quantificador cardinal</span> das laranjeiras plantadas!", resposta: "cinco", dica: "Qual é o número exato de laranjeiras? " },
         { instrucao: "Clica no <span class='destaque-fundo'>quantificador multiplicativo</span> correspondente à colheita deste ano!", resposta: "quádruplo", dica: "Significa colher quatro vezes mais laranjas. " },
@@ -136,13 +136,13 @@ const dbQuantificadores = {
       template: "Na sala de aula, o professor formou grupos de {blank0} alunos para o trabalho.<br>O grupo da Maria pesquisou o {blank1} de páginas do que era necessário.<br>No final da tarde, já tinham escrito {blank2} do relatório final.<br>Apenas {blank3} elemento do grupo ficou responsável por apresentar o trabalho à turma.",
       blanks: [
         { id: "blank0", correto: "quatro", opcoes: ["quatro", "dobro", "metade"] },
-        { id: "blank1", correto: "dobro", opcoes: ["dobro", "três", "terço"] },
+        { id: "blank1", correto: "dobro", opcoes: ["dobro", "três", "um terço"] },
         { id: "blank2", correto: "metade", opcoes: ["metade", "dois", "triplo"] },
         { id: "blank3", correto: "um", opcoes: ["dobro", "um", "metade"] }
       ]
     },
     {
-      template: "No jardim botânico, a Rita viu {blank0} espécies raras de plantas exóticas.<br>O guia explicou que na estufa ao lado existia o {blank1} de variedades florais.<br>O passeio demorou {blank2} hora a terminar sob o sol agradável.<br>No fim, a Rita comprou {blank3} pequeno vaso de flores como recordação.",
+      template: "No jardim botânico, a Rita viu {blank0} espécies raras de plantas exóticas.<br>O guia explicou que na estufa ao lado existia o {blank1} de variedades florais.<br>O passeio demorou {blank2} do tempo previsto sob o sol agradável.<br>No fim, a Rita comprou {blank3} pequeno vaso de flores como recordação.",
       blanks: [
         { id: "blank0", correto: "cinco", opcoes: ["cinco", "dobro", "metade"] },
         { id: "blank1", correto: "triplo", opcoes: ["triplo", "quatro", "um quinto"] },
@@ -151,10 +151,10 @@ const dbQuantificadores = {
       ]
     },
     {
-      template: "O Simão correu {blank0} quilómetros na grande prova solidária anual.<br>O seu padrinho doou o {blank1} de euros por cada quilómetro percorrido.<br>Ao longo do percurso desafiante, o Simão bebeu {blank2} dos litros de água fresca.<br>No final da tarde, recebeu {blank3} medalha dourada de participação.",
+      template: "O Simão correu {blank0} quilómetros na grande prova solidária anual.<br>O seu padrinho doou o {blank1} de euros por cada quilómetro percorrido.<br>Ao longo do percurso desafiante, o Simão bebeu {blank2} da sua garrafa de água fresca.<br>No final da tarde, recebeu {blank3} medalha dourada de participação.",
       blanks: [
         { id: "blank0", correto: "três", opcoes: ["três", "dobro", "metade"] },
-        { id: "blank1", correto: "dobro", opcoes: ["dobro", "quatro", "terço"] },
+        { id: "blank1", correto: "dobro", opcoes: ["dobro", "quatro", "um terço"] },
         { id: "blank2", correto: "metade", opcoes: ["metade", "dois", "triplo"] },
         { id: "blank3", correto: "uma", opcoes: ["dobro", "uma", "metade"] }
       ]

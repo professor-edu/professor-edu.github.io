@@ -1020,7 +1020,7 @@
 			cursor: pointer;
 			transition: all 0.15s ease;
 			box-shadow: 0 4px 0 var(--cor-btn-roxo);
-			text-transform: capitalize;
+			
 			touch-action: manipulation;
 		}
 
@@ -1732,7 +1732,7 @@ function carregarNivel3(area) {
     const cardPergunta = document.createElement('div');
     cardPergunta.className = 'quiz-pergunta-card';
     cardPergunta.style.marginBottom = '20px';
-    cardPergunta.textContent = `Ajuda-me a encontrar todos os ${l3TextoAtivo.alvos.length} quantificadores numerais escondidos no texto!`;
+    cardPergunta.innerHTML = `Ajuda-me a encontrar todos os <span class="destaque-fundo"> ${l3TextoAtivo.alvos.length} quantificadores numerais</span> escondidos no texto!`;
     area.appendChild(cardPergunta);
 
     // Card do Texto
@@ -2021,7 +2021,13 @@ function atualizarPlacar() {
     document.getElementById('val-progresso').textContent = p;
     document.getElementById('val-total').textContent = totalDesafiosNivel;
     
-    const percentagem = (p / totalDesafiosNivel) * 100;
+    // Verifica se o nível ativo é o 2 ou o 3 usando a variável nivelAtualAtivo
+    const ehNivel2ou3 = (nivelAtualAtivo === 'nivel2' || nivelAtualAtivo === 'nivel3');
+    
+    // Nos níveis 2 e 3 usa 'desafioAtual' (começa em 0%); nos níveis 1 e 4 usa 'p' (começa preenchida com o 1.º passo)
+    const progressoBarra = ehNivel2ou3 ? desafioAtual : p;
+    
+    const percentagem = (progressoBarra / totalDesafiosNivel) * 100;
     document.getElementById('progress-fill').style.width = percentagem + '%';
 }
 
@@ -2063,7 +2069,8 @@ function pararTimerImpaciencia() {
    NAVEGAÇÃO DO TEMPLATE
    ========================================================================= */
 function voltarAoMenu() {
-    document.getElementById('subtitulo-header').textContent = "Escolhe um minijogo para começar!";
+    pararConfetis();
+	document.getElementById('subtitulo-header').textContent = "Escolhe um minijogo para começar!";
     document.getElementById('coruja-mascote').style.display = 'none'; // Esconde a coruja ao sair do jogo
     mostrarEcra('ecra-selecao');
 }
@@ -2081,7 +2088,8 @@ function finalizarJogo() {
 
 function reiniciarJogo() {
     // Chama o jogo dos quantificadores no nível que estava ativo
-    iniciarJogoQuantificadores(nivelAtualAtivo, obterTituloNivel(nivelAtualAtivo));
+    pararConfetis();
+	iniciarJogoQuantificadores(nivelAtualAtivo, obterTituloNivel(nivelAtualAtivo));
 }
 
 // Função auxiliar de suporte para recuperar o título correto do nível
@@ -2190,6 +2198,14 @@ function dispararConfetis() {
         c.appendChild(d);
         setTimeout(() => d.remove(), (duracao + atraso) * 1000);
     }
-}</script>
+}
+function pararConfetis() {
+    const c = document.getElementById('confetti-container');
+    if (c) {
+        c.innerHTML = '';
+    }
+}
+
+</script>
 <script type="module" src="/contador.js"></script></body>
 </html>
