@@ -223,8 +223,8 @@ const questoesGraus = [
     {
         minijogo: 3,
         pergunta: "O feiticeiro usou uma poção de <span class='destaque-texto'>AUMENTAR</span> no <span class='destaque-fundo'>cão</span>.<br><br> Como ficou a palavra?",
-        opcoes: ["cãozinho", "cão", "cãozarrão"],
-        correta: "cãozarrão",
+        opcoes: ["cãozinho", "cão", "canzarrão"],
+        correta: "canzarrão",
         dica: "Ficou muito grande! Termina numa variação especial de '-ão'."
     },
     {
@@ -272,7 +272,7 @@ const questoesGraus = [
     {
         minijogo: 3,
         pergunta: "O feiticeiro usou uma poção de <span class='destaque-texto'>ENCOLHER</span> na <span class='destaque-fundo'>mão</span>.<br><br> Como ficou a palavra?",
-        opcoes: ["mãozão", "mão", "mãozinha"],
+        opcoes: ["mãozorra", "mão", "mãozinha"],
         correta: "mãozinha",
         dica: "Ficou pequenina, ideal para o tamanho de um bebé."
     },

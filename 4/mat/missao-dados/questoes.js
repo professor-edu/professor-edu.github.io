@@ -873,7 +873,7 @@ const OP_ROLETA_415_D = criarSvgRoleta({
 const CONFIG_JOGO = {
     id: "matematica-4ano-dados",
     titulo: "Missão Dados",
-    subtituloMenu: "Escolhe um minijogo para começar!",
+    subtituloMenu: "Analisa gráficos e tabelas, descobre pistas e domina os dados!",
     cooldownDica: 3,
     niveis: [
         {
@@ -1625,7 +1625,7 @@ const CONFIG_JOGO = {
                 {
                     id: 401,
                     tipo: "padrao",
-                    pergunta: "Observa o saco de berlindes. Sem olhar, como classificas o acontecimento: «Tirar um berlinde verde»?",
+                    pergunta: "Observa o saco de berlindes. Sem olhar, como classificas o acontecimento?\n <span class='destaque-fundo'>Tirar um berlinde verde</span>",
                     imagemPergunta: SVG_SACO_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1635,7 +1635,7 @@ const CONFIG_JOGO = {
                 {
                     id: 402,
                     tipo: "padrao",
-                    pergunta: "No mesmo saco (8 azuis e 2 vermelhas), como classificas o acontecimento: «Tirar um berlinde azul»?",
+                    pergunta: "Neste saco (8 azuis e 2 vermelhas), como classificas o acontecimento?\n <span class='destaque-fundo-azul'>Tirar um berlinde azul</span>",
                     imagemPergunta: SVG_SACO_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1645,7 +1645,7 @@ const CONFIG_JOGO = {
                 {
                     id: 403,
                     tipo: "padrao",
-                    pergunta: "Ainda no mesmo saco (8 azuis e 2 vermelhas), como classificas o acontecimento: «Tirar um berlinde vermelho»?",
+                    pergunta: "Neste saco (8 azuis e 2 vermelhas), como classificas o acontecimento?\n <span class='destaque-texto-vermelho'>Tirar um berlinde vermelho</span>",
                     imagemPergunta: SVG_SACO_1,
                     proporcaoPergunta: "auto",
                     dica: "Existem apenas 2 berlindes vermelhos contra 8 azuis: pode sair, mas é difícil.",
@@ -1655,7 +1655,7 @@ const CONFIG_JOGO = {
                 {
                     id: 404,
                     tipo: "padrao",
-                    pergunta: "Se tirares um berlinde deste saco sem olhar, como classificas o acontecimento: «Sair um berlinde azul ou vermelho»?",
+                    pergunta: "Se tirares um berlinde deste saco sem olhar, como classificas o acontecimento?\n <span class='destaque-badge'>Sair um berlinde azul ou vermelho</span>",
                     imagemPergunta: SVG_SACO_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
@@ -1668,8 +1668,9 @@ const CONFIG_JOGO = {
                     id: 405,
                     tipo: "situacao",
                     proporcao: "auto",
-                    pergunta: "Em qual destes sacos é IMPROVÁVEL tirar um berlinde vermelho sem olhar?",
-                    dica: { tipo: "50-50" },
+                    pergunta: "Em qual destes sacos é <span class='destaque-fundo-azul'>IMPROVÁVEL</span> tirar um berlinde vermelho sem olhar?",
+                    mostrarPilulas: false,
+					dica: { tipo: "50-50" },
                     opcoesImagem: [
                         { img: OP_SACO_405_A, alt: "Saco A: 1 vermelho e 9 azuis",  valor: "Saco A" },
                         { img: OP_SACO_405_B, alt: "Saco B: 5 vermelhos e 5 azuis", valor: "Saco B" },
@@ -1683,7 +1684,7 @@ const CONFIG_JOGO = {
                 {
                     id: 406,
                     tipo: "padrao",
-                    pergunta: "Neste saco há 5 fichas amarelas e 5 fichas roxas. Ao tirar uma ficha sem olhar, qual é a convicção correta?",
+                    pergunta: "Neste saco há 5 fichas amarelas e 5 fichas roxas.\n Ao tirar uma ficha sem olhar, qual é a convicção correta?",
                     imagemPergunta: SVG_SACO_2,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1698,7 +1699,7 @@ const CONFIG_JOGO = {
                 {
                     id: 407,
                     tipo: "padrao",
-                    pergunta: "Para tornar PROVÁVEL tirar uma ficha roxa do saco das 5 amarelas e 5 roxas, o que devemos fazer?",
+                    pergunta: "Para tornar <span class='destaque-fundo-azul'>PROVÁVEL</span> tirar uma ficha roxa do saco das 5 amarelas e 5 roxas, o que devemos fazer?",
                     imagemPergunta: SVG_SACO_2,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
@@ -1713,7 +1714,7 @@ const CONFIG_JOGO = {
                 {
                     id: 408,
                     tipo: "padrao",
-                    pergunta: "Observa o Saco Surpresa da Festa (10 bolas laranjas). Como classificas o acontecimento: «Tirar uma bola laranja»?",
+                    pergunta: "Observa o Saco Surpresa da Festa (10 bolas laranjas).\n Como classificas o acontecimento <span class='destaque-fundo-azul'>Tirar uma bola laranja</span>?",
                     imagemPergunta: SVG_SACO_3,
                     proporcaoPergunta: "auto",
                     dica: "Como todas as bolas dentro do saco são laranjas, não há outro resultado possível.",
@@ -1725,7 +1726,7 @@ const CONFIG_JOGO = {
                 {
                     id: 409,
                     tipo: "padrao",
-                    pergunta: "Observa a roleta dividida em 8 setores iguais. Se girares o ponteiro, em que cor é PROVÁVEL que pare?",
+                    pergunta: "Observa a roleta dividida em 8 setores iguais.\n Se girares o ponteiro, em que cor é <span class='destaque-fundo-azul'>PROVÁVEL</span> que pare?",
                     imagemPergunta: SVG_ROLETA_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1735,7 +1736,7 @@ const CONFIG_JOGO = {
                 {
                     id: 410,
                     tipo: "padrao",
-                    pergunta: "Na mesma roleta de 8 setores iguais (6 verdes, 1 azul, 1 amarelo), como classificas o acontecimento: «O ponteiro parar no setor azul»?",
+                    pergunta: "Nesta roleta de 8 setores iguais (6 verdes, 1 azul, 1 amarelo), como classificas o acontecimento?\n <span class='destaque-fundo-azul'>O ponteiro parar no setor azul</span>",
                     imagemPergunta: SVG_ROLETA_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1745,7 +1746,7 @@ const CONFIG_JOGO = {
                 {
                     id: 411,
                     tipo: "padrao",
-                    pergunta: "Observa a Roleta Bicolor (3 setores vermelhos e 3 setores azuis iguais). Se apostares numa cor para ganhar, qual deves escolher?",
+                    pergunta: "Observa a Roleta Bicolor (3 setores vermelhos e 3 setores azuis iguais).\n Se apostares numa cor para ganhar, qual deves escolher?",
                     imagemPergunta: SVG_ROLETA_2,
                     proporcaoPergunta: "auto",
                     dica: "Ambas as cores ocupam metade da roleta (3 setores cada).",
@@ -1762,7 +1763,7 @@ const CONFIG_JOGO = {
                 {
                     id: 412,
                     tipo: "padrao",
-                    pergunta: "Ao lançar um dado cúbico equilibrado numerado de 1 a 6, como classificas o acontecimento: «Sair o número 7»?",
+                    pergunta: "Ao lançar um dado cúbico equilibrado numerado de 1 a 6, como classificas o acontecimento?\n <span class='destaque-fundo-azul'>Sair o número 7</span>",
                     dica: { tipo: "50-50" },
                     opcoes: ["Impossível", "Improvável", "Provável", "Certo"],
                     correta: "Impossível"
@@ -1770,7 +1771,7 @@ const CONFIG_JOGO = {
                 {
                     id: 413,
                     tipo: "padrao",
-                    pergunta: "Ao lançar um dado cúbico numerado de 1 a 6, como classificas o acontecimento: «Sair um número par ou um número ímpar»?",
+                    pergunta: "Ao lançar um dado cúbico numerado de 1 a 6, como classificas o acontecimento?\n <span class='destaque-fundo-azul'>Sair um número par ou um número ímpar</span>",
                     dica: { tipo: "highlight" },
                     opcoes: ["Certo", "Igualmente provável", "Improvável", "Impossível"],
                     correta: "Certo"
@@ -1778,7 +1779,7 @@ const CONFIG_JOGO = {
                 {
                     id: 414,
                     tipo: "padrao",
-                    pergunta: "Ao lançar um dado cúbico numerado de 1 a 6, compara «sair número par» com «sair número ímpar».",
+                    pergunta: "Ao lançar um dado cúbico numerado de 1 a 6,\n compara <span class='destaque-badge'>sair número par</span> com <span class='destaque-badge'>sair número ímpar</span>.",
                     dica: { tipo: "50-50" },
                     opcoes: [
                         "São acontecimentos igualmente prováveis",
@@ -1794,8 +1795,9 @@ const CONFIG_JOGO = {
                     id: 415,
                     tipo: "situacao",
                     proporcao: "auto",
-                    pergunta: "Clica na roleta onde é PROVÁVEL (mas não certo) o ponteiro parar na cor amarela.",
-                    dica: { tipo: "50-50" },
+                    pergunta: "Clica na roleta onde é <span class='destaque-amarelo'>PROVÁVEL</span> (mas não certo) o ponteiro parar na cor amarela.",
+                    mostrarPilulas: false,
+					dica: { tipo: "50-50" },
                     opcoesImagem: [
                         { img: OP_ROLETA_415_A, alt: "Roleta 1: 3 setores amarelos e 1 azul", valor: "Roleta 1" },
                         { img: OP_ROLETA_415_B, alt: "Roleta 2: 1 setor amarelo e 3 azuis",  valor: "Roleta 2" },
@@ -1809,7 +1811,7 @@ const CONFIG_JOGO = {
                 {
                     id: 416,
                     tipo: "padrao",
-                    pergunta: "Ao lançar uma moeda de 1 euro ao ar, como classificas o acontecimento: «Sair face nacional (castelos)»?",
+                    pergunta: "Ao lançar uma moeda de 1 euro ao ar, como classificas o acontecimento?\n <span class='destaque-fundo-azul'>Sair coroa</span>",
                     dica: { tipo: "50-50" },
                     opcoes: ["Igualmente provável", "Certo", "Impossível", "Improvável"],
                     correta: "Igualmente provável"
@@ -1817,7 +1819,7 @@ const CONFIG_JOGO = {
                 {
                     id: 417,
                     tipo: "padrao",
-                    pergunta: "Ao lançar um dado cúbico de 1 a 6, como classificas o acontecimento: «Sair um número maior do que 1»?",
+                    pergunta: "Ao lançar um dado cúbico de 1 a 6, como classificas o acontecimento?\n <span class='destaque-fundo-azul'>Sair um número maior do que 1</span>",
                     dica: { tipo: "highlight" },
                     opcoes: ["Provável", "Certo", "Improvável", "Igualmente provável"],
                     correta: "Provável"
@@ -1825,7 +1827,7 @@ const CONFIG_JOGO = {
                 {
                     id: 418,
                     tipo: "padrao",
-                    pergunta: "Numa caixa há 20 rebuçados de morango e 1 rebuçado de limão. Se tirares um sem olhar, qual é a frase verdadeira?",
+                    pergunta: "Numa caixa há 20 rebuçados de morango e 1 rebuçado de limão.\n Se tirares um sem olhar, qual é a frase verdadeira?",
                     dica: "Quase todos os rebuçados são de morango, mas existe 1 de limão.",
                     opcoes: [
                         "É muito provável tirar morango, mas não é certo",
@@ -1838,7 +1840,7 @@ const CONFIG_JOGO = {
                 {
                     id: 419,
                     tipo: "padrao",
-                    pergunta: "Num quadro famoso do pintor Mondrian há muitos retângulos vermelhos, azuis e amarelos, mas nenhum retângulo cor-de-rosa. Se apontares de olhos fechados para uma cor do quadro, como classificas «apontar para cor-de-rosa»?",
+                    pergunta: "Num quadro famoso do pintor Mondrian há muitos retângulos vermelhos, azuis e amarelos, mas nenhum retângulo cor-de-rosa.\n Se apontares de olhos fechados para uma cor do quadro, como classificas «apontar para cor-de-rosa»?",
                     dica: { tipo: "50-50" },
                     opcoes: ["Impossível", "Improvável", "Igualmente provável", "Provável"],
                     correta: "Impossível"
@@ -1846,7 +1848,7 @@ const CONFIG_JOGO = {
                 {
                     id: 420,
                     tipo: "padrao",
-                    pergunta: "Um grupo de escuteiros quer acampar num local onde seja IMPOSSÍVEL encontrar lobos. Sabendo que em Montesinho são frequentes, no Alvão são raros e na Serra da Arrábida não existem desde 1901, qual devem escolher?",
+                    pergunta: "Um grupo de escuteiros quer acampar num local onde seja <span class='destaque-amarelo'>IMPOSSÍVEL</span> encontrar lobos. Sabendo que em Montesinho são frequentes, no Alvão são raros e na Serra da Arrábida não existem desde 1901, qual devem escolher?",
                     dica: { tipo: "highlight" },
                     opcoes: [
                         "Parque Natural da Serra da Arrábida",

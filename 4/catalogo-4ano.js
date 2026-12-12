@@ -47,6 +47,7 @@ const todosOsJogos =[
 	{ nome: "Problemas no Caderno", icone: "icones/problemas_caderno.png", link: "mat/problemas-caderno/", cat: "mat" },
 	{ nome: "Missão Limpeza", icone: "icones/missao_limpeza.png", link: "mat/missao-limpeza/", cat: "mat" },
 	{ nome: "Sala de Fuga", icone: "icones/sala_fuga.png", link: "mat/sala-fuga/", cat: "mat" },
+	{ nome: "Missão Dados", icone: "icones/missao_dados.png", link: "mat/missao-dados/", cat: "mat" },
 	
     
     // ------------------------------------
