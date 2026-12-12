@@ -1,9 +1,4 @@
 /* ==========================================================================
-   GERADORES DE SVG: DIAGRAMAS DE CAULE-E-FOLHAS (SIMPLES E DUPLO)
-   Compatível com o engine.js padrão via Data URI (sem ficheiros externos)
-   ========================================================================== */
-
-/* ==========================================================================
    GERADOR DE ÍCONES VETORIAIS (SVG) PARA OS 4 BOTÕES DO MENU INICIAL
    ========================================================================== */
 function criarSvgIconeMenu(tipo) {
@@ -128,57 +123,69 @@ function criarSvgCauleSimples({ titulo, legenda, fonte, linhas }) {
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-function criarSvgCauleDuplo({ titulo, grupoEsq, grupoDir, legenda, fonte, linhas }) {
-    const largura = 520;
-    const alturaLinha = 32;
-    const altura = 122 + linhas.length * alturaLinha;
-    const centroX = largura / 2;
-    const meiaLargCaule = 26;
+function criarSvgCauleDuplo({
+    titulo,
+    grupoEsq,
+    grupoDir,
+    linhas,
+    legenda,
+    fonte,
+    corEsq = '#2563eb',
+    corFolhasEsq = '#1d4ed8',
+    corDir = '#d97706',
+    corFolhasDir = '#b45309'
+}) {
+    const largura = 540;
+    const alturaTopo = 78;
+    const alturaLinha = 34;
+    const alturaRodape = 44;
+    const alturaTotal = alturaTopo + linhas.length * alturaLinha + alturaRodape;
 
-    let conteudoLinhas = '';
-    linhas.forEach((linha, i) => {
-        const y = 98 + i * alturaLinha;
-        // No caule-e-folhas duplo, as folhas da esquerda crescem do centro para a esquerda
-        const folhasEsqTexto = [...linha.esq].reverse().join('   ');
-        const folhasDirTexto = linha.dir.join('   ');
+    let linhasSVG = '';
+    linhas.forEach((linha, idx) => {
+        const yBase = alturaTopo + idx * alturaLinha;
+        const yTexto = yBase + 23;
+        const fundoLinha = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
 
-        conteudoLinhas += `
-            <line x1="28" y1="${y + 8}" x2="${largura - 28}" y2="${y + 8}" stroke="#f1f5f9" stroke-width="1.5" />
-            <text x="${centroX - meiaLargCaule - 16}" y="${y}" font-family="'Roboto', sans-serif" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="end">${folhasEsqTexto}</text>
-            <text x="${centroX}" y="${y}" font-family="'Roboto', sans-serif" font-size="18" font-weight="900" fill="#0f172a" text-anchor="middle">${linha.caule}</text>
-            <text x="${centroX + meiaLargCaule + 16}" y="${y}" font-family="'Roboto', sans-serif" font-size="17" font-weight="700" fill="#b45309" text-anchor="start">${folhasDirTexto}</text>
+        // Aceita tanto string ("6 7 9") como array ([6, 7, 9])
+        const textoEsq = Array.isArray(linha.esq) ? linha.esq.join(' ') : linha.esq;
+        const textoDir = Array.isArray(linha.dir) ? linha.dir.join(' ') : linha.dir;
+
+        linhasSVG += `
+            <rect x="24" y="${yBase}" width="492" height="${alturaLinha}" fill="${fundoLinha}" />
+            <line x1="24" y1="${yBase + alturaLinha}" x2="516" y2="${yBase + alturaLinha}" stroke="#e2e8f0" stroke-width="1" />
+            <text x="234" y="${yTexto}" font-family="sans-serif" font-size="16" font-weight="800" fill="${corFolhasEsq}" text-anchor="end">${textoEsq}</text>
+            <text x="270" y="${yTexto}" font-family="sans-serif" font-size="17" font-weight="900" fill="#0f172a" text-anchor="middle">${linha.caule}</text>
+            <text x="306" y="${yTexto}" font-family="sans-serif" font-size="16" font-weight="800" fill="${corFolhasDir}" text-anchor="start">${textoDir}</text>
         `;
     });
 
-    const topoTabela = 68;
-    const baseTabela = 78 + linhas.length * alturaLinha;
+    const yRodape = alturaTopo + linhas.length * alturaLinha + 8;
 
     const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${altura}" width="${largura}" height="${altura}">
-            <rect width="100%" height="100%" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />
-            <text x="${centroX}" y="28" font-family="'Roboto', sans-serif" font-size="16" font-weight="900" fill="#0f172a" text-anchor="middle">${titulo}</text>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${alturaTotal}" width="${largura}" height="${alturaTotal}">
+            <rect x="4" y="4" width="${largura - 8}" height="${alturaTotal - 8}" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />
+            <text x="${largura / 2}" y="32" font-family="sans-serif" font-size="17" font-weight="900" fill="#0f172a" text-anchor="middle">${titulo}</text>
+            
+            <text x="234" y="62" font-family="sans-serif" font-size="14" font-weight="900" fill="${corEsq}" text-anchor="end">${grupoEsq}</text>
+            <text x="306" y="62" font-family="sans-serif" font-size="14" font-weight="900" fill="${corDir}" text-anchor="start">${grupoDir}</text>
+            <line x1="24" y1="72" x2="516" y2="72" stroke="#475569" stroke-width="2" />
 
-            <!-- Cabeçalhos dos Grupos -->
-            <text x="${centroX - meiaLargCaule - 16}" y="58" font-family="'Roboto', sans-serif" font-size="13" font-weight="900" fill="#2563eb" text-anchor="end">${grupoEsq}</text>
-            <text x="${centroX}" y="58" font-family="'Roboto', sans-serif" font-size="12" font-weight="900" fill="#475569" text-anchor="middle">Caule</text>
-            <text x="${centroX + meiaLargCaule + 16}" y="58" font-family="'Roboto', sans-serif" font-size="13" font-weight="900" fill="#d97706" text-anchor="start">${grupoDir}</text>
+            ${linhasSVG}
 
-            <!-- Linhas estruturais -->
-            <rect x="${centroX - meiaLargCaule}" y="44" width="${meiaLargCaule * 2}" height="${baseTabela - 44}" fill="#f8fafc" />
-            <line x1="28" y1="${topoTabela}" x2="${largura - 28}" y2="${topoTabela}" stroke="#64748b" stroke-width="2" />
-            <line x1="${centroX - meiaLargCaule}" y1="44" x2="${centroX - meiaLargCaule}" y2="${baseTabela}" stroke="#3b82f6" stroke-width="2.5" />
-            <line x1="${centroX + meiaLargCaule}" y1="44" x2="${centroX + meiaLargCaule}" y2="${baseTabela}" stroke="#f59e0b" stroke-width="2.5" />
+            <!-- Coluna central do Caule -->
+            <rect x="250" y="46" width="40" height="${alturaTopo - 46 + linhas.length * alturaLinha}" fill="#f1f5f9" fill-opacity="0.65" />
+            <line x1="250" y1="46" x2="250" y2="${alturaTopo + linhas.length * alturaLinha}" stroke="${corEsq}" stroke-width="2.5" />
+            <line x1="290" y1="46" x2="290" y2="${alturaTopo + linhas.length * alturaLinha}" stroke="${corDir}" stroke-width="2.5" />
 
-            ${conteudoLinhas}
-
-            <!-- Legenda e Fonte -->
-            <rect x="28" y="${altura - 36}" width="${largura - 56}" height="24" rx="6" fill="#f8fafc" />
-            <text x="38" y="${altura - 20}" font-family="'Roboto', sans-serif" font-size="11" font-weight="700" fill="#475569">Legenda: ${legenda}</text>
-            <text x="${largura - 38}" y="${altura - 20}" font-family="'Roboto', sans-serif" font-size="11" font-style="italic" fill="#64748b" text-anchor="end">Fonte: ${fonte}</text>
+            <!-- Rodapé -->
+            <rect x="24" y="${yRodape}" width="492" height="26" rx="6" fill="#f8fafc" />
+            <text x="34" y="${yRodape + 17}" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#334155">${legenda}</text>
+            <text x="506" y="${yRodape + 17}" font-family="sans-serif" font-size="11" font-style="italic" fill="#64748b" text-anchor="end">${fonte}</text>
         </svg>
-    `.trim();
+    `;
 
-    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
 }
 
 /* ==========================================================================
@@ -216,41 +223,45 @@ const SVG_CAULE_D1 = criarSvgCauleDuplo({
     titulo: "Pontos no Torneio de Basquetebol",
     grupoEsq: "Rapazes",
     grupoDir: "Raparigas",
-    legenda: "4 | 1 | 2 = 14 pts (Rapazes) e 12 pts (Raparigas)",
-    fonte: "Educação Física - 4.º Ano",
+    legenda: "Legenda: 4 | 1 | 2 = 14 pts (Rapazes) e 12 pts (Raparigas)",
+    fonte: "Fonte: Educação Física - 4.º Ano",
     linhas: [
-        { caule: "1", esq: [2, 4, 8],    dir: [2, 5, 9] },
-        { caule: "2", esq: [0, 3, 3, 7], dir: [1, 4, 4, 4, 8] },
-        { caule: "3", esq: [1, 5],       dir: [0, 6] }
+        { caule: "1", esq: [8, 4, 2],    dir: [2, 5, 9] },
+        { caule: "2", esq: [7, 3, 3, 0], dir: [1, 4, 4, 4, 8] },
+        { caule: "3", esq: [5, 1],       dir: [0, 6] }
     ]
 });
 
-// Diagrama 4: Duplo — Livros lidos no 1.º Período (4.º A vs. 4.º B)
+// Diagrama 4: Duplo — Páginas lidas por dia (4.º A vs. 4.º B)
 const SVG_CAULE_D2 = criarSvgCauleDuplo({
     titulo: "Páginas Lidas por Dia",
     grupoEsq: "4.º A",
     grupoDir: "4.º B",
-    legenda: "5 | 2 | 0 = 25 págs. (4.º A) e 20 págs. (4.º B)",
-    fonte: "Plano Nacional de Leitura",
+    legenda: "Legenda: 5 | 2 | 0 = 25 págs. (4.º A) e 20 págs. (4.º B)",
+    fonte: "Fonte: Plano Nacional de Leitura",
     linhas: [
-        { caule: "1", esq: [0, 5, 8, 8], dir: [2, 4, 6] },
-        { caule: "2", esq: [0, 2, 5],    dir: [0, 0, 5, 8] },
-        { caule: "3", esq: [0, 4],       dir: [1, 5, 9] }
+        { caule: "1", esq: [8, 8, 5, 0], dir: [2, 4, 6] },
+        { caule: "2", esq: [5, 2, 0],    dir: [0, 0, 5, 8] },
+        { caule: "3", esq: [4, 0],       dir: [1, 5, 9] }
     ]
 });
 
-// Diagrama 5: Duplo — Tempo (em segundos) numa corrida de estafetas
+// Diagrama 5: Duplo — Tempo (em segundos) numa corrida de obstáculos
 const SVG_CAULE_D3 = criarSvgCauleDuplo({
     titulo: "Tempo na Corrida de Obstáculos (segundos)",
     grupoEsq: "Equipa Azul",
     grupoDir: "Equipa Verde",
-    legenda: "8 | 3 | 6 = 38 s (Azul) e 36 s (Verde)",
-    fonte: "Clube Desportivo",
+    corEsq: "#2563eb",
+    corFolhasEsq: "#1d4ed8",
+    corDir: "#16a34a",
+    corFolhasDir: "#15803d",
     linhas: [
-        { caule: "3", esq: [8, 9],       dir: [6, 7, 9] },
-        { caule: "4", esq: [1, 2, 2, 5], dir: [0, 3, 5, 8] },
-        { caule: "5", esq: [0, 4],       dir: [2] }
-    ]
+        { caule: "3", esq: [9, 8],       dir: [6, 7, 9] },
+        { caule: "4", esq: [5, 2, 2, 1], dir: [0, 3, 5, 8] },
+        { caule: "5", esq: [4, 0],       dir: [2] }
+    ],
+    legenda: "Legenda: 8 | 3 | 6 = 38 s (Azul) e 36 s (Verde)",
+    fonte: "Fonte: Clube Desportivo"
 });
 
 // Opções visuais para questões de escolha de diagrama (tipo: "situacao")
@@ -388,7 +399,7 @@ const SVG_BARRAS_2 = criarSvgBarrasJustapostas({
     dados: [
         { categoria: "Futebol",    a: 18, b: 6 },
         { categoria: "Natação",    a: 10, b: 14 },
-        { categoria: "Basquete",   a: 12, b: 12 },
+        { categoria: "Basquetebol",   a: 12, b: 12 },
         { categoria: "Atletismo",  a: 8,  b: 16 }
     ]
 });
@@ -490,9 +501,32 @@ function criarSvgTabelaDados({ titulo, colunas, linhas, fonte }) {
             const corTexto = isDestaque ? '#dc2626' : '#1e293b';
             const peso = isDestaque ? '900' : '700';
 
-            linhasSvg += `
-                <text x="${x}" y="${yTopo + 20}" font-family="'Roboto', sans-serif" font-size="13" font-weight="${peso}" fill="${corTexto}" text-anchor="middle">${texto}</text>
-            `;
+            // Se for coluna de contagem por risquinhos (apenas '|' e espaços), desenha grupos de 5 reais
+            if (/^[|\s]+$/.test(texto) && texto.includes('|')) {
+                const grupos = texto.trim().split(/\s+/);
+                const larguraGrupo = 22;
+                const espacoGrupos = 10;
+                const larguraTotal = grupos.length * larguraGrupo + (grupos.length - 1) * espacoGrupos;
+                let xAtual = x - larguraTotal / 2;
+
+                grupos.forEach(grupo => {
+                    const qtd = grupo.length;
+                    const tracosVisiveis = qtd === 5 ? 4 : qtd;
+                    for (let t = 0; t < tracosVisiveis; t++) {
+                        const tx = xAtual + t * 5;
+                        linhasSvg += `<line x1="${tx}" y1="${yTopo + 8}" x2="${tx}" y2="${yTopo + 22}" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />`;
+                    }
+                    // Se o grupo tiver 5, desenha o 5.º traço a cortar na diagonal!
+                    if (qtd === 5) {
+                        linhasSvg += `<line x1="${xAtual - 3}" y1="${yTopo + 20}" x2="${xAtual + 18}" y2="${yTopo + 10}" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" />`;
+                    }
+                    xAtual += tracosVisiveis * 5 + espacoGrupos;
+                });
+            } else {
+                linhasSvg += `
+                    <text x="${x}" y="${yTopo + 20}" font-family="'Roboto', sans-serif" font-size="13" font-weight="${peso}" fill="${corTexto}" text-anchor="middle">${texto}</text>
+                `;
+            }
         });
     });
 
@@ -521,10 +555,10 @@ function criarSvgInfograficoAgua() {
     const largura = 540;
     const altura = 270;
     const itens = [
-        { nome: "1 kg de Carne de Vaca", litros: "15 400 L", larguraBarra: 310, cor: "#ef4444" },
-        { nome: "1 kg de Queijo",        litros: "5 000 L",  larguraBarra: 140, cor: "#f59e0b" },
-        { nome: "1 kg de Frango",        litros: "4 300 L",  larguraBarra: 115, cor: "#3b82f6" },
-        { nome: "1 Litro de Leite",      litros: "1 000 L",  larguraBarra: 45,  cor: "#10b981" }
+        { nome: "1 kg de Carne de Vaca", litros: "15 400 L", larguraBarra: 265, cor: "#ef4444" },
+        { nome: "1 kg de Queijo",        litros: "5 000 L",  larguraBarra: 115, cor: "#f59e0b" },
+        { nome: "1 kg de Frango",        litros: "4 300 L",  larguraBarra: 98,  cor: "#3b82f6" },
+        { nome: "1 Litro de Leite",      litros: "1 000 L",  larguraBarra: 35,  cor: "#10b981" }
     ];
 
     let barrasSvg = '';
@@ -597,7 +631,7 @@ const SVG_TABELA_SONO = criarSvgTabelaDados({
         ["Ana",    "9 horas",  "João",   "10 horas"],
         ["Beatriz","10 horas", "Lucas",  "28 horas"],
         ["Carlos", "9 horas",  "Marta",  "9 horas"],
-        ["Diogo",  "8 horas",  "Nuno",   "10 horas"]
+        ["Diogo",  "8 horas",  "Nuno",   "9 horas"]
     ]
 });
 
@@ -619,10 +653,10 @@ const SVG_TABELA_IRMAOS = criarSvgTabelaDados({
     colunas: ["N.º de Irmãos", "Contagem", "Frequência Absoluta"],
     fonte: "Inquérito da Turma - 4.º C",
     linhas: [
-        ["0 irmãos", "||||",      "4"],
-        ["1 irmão",  "|||| |||| ||", "12"],
-        ["2 irmãos", "|||| |",    "6"],
-        ["3 irmãos", "||",        "2"]
+        ["0 irmãos", "||||",           "4"],
+        ["1 irmão",  "||||| ||||| ||", "12"],
+        ["2 irmãos", "||||| |",        "6"],
+        ["3 irmãos", "||",             "2"]
     ]
 });
 
@@ -936,19 +970,20 @@ const CONFIG_JOGO = {
 
                 // --- BLOCO 3: Construção / Identificação Visual (tipo: "situacao") ---
                 {
-                    id: 109,
-                    tipo: "situacao",
-                    proporcao: "auto",
-                    pergunta: "Qual destes diagramas representa corretamente as idades?\n <span class='destaque-badge'>15, 23, 12, 20 e 15</span>",
-                    dica: { tipo: "50-50" },
-                    opcoesImagem: [
-                        { img: OP_CAULE_109_CERTA, alt: "Caule 1: 2, 5, 5 | Caule 2: 0, 3", valor: "Correto" },
-                        { img: OP_CAULE_109_ERR1,  alt: "Caule 1: 2, 5 | Caule 2: 0, 3",    valor: "Errado1" },
-                        { img: OP_CAULE_109_ERR2,  alt: "Caule 1: 5, 2, 5 | Caule 2: 3, 0", valor: "Errado2" },
-                        { img: OP_CAULE_109_ERR3,  alt: "Caule 1: 2, 0 | Caule 2: 5, 3",    valor: "Errado3" }
-                    ],
-                    correta: "Correto"
-                },
+					id: 109,
+					tipo: "situacao",
+					proporcao: "auto",
+					mostrarLegenda: false,
+					pergunta: "Qual destes diagramas representa corretamente as idades?\n <span class='destaque-badge'>15, 23, 12, 20 e 15</span>",
+					dica: { tipo: "50-50" },
+					opcoesImagem: [
+						{ img: OP_CAULE_109_CERTA, alt: "Caule 1: 2, 5, 5 | Caule 2: 0, 3", valor: "Conjunto A" },
+						{ img: OP_CAULE_109_ERR1,  alt: "Caule 1: 2, 5 | Caule 2: 0, 3",    valor: "Conjunto B" },
+						{ img: OP_CAULE_109_ERR2,  alt: "Caule 1: 5, 2, 5 | Caule 2: 3, 0", valor: "Conjunto C" },
+						{ img: OP_CAULE_109_ERR3,  alt: "Caule 1: 2, 0 | Caule 2: 5, 3",    valor: "Conjunto D" }
+					],
+					correta: "Conjunto A"
+				},
 
                 // --- BLOCO 4: Diagrama Duplo D1 (Torneio de Basquetebol) ---
                 {
@@ -1006,7 +1041,7 @@ const CONFIG_JOGO = {
                 {
                     id: 115,
                     tipo: "padrao",
-                    pergunta: "Qual é a <span class='destaque-yexyo-vermelho'>diferença</span> entre o maior número de páginas lidas no 4.º B e o maior número de páginas lidas no 4.º A?",
+                    pergunta: "Qual é a <span class='destaque-texto-vermelho'>diferença</span> entre o maior número de páginas lidas no 4.º B e o maior número de páginas lidas no 4.º A?",
                     imagemPergunta: SVG_CAULE_D2,
                     proporcaoPergunta: "auto",
                     dica: "Compara o valor máximo do 4.º B (39 páginas) com o valor máximo do 4.º A (34 páginas).",
@@ -1016,7 +1051,7 @@ const CONFIG_JOGO = {
                 {
                     id: 116,
                     tipo: "padrao",
-                    pergunta: "No 4.º A, quantos alunos leram menos de 20 páginas por dia?",
+                    pergunta: "No <span class='destaque-fundo-azul'>4.º A</span>, quantos alunos leram menos de 20 páginas por dia?",
                     imagemPergunta: SVG_CAULE_D2,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
@@ -1028,7 +1063,7 @@ const CONFIG_JOGO = {
                 {
                     id: 117,
                     tipo: "padrao",
-                    pergunta: "Na corrida de obstáculos (onde ganha quem demorar menos tempo), qual foi o melhor tempo da Equipa Verde?",
+                    pergunta: "Na corrida de obstáculos (onde ganha quem demorar menos tempo), qual foi o melhor tempo da <span class='destaque-fundo'>Equipa Verde</span>?",
                     imagemPergunta: SVG_CAULE_D3,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1038,7 +1073,7 @@ const CONFIG_JOGO = {
                 {
                     id: 118,
                     tipo: "padrao",
-                    pergunta: "Quantos atletas da Equipa Azul demoraram exatamente 42 segundos?",
+                    pergunta: "Quantos atletas da <span class='destaque-fundo-azul'>Equipa Azul</span> demoraram exatamente 42 segundos?",
                     imagemPergunta: SVG_CAULE_D3,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1048,7 +1083,7 @@ const CONFIG_JOGO = {
                 {
                     id: 119,
                     tipo: "padrao",
-                    pergunta: "Quantos atletas participaram na corrida pela Equipa Azul?",
+                    pergunta: "Quantos atletas participaram na corrida pela <span class='destaque-fundo-azul'>Equipa Azul</span>?",
                     imagemPergunta: SVG_CAULE_D3,
                     proporcaoPergunta: "auto",
                     dica: "Conta apenas as folhas do lado esquerdo (Equipa Azul): 2 + 4 + 2.",
@@ -1058,19 +1093,20 @@ const CONFIG_JOGO = {
 
                 // --- BLOCO 7: Construção / Identificação Visual 2 (tipo: "situacao") ---
                 {
-                    id: 120,
-                    tipo: "situacao",
-                    proporcao: "auto",
-                    pergunta: "Clica no diagrama que organiza corretamente os seguintes números:\n <span class='destaque-badge'>31, 27, 38, 24, 31 e 29</span>",
-                    dica: { tipo: "highlight" },
-                    opcoesImagem: [
-                        { img: OP_CAULE_120_CERTA, alt: "Caule 2: 4, 7, 9 | Caule 3: 1, 1, 8", valor: "Correto" },
-                        { img: OP_CAULE_120_ERR1,  alt: "Caule 2: 9, 7, 4 | Caule 3: 8, 1, 1", valor: "Errado1" },
-                        { img: OP_CAULE_120_ERR2,  alt: "Caule 2: 4, 7, 9 | Caule 3: 1, 8",    valor: "Errado2" },
-                        { img: OP_CAULE_120_ERR3,  alt: "Caule 2: 1, 1, 8 | Caule 3: 4, 7, 9", valor: "Errado3" }
-                    ],
-                    correta: "Correto"
-                }
+					id: 120,
+					tipo: "situacao",
+					proporcao: "auto",
+					mostrarLegenda: false,
+					pergunta: "Clica no diagrama que organiza corretamente os números:\n <span class='destaque-badge'>31, 27, 38, 24, 31 e 29</span>",
+					dica: { tipo: "highlight" },
+					opcoesImagem: [
+						{ img: OP_CAULE_120_CERTA, alt: "Caule 2: 4, 7, 9 | Caule 3: 1, 1, 8", valor: "Diagrama 1" },
+						{ img: OP_CAULE_120_ERR1,  alt: "Caule 2: 9, 7, 4 | Caule 3: 8, 1, 1", valor: "Diagrama 2" },
+						{ img: OP_CAULE_120_ERR2,  alt: "Caule 2: 4, 7, 9 | Caule 3: 1, 8",    valor: "Diagrama 3" },
+						{ img: OP_CAULE_120_ERR3,  alt: "Caule 2: 1, 1, 8 | Caule 3: 4, 7, 9", valor: "Diagrama 4" }
+					],
+					correta: "Diagrama 1"
+				}
             ]
         },
 		
@@ -1086,7 +1122,7 @@ const CONFIG_JOGO = {
                 {
                     id: 201,
                     tipo: "padrao",
-                    pergunta: "Observa o gráfico das preferências pela visita de estudo. Quantos alunos do 4.º ano escolheram o Pavilhão do Conhecimento?",
+                    pergunta: "Observa o gráfico das preferências pela visita de estudo.\n Quantos alunos do 4.º ano escolheram o Pavilhão do Conhecimento?",
                     imagemPergunta: SVG_BARRAS_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1096,7 +1132,7 @@ const CONFIG_JOGO = {
                 {
                     id: 202,
                     tipo: "padrao",
-                    pergunta: "Em que ano de escolaridade houve maior diferença de votos entre os dois locais da visita de estudo?",
+                    pergunta: "Em que ano de escolaridade houve <span class='destaque-fundo'>maior diferença</span> de votos entre os dois locais da visita de estudo?",
                     imagemPergunta: SVG_BARRAS_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1116,7 +1152,7 @@ const CONFIG_JOGO = {
                 {
                     id: 204,
                     tipo: "padrao",
-                    pergunta: "Se a escola escolher apenas um local para todos os anos juntos, qual teve mais votos no total?",
+                    pergunta: "Se a escola escolher apenas um local para todos os anos juntos,\n qual teve mais votos no total?",
                     imagemPergunta: SVG_BARRAS_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
@@ -1131,7 +1167,7 @@ const CONFIG_JOGO = {
                 {
                     id: 205,
                     tipo: "padrao",
-                    pergunta: "O que acontece às preferências pelo Jardim Zoológico à medida que os alunos avançam do 1.º para o 4.º ano?",
+                    pergunta: "O que acontece às preferências pelo <span class='destaque-fundo-azul'>Jardim Zoológico</span> à medida que os alunos avançam do 1.º para o 4.º ano?",
                     imagemPergunta: SVG_BARRAS_1,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1148,12 +1184,12 @@ const CONFIG_JOGO = {
                 {
                     id: 206,
                     tipo: "padrao",
-                    pergunta: "Observa o gráfico sobre o desporto favorito no 4.º ano. Em que desporto existe um empate entre rapazes e raparigas?",
+                    pergunta: "Observa o gráfico sobre o desporto favorito no 4.º ano.\n Em que desporto existe um <span class='destaque-texto-verde'>empate</span> entre rapazes e raparigas?",
                     imagemPergunta: SVG_BARRAS_2,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
-                    opcoes: ["Basquete", "Natação", "Futebol", "Atletismo"],
-                    correta: "Basquete"
+                    opcoes: ["Basquetebol", "Natação", "Futebol", "Atletismo"],
+                    correta: "Basquetebol"
                 },
                 {
                     id: 207,
@@ -1162,7 +1198,7 @@ const CONFIG_JOGO = {
                     imagemPergunta: SVG_BARRAS_2,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
-                    opcoes: ["Atletismo", "Natação", "Basquete", "Futebol"],
+                    opcoes: ["Atletismo", "Natação", "Basquetebol", "Futebol"],
                     correta: "Atletismo"
                 },
                 {
@@ -1178,25 +1214,26 @@ const CONFIG_JOGO = {
 
                 // --- BLOCO 3: Identificação Visual de Gráfico (tipo: "situacao") ---
                 {
-                    id: 209,
-                    tipo: "situacao",
-                    proporcao: "auto",
-                    pergunta: "Num inquérito sobre livros favoritos: no 4.º A, 12 preferem Aventura e 6 Banda Desenhada; no 4.º B, 8 preferem Aventura e 14 Banda Desenhada. Clica no gráfico correto.",
-                    dica: { tipo: "50-50" },
-                    opcoesImagem: [
-                        { img: OP_BARRAS_209_CERTA, alt: "Aventura: 12 e 8 | BD: 6 e 14",  valor: "Correto" },
-                        { img: OP_BARRAS_209_ERR1,  alt: "Aventura: 8 e 12 | BD: 14 e 6",  valor: "Errado1" },
-                        { img: OP_BARRAS_209_ERR2,  alt: "Aventura: 12 e 14 | BD: 6 e 8",  valor: "Errado2" },
-                        { img: OP_BARRAS_209_ERR3,  alt: "Aventura: 10 e 8 | BD: 6 e 10",  valor: "Errado3" }
-                    ],
-                    correta: "Correto"
-                },
+					id: 209,
+					tipo: "situacao",
+					proporcao: "auto",
+					mostrarLegenda: false,
+					pergunta: "No 4.º A, 12 preferem Aventura e 6 Banda Desenhada.\n No 4.º B, 8 preferem Aventura e 14 Banda Desenhada.\n Clica no gráfico correto.",
+					dica: { tipo: "50-50" },
+					opcoesImagem: [
+						{ img: OP_BARRAS_209_CERTA, alt: "Aventura: 12 e 8 | BD: 6 e 14",  valor: "Gráfico A" },
+						{ img: OP_BARRAS_209_ERR1,  alt: "Aventura: 8 e 12 | BD: 14 e 6",  valor: "Gráfico B" },
+						{ img: OP_BARRAS_209_ERR2,  alt: "Aventura: 12 e 14 | BD: 6 e 8",  valor: "Gráfico C" },
+						{ img: OP_BARRAS_209_ERR3,  alt: "Aventura: 10 e 8 | BD: 6 e 10",  valor: "Gráfico D" }
+					],
+					correta: "Gráfico A"
+				},
 
                 // --- BLOCO 4: Embalagens Recolhidas para Reciclagem (SVG_BARRAS_3) ---
                 {
                     id: 210,
                     tipo: "padrao",
-                    pergunta: "Observa o gráfico da recolha de embalagens. Qual foi a única turma que recolheu menos embalagens no 2.º Período do que no 1.º Período?",
+                    pergunta: "Qual foi a única turma que recolheu menos embalagens no 2.º Período do que no 1.º Período?",
                     imagemPergunta: SVG_BARRAS_3,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1238,7 +1275,7 @@ const CONFIG_JOGO = {
                 {
                     id: 214,
                     tipo: "padrao",
-                    pergunta: "Observa o gráfico sobre o transporte usado para ir à escola. Quantos alunos vão de bicicleta nos dias de chuva?",
+                    pergunta: "Observa o gráfico sobre o transporte usado para ir à escola.\n Quantos alunos vão de bicicleta nos dias de chuva?",
                     imagemPergunta: SVG_BARRAS_4,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1266,15 +1303,15 @@ const CONFIG_JOGO = {
                     correta: "14 alunos"
                 },
                 {
-                    id: 217,
-                    tipo: "padrao",
-                    pergunta: "Quantos alunos responderam ao inquérito sobre o transporte para a escola?",
-                    imagemPergunta: SVG_BARRAS_4,
-                    proporcaoPergunta: "auto",
-                    dica: { tipo: "50-50" },
-                    opcoes: ["60 alunos", "50 alunos", "120 alunos", "28 alunos"],
-                    correta: "60 alunos"
-                },
+					id: 217,
+					tipo: "padrao",
+					pergunta: "Quantos alunos responderam ao inquérito sobre o transporte usado nos dias de sol?",
+					imagemPergunta: SVG_BARRAS_4,
+					proporcaoPergunta: "auto",
+					dica: { tipo: "50-50" },
+					opcoes: ["60 alunos", "50 alunos", "120 alunos", "28 alunos"],
+					correta: "60 alunos"
+				},
                 {
                     id: 218,
                     tipo: "padrao",
@@ -1293,7 +1330,7 @@ const CONFIG_JOGO = {
                 {
                     id: 219,
                     tipo: "padrao",
-                    pergunta: "Na categoria Autocarro, qual é a diferença entre os dias de chuva e os dias de sol?",
+                    pergunta: "Na categoria <span class='destaque-fundo-azul'>Autocarro</span>, qual é a diferença entre os dias de chuva e os dias de sol?",
                     imagemPergunta: SVG_BARRAS_4,
                     proporcaoPergunta: "auto",
                     dica: "Subtrai o valor da barra azul (12) ao valor da barra laranja (16) na coluna Autocarro.",
@@ -1303,19 +1340,20 @@ const CONFIG_JOGO = {
 
                 // --- BLOCO 6: Identificação Visual de Gráfico 2 (tipo: "situacao") ---
                 {
-                    id: 220,
-                    tipo: "situacao",
-                    proporcao: "auto",
-                    pergunta: "Na cantina, de manhã comeram-se 15 maçãs e 5 bananas; à tarde comeram-se 10 maçãs e 18 bananas. Clica no gráfico correto.",
-                    dica: { tipo: "highlight" },
-                    opcoesImagem: [
-                        { img: OP_BARRAS_220_CERTA, alt: "Maçã: 15 e 10 | Banana: 5 e 18", valor: "Correto" },
-                        { img: OP_BARRAS_220_ERR1,  alt: "Maçã: 10 e 15 | Banana: 18 e 5", valor: "Errado1" },
-                        { img: OP_BARRAS_220_ERR2,  alt: "Maçã: 15 e 18 | Banana: 5 e 10", valor: "Errado2" },
-                        { img: OP_BARRAS_220_ERR3,  alt: "Maçã: 15 e 5 | Banana: 10 e 18", valor: "Errado3" }
-                    ],
-                    correta: "Correto"
-                }
+					id: 220,
+					tipo: "situacao",
+					proporcao: "auto",
+					mostrarLegenda: false,
+					pergunta: "De manhã comeram-se 15 maçãs e 5 bananas; à tarde comeram-se 10 maçãs e 18 bananas.\n Clica no gráfico correto.",
+					dica: { tipo: "highlight" },
+					opcoesImagem: [
+						{ img: OP_BARRAS_220_CERTA, alt: "Maçã: 15 e 10 | Banana: 5 e 18", valor: "Opção 1" },
+						{ img: OP_BARRAS_220_ERR1,  alt: "Maçã: 10 e 15 | Banana: 18 e 5", valor: "Opção 2" },
+						{ img: OP_BARRAS_220_ERR2,  alt: "Maçã: 15 e 18 | Banana: 5 e 10", valor: "Opção 3" },
+						{ img: OP_BARRAS_220_ERR3,  alt: "Maçã: 15 e 5 | Banana: 10 e 18", valor: "Opção 4" }
+					],
+					correta: "Opção 1"
+				}
             ]
         },
 		
@@ -1331,7 +1369,7 @@ const CONFIG_JOGO = {
                 {
                     id: 301,
                     tipo: "padrao",
-                    pergunta: "Queremos conhecer o estilo de música favorito das famílias dos alunos da escola. Qual é o método de recolha mais adequado?",
+                    pergunta: "Queremos conhecer o estilo de música favorito das famílias dos alunos da escola.\n Qual é o método de recolha mais adequado?",
                     dica: { tipo: "50-50" },
                     opcoes: [
                         "Inquirir alunos e encarregados de educação de várias turmas",
@@ -1344,7 +1382,7 @@ const CONFIG_JOGO = {
                 {
                     id: 302,
                     tipo: "padrao",
-                    pergunta: "O 4.º ano precisa de saber quantos habitantes tem o seu concelho. Que tipo de fonte deve consultar?",
+                    pergunta: "O 4.º ano precisa de saber quantos habitantes tem o seu concelho.\n Que tipo de fonte deve consultar?",
                     dica: { tipo: "highlight" },
                     opcoes: [
                         "Uma fonte secundária credível (como o Pordata Kids ou INE)",
@@ -1357,7 +1395,7 @@ const CONFIG_JOGO = {
                 {
                     id: 303,
                     tipo: "padrao",
-                    pergunta: "Num inquérito sobre a alimentação na escola, qual destas perguntas recolhe dados quantitativos discretos (números)?",
+                    pergunta: "Num inquérito sobre a alimentação na escola,\n qual destas perguntas recolhe <span class='destaque-fundo-azul'>dados quantitativos</span> discretos (números)?",
                     dica: { tipo: "50-50" },
                     opcoes: [
                         "Quantas peças de fruta comes por dia?",
@@ -1370,7 +1408,7 @@ const CONFIG_JOGO = {
                 {
                     id: 304,
                     tipo: "padrao",
-                    pergunta: "A turma quer saber qual é o programa de televisão que os colegas veem às escondidas sem terem vergonha de responder. Como deve ser feita a recolha?",
+                    pergunta: "A turma quer saber qual é o programa de televisão\n que os colegas veem às escondidas sem terem vergonha de responder.\n Como deve ser feita a recolha?",
                     dica: "Quando uma pergunta pode causar vergonha ou influência dos colegas, o voto secreto garante respostas mais honestas.",
                     opcoes: [
                         "Por questionário anónimo (secreto) em papel",
@@ -1385,7 +1423,7 @@ const CONFIG_JOGO = {
                 {
                     id: 305,
                     tipo: "padrao",
-                    pergunta: "Observa a tabela sobre as horas de sono por noite dos alunos do 4.º A. Que gralha de registo encontras nos dados?",
+                    pergunta: "Observa a tabela sobre as horas de sono por noite dos alunos do 4.º A.\n Que <span class='destaque-texto-vermelho'>gralha</span> de registo encontras nos dados?",
                     imagemPergunta: SVG_TABELA_SONO,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1400,7 +1438,7 @@ const CONFIG_JOGO = {
                 {
                     id: 306,
                     tipo: "padrao",
-                    pergunta: "Eliminando a gralha do Lucas na tabela das horas de sono, qual é a moda das horas de sono dos restantes alunos?",
+                    pergunta: "Eliminando a <span class='destaque-texto-vermelho'>gralha</span> do Lucas na tabela das horas de sono,\n qual é a moda das horas de sono dos restantes alunos?",
                     imagemPergunta: SVG_TABELA_SONO,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
@@ -1410,7 +1448,7 @@ const CONFIG_JOGO = {
                 {
                     id: 307,
                     tipo: "padrao",
-                    pergunta: "Na ficha médica da equipa de ginástica, detetou-se uma gralha de digitação na altura da Sofia (14 cm). Qual seria provavelmente a sua altura real?",
+                    pergunta: "Na ficha médica da equipa de ginástica, detetou-se uma <span class='destaque-texto-vermelho'>gralha</span> de digitação na altura da Sofia (14 cm).\n Qual seria provavelmente a sua altura real?",
                     imagemPergunta: SVG_TABELA_ALTURA,
                     proporcaoPergunta: "auto",
                     dica: "Todos os colegas do 4.º ano medem cerca de 138 cm a 142 cm. Faltou escrever o último algarismo!",
@@ -1420,7 +1458,7 @@ const CONFIG_JOGO = {
                 {
                     id: 308,
                     tipo: "padrao",
-                    pergunta: "Observa as temperaturas máximas registadas durante uma semana. Qual foi o valor atípico que fugiu ao padrão dos restantes dias?",
+                    pergunta: "Observa as temperaturas máximas registadas durante uma semana.\n Qual foi o valor <span class='destaque-texto-vernelho'>atípico</span> que fugiu ao padrão dos restantes dias?",
                     imagemPergunta: SVG_TABELA_TEMP,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1430,7 +1468,7 @@ const CONFIG_JOGO = {
                 {
                     id: 309,
                     tipo: "padrao",
-                    pergunta: "Na mesma tabela das temperaturas máximas da semana, qual é a moda das temperaturas registadas?",
+                    pergunta: "Na mesma tabela das temperaturas máximas da semana, qual é a <span class='destaque-badge'>moda</span> das temperaturas registadas?",
                     imagemPergunta: SVG_TABELA_TEMP,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1442,7 +1480,7 @@ const CONFIG_JOGO = {
                 {
                     id: 310,
                     tipo: "padrao",
-                    pergunta: "Observa a tabela sobre o número de irmãos dos alunos do 4.º C. Qual é a moda deste conjunto de dados?",
+                    pergunta: "Observa a tabela sobre o número de irmãos dos alunos do 4.º C.\n Qual é a <span class='destaque-badge'>moda</span> deste conjunto de dados?",
                     imagemPergunta: SVG_TABELA_IRMAOS,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
@@ -1474,7 +1512,7 @@ const CONFIG_JOGO = {
                 {
                     id: 313,
                     tipo: "padrao",
-                    pergunta: "Observa o infográfico sobre a água necessária para produzir alimentos. Quantos litros de água são precisos para produzir 1 kg de carne de vaca?",
+                    pergunta: "Observa o infográfico sobre a água necessária para produzir alimentos.\n Quantos litros de água são precisos para produzir 1 kg de carne de vaca?",
                     imagemPergunta: SVG_INFO_AGUA,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1484,7 +1522,7 @@ const CONFIG_JOGO = {
                 {
                     id: 314,
                     tipo: "padrao",
-                    pergunta: "Segundo o infográfico da água invisível, qual destas atitudes ajuda mais a poupar água no planeta?",
+                    pergunta: "Segundo o infográfico da água invisível,\n qual destas atitudes ajuda mais a poupar água no planeta?",
                     imagemPergunta: SVG_INFO_AGUA,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
@@ -1499,7 +1537,7 @@ const CONFIG_JOGO = {
                 {
                     id: 315,
                     tipo: "padrao",
-                    pergunta: "Compara 1 kg de queijo com 1 litro de leite no infográfico. Quantos litros de água a mais são necessários para produzir o queijo?",
+                    pergunta: "Compara 1 kg de queijo com 1 litro de leite no infográfico.\n Quantos litros de água a mais são necessários para produzir o queijo?",
                     imagemPergunta: SVG_INFO_AGUA,
                     proporcaoPergunta: "auto",
                     dica: "Subtrai a água do leite (1 000 L) à água do queijo (5 000 L).",
@@ -1511,7 +1549,7 @@ const CONFIG_JOGO = {
                 {
                     id: 316,
                     tipo: "padrao",
-                    pergunta: "Observa este gráfico das vendas de sumos. Porque é que o desenho parece enganador ao mostrar que o Sumo de Maçã vendeu muito mais?",
+                    pergunta: "Observa este gráfico das vendas de sumos.\n Por que é que o desenho parece enganador ao mostrar que o <span class='destaque-fundo'>Sumo de Maçã</span> vendeu muito mais?",
                     imagemPergunta: SVG_GRAFICO_ENGANADOR,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1526,7 +1564,7 @@ const CONFIG_JOGO = {
                 {
                     id: 317,
                     tipo: "padrao",
-                    pergunta: "Qual é a diferença real entre o número de unidades vendidas de Sumo de Maçã e de Sumo de Laranja?",
+                    pergunta: "Qual é a <span class='destaque-amarelo'>diferença real</span> entre o número de unidades vendidas de Sumo de Maçã e de Sumo de Laranja?",
                     imagemPergunta: SVG_GRAFICO_ENGANADOR,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "50-50" },
@@ -1549,7 +1587,7 @@ const CONFIG_JOGO = {
                 {
                     id: 319,
                     tipo: "padrao",
-                    pergunta: "Ao construir qualquer gráfico estatístico para apresentar à escola, que três elementos obrigatórios nunca podem faltar?",
+                    pergunta: "Ao construir qualquer gráfico estatístico para apresentar à escola,\n que três elementos obrigatórios nunca podem faltar?",
                     dica: { tipo: "50-50" },
                     opcoes: [
                         "Título, legenda e fonte dos dados",
@@ -1562,7 +1600,7 @@ const CONFIG_JOGO = {
                 {
                     id: 320,
                     tipo: "padrao",
-                    pergunta: "Num conjunto de 10 pontuações de um jogo: 12, 14, 15, 14, 13, 14, 15, 98, 13, 14. O que representa o número 98?",
+                    pergunta: "Num conjunto de 10 pontuações de um jogo <span class='destaque-badge'>12, 14, 15, 14, 13, 14, 15, 98, 13, 14</span>.\n O que representa o número 98?",
                     dica: "Todos os jogadores fizeram entre 12 e 15 pontos, exceto um valor muito afastado dos restantes.",
                     opcoes: [
                         "Um valor atípico (ou provável erro de registo)",

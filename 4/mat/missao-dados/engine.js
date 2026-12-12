@@ -527,11 +527,12 @@ function carregarRonda() {
                 const autoDetectOpcao = ronda.proporcao === 'auto' ? ` onload="ajustarProporcaoImagem(this)"` : '';
 
                 html += `
-                    <button class="btn-opcao-imagem${classeExtra}" data-valor="${valorSeguro}" onclick="${fnClique}">
-                        <img src="${item.img}" alt="${item.alt}"${autoDetectOpcao} onerror="this.src='img/brincar_aprender.jpg';">
-                        ${htmlLegenda}
-                    </button>
-                `;
+					<button type="button" class="btn-opcao-imagem${classeExtra}" data-valor="${valorSeguro}" onclick="${fnClique}">
+						<span class="btn-zoom-opcao" title="Ampliar imagem" onclick="event.stopPropagation(); abrirImagemModal(this.nextElementSibling.src)">🔍</span>
+						<img src="${item.img}" alt="${item.alt}"${autoDetectOpcao} onerror="this.src='img/brincar_aprender.jpg';">
+						${htmlLegenda}
+					</button>
+				`;
             });
             html += `</div>`;
             break;

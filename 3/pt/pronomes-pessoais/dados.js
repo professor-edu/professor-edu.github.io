@@ -481,12 +481,12 @@ const DADOS_PRONOMES = {
         },
         {
             fraseAntes: "A Helena e a Mariana são amigas.",
-            fraseDepois: "<span class='destaque-texto'>conversa</span> muito no recreio.",
-            correto: "Ela", // Caso especial de contexto: foca numa só que está a realizar o verbo singular
+            fraseDepois: "<span class='destaque-texto'>conversam</span> muito no recreio.",
+            correto: "Elas",
             opcoes: ["Ela", "Elas", "Eles"],
             imagem: "img/recreio_amigas.png",
             dica: {
-                texto: "Cuidado com o verbo 'conversa' (singular)! A frase diz 'A Helena e a Mariana são amigas. ___ conversa...'. Apenas uma realiza a ação neste momento.",
+                texto: "Cuidado com o verbo 'conversam' (plural)! A frase diz 'A Helena e a Mariana são amigas. ___ conversam'. As duas realizam a ação neste momento.",
                 tipo: "50-50"
             }
         },
