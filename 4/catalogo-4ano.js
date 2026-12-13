@@ -49,6 +49,7 @@ const todosOsJogos =[
 	{ nome: "Sala de Fuga", icone: "icones/sala_fuga.png", link: "mat/sala-fuga/", cat: "mat" },
 	{ nome: "Missão Dados", icone: "icones/missao_dados.png", link: "mat/missao-dados/", cat: "mat" },
 	{ nome: "Formas e Simetrias", icone: "icones/formas_simetrias.png", link: "mat/formas-simetrias/", cat: "mat" },
+	{ nome: "Mestre das Medidas", icone: "icones/mestre_medidas.png", link: "mat/mestre-medidas/", cat: "mat" },
 	
     
     // ------------------------------------

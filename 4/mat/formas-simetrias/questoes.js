@@ -757,7 +757,7 @@ const CONFIG_JOGO = {
                 {
                     id: 104,
                     tipo: "padrao",
-                    pergunta: "A figura mostra uma tentativa de planificação de um cubo.\nPorque razão esta planificação <span class='destaque-amarelo'>NÃO</span> permite construir um cubo fechado?",
+                    pergunta: "A figura mostra uma tentativa de planificação de um cubo.\nPor que razão esta planificação <span class='destaque-amarelo'>NÃO</span> permite construir um cubo fechado?",
                     imagemPergunta: SVG_PLAN_CUBO_ERRADA,
                     proporcaoPergunta: "auto",
                     dica: "Conta quantos quadrados existem na imagem.",
@@ -1400,7 +1400,7 @@ const CONFIG_JOGO = {
                 {
                     id: 315,
                     tipo: "padrao",
-                    pergunta: "Observa os segmentos [AB] e [DE] na imagem.\nPorque razão o segmento [DE] <span class='destaque-amarelo'>NÃO</span> é um diâmetro?",
+                    pergunta: "Observa os segmentos [AB] e [DE] na imagem.\nPor que razão o segmento [DE] <span class='destaque-amarelo'>NÃO</span> é um diâmetro?",
                     imagemPergunta: SVG_CIRC_ELEMENTOS,
                     proporcaoPergunta: "auto",
                     dica: { tipo: "highlight" },
