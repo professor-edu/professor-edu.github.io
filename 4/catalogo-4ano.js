@@ -50,6 +50,7 @@ const todosOsJogos =[
 	{ nome: "Missão Dados", icone: "icones/missao_dados.png", link: "mat/missao-dados/", cat: "mat" },
 	{ nome: "Formas e Simetrias", icone: "icones/formas_simetrias.png", link: "mat/formas-simetrias/", cat: "mat" },
 	{ nome: "Mestre das Medidas", icone: "icones/mestre_medidas.png", link: "mat/mestre-medidas/", cat: "mat" },
+	{ nome: "Gestor de Orçamentos", icone: "icones/gestor_orcamentos.png", link: "mat/gestor-orcamentos/", cat: "mat" },
 	
     
     // ------------------------------------

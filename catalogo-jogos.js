@@ -327,6 +327,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "Missão Dados", icone: "4/icones/missao_dados.png", link: "4/mat/missao-dados/", ano: "4º Ano" },
 	{ nome: "Formas e Simetrias", icone: "4/icones/formas_simetrias.png", link: "4/mat/formas-simetrias/", ano: "4º Ano" },
 	{ nome: "Mestre das Medidas", icone: "4/icones/mestre_medidas.png", link: "4/mat/mestre-medidas/", ano: "4º Ano" },
+	{ nome: "Gestor de Orçamentos", icone: "4/icones/gestor_orcamentos.png", link: "4/mat/gestor-orcamentos/", ano: "4º Ano" },
 
 	// Estudo do Meio (em)
 	{ nome: "Sistemas do Corpo", icone: "4/icones/sistemas.png", link: "4/em/sistemas/", ano: "4º Ano" },
