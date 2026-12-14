@@ -72,15 +72,12 @@
             flex-direction: column;
             min-height: 100dvh;
             overflow-x: hidden;
+			overflow-y: auto;
         }
 
         *:focus-visible {
             outline: 4px solid var(--cor-btn-amarelo);
             border-radius: 8px;
-        }
-
-        @media (min-width: 769px) and (min-height: 600px) {
-            body { height: 100dvh; overflow: hidden; }
         }
 
         /* =========================================
@@ -262,14 +259,21 @@
            ========================================= */
         main {
             flex: 1;
-            min-height: 0;
+            
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             padding: 25px 20px;
             width: 100%;
+			box-sizing: border-box;
         }
+		
+		main > * {
+			margin-top: auto;
+			margin-bottom: auto;
+		}
+
 
         .cartao-jogo-container {
             background: white;
@@ -1603,6 +1607,52 @@
             main { justify-content: flex-start !important; overflow-y: visible !important; }
             footer { margin-top: auto; }
         }
+		
+		#game-area, .area-jogo-custom {
+			overflow-y: auto;
+			justify-content: safe center !important;
+		}
+
+		/* Fallback universal para qualquer browser: centra se couber, encosta ao topo se transbordar */
+		#game-area > :first-child,
+		.area-jogo-custom > :first-child {
+			margin-top: auto;
+		}
+
+		#game-area > :last-child,
+		.area-jogo-custom > :last-child {
+			margin-bottom: auto;
+		}
+
+		/* Ajuste automático para portáteis 1600x900 e 1366x768 (altura útil menos de 850px) */
+		@media (max-height: 850px) {
+			main {
+				padding: 8px 16px;
+			}
+
+			#game-area:has(.img-pergunta-frame) {
+				padding-top: 12px;
+				padding-bottom: 12px;
+				gap: 8px;
+			}
+
+			/* Reduz ligeiramente a altura máxima da imagem SVG para caber tudo no ecrã sem scroll */
+			#game-area .img-pergunta-frame img,
+			#game-area .img-pergunta-frame svg {
+				max-height: 175px;
+				width: auto;
+			}
+
+			#game-area:has(.img-pergunta-frame) .pergunta-texto {
+				font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+				margin: 4px 0;
+			}
+
+			#game-area:has(.img-pergunta-frame) .btn-opcao {
+				padding: 10px 16px;
+				min-height: 46px;
+			}
+		}
 
         /* =========================================
            CSS ESPECÍFICO DO JOGO
