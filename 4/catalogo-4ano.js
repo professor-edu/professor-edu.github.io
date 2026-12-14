@@ -51,6 +51,7 @@ const todosOsJogos =[
 	{ nome: "Formas e Simetrias", icone: "icones/formas_simetrias.png", link: "mat/formas-simetrias/", cat: "mat" },
 	{ nome: "Mestre das Medidas", icone: "icones/mestre_medidas.png", link: "mat/mestre-medidas/", cat: "mat" },
 	{ nome: "Gestor de Orçamentos", icone: "icones/gestor_orcamentos.png", link: "mat/gestor-orcamentos/", cat: "mat" },
+	{ nome: "Mestre da Álgebra", icone: "icones/mestre_algebra.png", link: "mat/mestre-algebra/", cat: "mat" },
 	
     
     // ------------------------------------
