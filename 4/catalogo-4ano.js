@@ -53,6 +53,7 @@ const todosOsJogos =[
 	{ nome: "Gestor de Orçamentos", icone: "icones/gestor_orcamentos.png", link: "mat/gestor-orcamentos/", cat: "mat" },
 	{ nome: "Mestre da Álgebra", icone: "icones/mestre_algebra.png", link: "mat/mestre-algebra/", cat: "mat" },
 	{ nome: "Fábrica das Frações", icone: "icones/fabrica_fracoes.png", link: "mat/fabrica-fracoes/", cat: "mat" },
+	{ nome: "Arredondamentos e Estimativas", icone: "icones/arredondamentos_estimativas.png", link: "mat/arredondamentos-estimativas/", cat: "mat" },
 	
     
     // ------------------------------------

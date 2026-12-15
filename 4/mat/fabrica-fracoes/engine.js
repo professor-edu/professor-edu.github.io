@@ -429,6 +429,28 @@ function carregarRonda() {
 
     let html = '';
 
+    // Banner genérico do nível (aparece apenas em ecrãs largos quando a ronda não tem imagemPergunta)
+    let objNivel = null;
+    if (typeof nivelAtual !== 'undefined' && nivelAtual !== null) {
+        objNivel = (typeof nivelAtual === 'object') ? nivelAtual : CONFIG_JOGO.niveis[nivelAtual];
+    } else if (typeof nivelAtualIndex !== 'undefined' && nivelAtualIndex !== null) {
+        objNivel = CONFIG_JOGO.niveis[nivelAtualIndex];
+    } else if (typeof nivelSelecionado !== 'undefined' && nivelSelecionado !== null) {
+        objNivel = (typeof nivelSelecionado === 'object') ? nivelSelecionado : CONFIG_JOGO.niveis[nivelSelecionado];
+    } else if (typeof CONFIG_JOGO !== 'undefined' && Array.isArray(CONFIG_JOGO.niveis)) {
+        // Fallback pelo subtítulo ativo no cabeçalho ou pelo ID da ronda (101 -> nível 1, 201 -> nível 2...)
+        const numNivelPeloId = Math.floor(Number(ronda.id) / 100);
+        objNivel = CONFIG_JOGO.niveis.find(n => n.id === numNivelPeloId) || null;
+    }
+
+    if (!ronda.imagemPergunta && objNivel && objNivel.bannerGenerico) {
+        html += `
+            <div class="banner-nivel-generico">
+                <img src="${objNivel.bannerGenerico}" alt="Apoio visual do nível">
+            </div>
+        `;
+    }
+
     // Botão de Áudio + Texto da Pergunta
     const btnAudioHTML = ronda.audio ? `
         <button type="button" class="btn-ouvir-pergunta" onclick="tocarVoz('${ronda.audio}')" title="Ouvir Pergunta">

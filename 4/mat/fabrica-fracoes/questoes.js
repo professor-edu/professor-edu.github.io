@@ -462,7 +462,78 @@ const SVG_QTD_18_EM_TERCOS = criarSvgDataUri(440, 185, `
 `);
 
 
+// =============================================================================
+// BANNERS GENÉRICOS POR NÍVEL (APENAS PC LARGO QUANDO NÃO HÁ IMAGEM ESPECÍFICA)
+// =============================================================================
+const BANNER_FRAC_NIVEL_1 = criarSvgDataUri(520, 142, `
+    <rect x="8" y="8" width="504" height="126" rx="18" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="2"/>
+    <text x="260" y="28" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#5B21B6" text-anchor="middle" letter-spacing="0.5">FRAÇÕES E A UNIDADE</text>
+    
+    <!-- Esquerda: < 1 -->
+    <rect x="20" y="38" width="152" height="86" rx="12" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+    <text x="96" y="55" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#6D28D9" text-anchor="middle">Numerador &lt;</text>
+    <text x="96" y="70" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#6D28D9" text-anchor="middle">Denominador</text>
+    <line x1="42" y1="78" x2="150" y2="78" stroke="#EDE9FE" stroke-width="1.5"/>
+    <text x="96" y="96" font-family="Roboto, sans-serif" font-size="12" font-weight="800" fill="#475569" text-anchor="middle">Menor que 1</text>
+    <text x="96" y="112" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#7C3AED" text-anchor="middle">(Fração própria)</text>
 
+    <!-- Centro: = 1 -->
+    <rect x="184" y="38" width="152" height="86" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <text x="260" y="55" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#059669" text-anchor="middle">Numerador =</text>
+    <text x="260" y="70" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#059669" text-anchor="middle">Denominador</text>
+    <line x1="206" y1="78" x2="314" y2="78" stroke="#D1FAE5" stroke-width="1.5"/>
+    <text x="260" y="96" font-family="Roboto, sans-serif" font-size="12" font-weight="800" fill="#065F46" text-anchor="middle">Igual a 1 unidade</text>
+    <text x="260" y="112" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#059669" text-anchor="middle">(Unidade completa)</text>
+
+    <!-- Direita: > 1 -->
+    <rect x="348" y="38" width="152" height="86" rx="12" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+    <text x="424" y="55" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#D97706" text-anchor="middle">Numerador &gt;</text>
+    <text x="424" y="70" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#D97706" text-anchor="middle">Denominador</text>
+    <line x1="370" y1="78" x2="478" y2="78" stroke="#FEF3C7" stroke-width="1.5"/>
+    <text x="424" y="96" font-family="Roboto, sans-serif" font-size="12" font-weight="800" fill="#92400E" text-anchor="middle">Maior que 1</text>
+    <text x="424" y="112" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#D97706" text-anchor="middle">(Fração imprópria)</text>
+`);
+
+const BANNER_FRAC_NIVEL_2 = criarSvgDataUri(460, 130, `
+    <rect x="8" y="8" width="444" height="114" rx="18" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+    <text x="230" y="30" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#1E3A8A" text-anchor="middle" letter-spacing="0.5">TRUQUE DAS FRAÇÕES EQUIVALENTES</text>
+    <!-- Cartão Multiplicar -->
+    <rect x="24" y="44" width="194" height="64" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="121" y="69" font-family="Roboto, sans-serif" font-size="13.5" font-weight="900" fill="#1D4ED8" text-anchor="middle">Multiplicar (×)</text>
+    <text x="121" y="91" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Cima e baixo pelo mesmo n.º</text>
+    <!-- Cartão Dividir -->
+    <rect x="242" y="44" width="194" height="64" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="339" y="69" font-family="Roboto, sans-serif" font-size="13.5" font-weight="900" fill="#1D4ED8" text-anchor="middle">Dividir (÷)</text>
+    <text x="339" y="91" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Cima e baixo pelo mesmo n.º</text>
+`);
+
+const BANNER_FRAC_NIVEL_3 = criarSvgDataUri(460, 130, `
+    <rect x="8" y="8" width="444" height="114" rx="18" fill="#F0FDFA" stroke="#99F6E4" stroke-width="2"/>
+    <text x="230" y="30" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#115E59" text-anchor="middle" letter-spacing="0.5">COMO COMPARAR FRAÇÕES</text>
+    <!-- Mesmo Denominador -->
+    <rect x="24" y="44" width="194" height="64" rx="12" fill="#FFFFFF" stroke="#14B8A6" stroke-width="2"/>
+    <text x="121" y="69" font-family="Roboto, sans-serif" font-size="13" font-weight="900" fill="#0F766E" text-anchor="middle">Mesmo Denominador</text>
+    <text x="121" y="91" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Maior numerador = maior fração</text>
+    <!-- Mesmo Numerador -->
+    <rect x="242" y="44" width="194" height="64" rx="12" fill="#FFFFFF" stroke="#14B8A6" stroke-width="2"/>
+    <text x="339" y="69" font-family="Roboto, sans-serif" font-size="13" font-weight="900" fill="#0F766E" text-anchor="middle">Mesmo Numerador</text>
+    <text x="339" y="91" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Menor denominador = fatias maiores</text>
+`);
+
+const BANNER_FRAC_NIVEL_4 = criarSvgDataUri(460, 130, `
+    <rect x="8" y="8" width="444" height="114" rx="18" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="2"/>
+    <text x="230" y="30" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#065F46" text-anchor="middle" letter-spacing="0.5">FRAÇÃO DE UMA QUANTIDADE</text>
+    <rect x="24" y="45" width="126" height="58" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <text x="87" y="71" font-family="Roboto, sans-serif" font-size="12" font-weight="900" fill="#059669" text-anchor="middle">1.º DIVIDIR (÷)</text>
+    <text x="87" y="90" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Pelo denominador</text>
+    <text x="170" y="80" font-family="Roboto, sans-serif" font-size="19" font-weight="900" fill="#10B981" text-anchor="middle">➔</text>
+    <rect x="190" y="45" width="154" height="58" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <text x="267" y="71" font-family="Roboto, sans-serif" font-size="11.5" font-weight="900" fill="#059669" text-anchor="middle">2.º MULTIPLICAR (×)</text>
+    <text x="267" y="90" font-family="Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Pelo numerador</text>
+    <text x="364" y="80" font-family="Roboto, sans-serif" font-size="19" font-weight="900" fill="#10B981" text-anchor="middle">=</text>
+    <rect x="384" y="45" width="52" height="58" rx="12" fill="#065F46"/>
+    <text x="410" y="81" font-family="Roboto, sans-serif" font-size="18" font-weight="900" fill="#FDE047" text-anchor="middle">?</text>
+`);
 
 
 
@@ -485,6 +556,7 @@ const CONFIG_JOGO = {
             icone: criarSvgIconeMenu("improprias"),
             corClasse: "bg-roxo",
             numQuestoes: 10,
+			bannerGenerico: BANNER_FRAC_NIVEL_1,
             perguntas: [
                 {
                     id: 101,
@@ -745,6 +817,7 @@ const CONFIG_JOGO = {
             icone: criarSvgIconeMenu("equivalentes"),
             corClasse: "bg-azul",
             numQuestoes: 10,
+			bannerGenerico: BANNER_FRAC_NIVEL_2,
             perguntas: [
                 {
                     id: 201,
@@ -991,6 +1064,7 @@ const CONFIG_JOGO = {
             icone: criarSvgIconeMenu("comparar"),
             corClasse: "bg-turquesa",
             numQuestoes: 10,
+			bannerGenerico: BANNER_FRAC_NIVEL_3,
             perguntas: [
                 {
                     id: 301,
@@ -1255,6 +1329,7 @@ const CONFIG_JOGO = {
             icone: criarSvgIconeMenu("quantidade"),
             corClasse: "bg-verde",
             numQuestoes: 10,
+			bannerGenerico: BANNER_FRAC_NIVEL_4,
             perguntas: [
                 {
                     id: 401,
