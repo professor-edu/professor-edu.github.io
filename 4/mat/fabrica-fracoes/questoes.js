@@ -472,7 +472,7 @@ const SVG_QTD_18_EM_TERCOS = criarSvgDataUri(440, 185, `
 const CONFIG_JOGO = {
     id: "matematica-4ano-fracoes",
     titulo: "Fábrica das Frações",
-    subtituloMenu: "Constrói frações maiores que a unidade, descobre equivalências e calcula frações de quantidades!",
+    subtituloMenu: "Constrói, compara, descobre equivalências e calcula frações!",
     cooldownDica: 3,
     niveis: [
         // =====================================================================
