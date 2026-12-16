@@ -331,23 +331,26 @@ function criarSvgRoletaProb(fatiasCores) {
     `);
 }
 
-// 11. Balança de Equilíbrio com Pratos Espaçosos (Zero Sobreposições)
+// 11. Balança de Equilíbrio com Pratos Largos e Tipografia Adaptativa (Zero Sobreposições)
 function criarSvgBalanca(ladoEsq, ladoDir) {
+    const fsEsq = ladoEsq.length > 12 ? 12 : 14;
+    const fsDir = ladoDir.length > 12 ? 12 : 14;
+
     return svgDataUri(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 162" width="400" height="162">
             <rect x="4" y="4" width="392" height="154" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
             <polygon points="200,72 178,138 222,138" fill="#DB2777"/>
             <rect x="145" y="136" width="110" height="12" rx="6" fill="#831843"/>
-            <line x1="80" y1="72" x2="320" y2="72" stroke="#334155" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="82" y1="72" x2="318" y2="72" stroke="#334155" stroke-width="5.5" stroke-linecap="round"/>
             <circle cx="200" cy="72" r="7" fill="#FACC15" stroke="#831843" stroke-width="2"/>
-            <line x1="80" y1="72" x2="80" y2="96" stroke="#64748B" stroke-width="3"/>
-            <line x1="320" y1="72" x2="320" y2="96" stroke="#64748B" stroke-width="3"/>
-            <rect x="24" y="96" width="112" height="10" rx="5" fill="#475569"/>
-            <rect x="264" y="96" width="112" height="10" rx="5" fill="#475569"/>
-            <rect x="28" y="54" width="104" height="38" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.2"/>
-            <text x="80" y="78" font-family="Roboto, sans-serif" font-size="14" font-weight="900" fill="#831843" text-anchor="middle">${ladoEsq}</text>
-            <rect x="268" y="54" width="104" height="38" rx="10" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.2"/>
-            <text x="320" y="78" font-family="Roboto, sans-serif" font-size="14" font-weight="900" fill="#831843" text-anchor="middle">${ladoDir}</text>
+            <line x1="82" y1="72" x2="82" y2="96" stroke="#64748B" stroke-width="3"/>
+            <line x1="318" y1="72" x2="318" y2="96" stroke="#64748B" stroke-width="3"/>
+            <rect x="14" y="96" width="136" height="10" rx="5" fill="#475569"/>
+            <rect x="250" y="96" width="136" height="10" rx="5" fill="#475569"/>
+            <rect x="16" y="54" width="132" height="38" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="2.2"/>
+            <text x="82" y="77" font-family="Roboto, sans-serif" font-size="${fsEsq}" font-weight="900" fill="#831843" text-anchor="middle">${ladoEsq}</text>
+            <rect x="252" y="54" width="132" height="38" rx="10" fill="#FDF2F8" stroke="#DB2777" stroke-width="2.2"/>
+            <text x="318" y="77" font-family="Roboto, sans-serif" font-size="${fsDir}" font-weight="900" fill="#831843" text-anchor="middle">${ladoDir}</text>
         </svg>
     `);
 }
@@ -688,8 +691,8 @@ const BANCO_QUESTOES_AE = {
             id: 139,
             tipo: "dupla-opcao",
             pergunta: "O produto de qualquer número inteiro por <span class=\"destaque-fundo\">zero</span> é sempre igual a <span class=\"destaque-fundo-azul\">zero</span>.\n Verdadeiro ou falso?",
-            opcoes: ["Verdadeira", "Falsa"],
-            correta: "Verdadeira",
+            opcoes: ["Verdadeiro", "Falso"],
+            correta: "Verdadeiro",
             dica: "O zero é o elemento absorvente da multiplicação."
         },
         {
@@ -1760,7 +1763,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 425,
             tipo: "opcoes-texto",
-            pergunta: "Numa caixa há <span class=\"destaque-fundo\">12 lápis</span>: 6 azuis, 4 vermelhos e 2 verdes. Que <span class=\"destaque-badge\">fração</span> dos lápis são azuis?",
+            pergunta: "Numa caixa há <span class=\"destaque-fundo\">12 lápis</span>: 6 azuis, 4 vermelhos e 2 verdes.\n Que <span class=\"destaque-badge\">fração</span> dos lápis são azuis?",
             opcoes: ["1/2", "1/3", "1/4", "2/3"],
             correta: "1/2",
             dica: "6 lápis em 12 é exatamente metade (6/12 = 1/2)."
@@ -1922,7 +1925,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 502,
             tipo: "opcoes-texto",
-            pergunta: "Qual é o <span class=\"destaque-amarelo\">próximo termo</span> da sequência: <span class=\"destaque-fundo\">3, 6, 12, 24, 48, ...</span>?",
+            pergunta: "Qual é o <span class=\"destaque-amarelo\">próximo termo</span> da sequência:\n <span class=\"destaque-fundo\">3, 6, 12, 24, 48, ...</span>?",
             opcoes: ["96", "72", "60", "84"],
             correta: "96",
             dica: "Cada número é o dobro do anterior (multiplica por 2)."
@@ -1939,7 +1942,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 504,
             tipo: "opcoes-texto",
-            pergunta: "Observa a <span class=\"destaque-badge\">sequência de figuras</span> feitas com quadrados. Quantos quadrados terá a <span class=\"destaque-fundo-azul\">Figura 4</span>?",
+            pergunta: "Observa a <span class=\"destaque-badge\">sequência de figuras</span> feitas com quadrados.\n Quantos quadrados terá a <span class=\"destaque-fundo-azul\">Figura 4</span>?",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 156" width="400" height="156">
                     <rect x="4" y="4" width="392" height="148" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -1974,7 +1977,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 505,
             tipo: "opcoes-texto",
-            pergunta: "Observa este <span class=\"destaque-badge\">padrão repetitivo</span> de 4 formas. Qual será a <span class=\"destaque-amarelo\">10.ª figura</span>?",
+            pergunta: "Observa este <span class=\"destaque-badge\">padrão repetitivo</span> de 4 formas.\n Qual será a <span class=\"destaque-amarelo\">10.ª figura</span>?",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
                     <rect x="4" y="4" width="392" height="112" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -2013,7 +2016,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 507,
             tipo: "input",
-            pergunta: "Descobre o valor de <span class=\"destaque-fundo\">Δ</span> na <span class=\"destaque-badge\">igualdade</span>: <span class=\"destaque-fundo\">6 × Δ = 54</span>.",
+            pergunta: "Descobre o valor de <span class=\"destaque-fundo\">Δ</span> na <span class=\"destaque-badge\">igualdade</span>:\n <span class=\"destaque-fundo\">6 × Δ = 54</span>.",
             correta: "9",
             placeholder: "0",
             dica: "Divide 54 por 6."
@@ -2021,7 +2024,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 508,
             tipo: "opcoes-texto",
-            pergunta: "Se <span class=\"destaque-fundo\">18 + 27 = 45</span>, qual número completa corretamente: <span class=\"destaque-fundo\">19 + □ = 45</span>?",
+            pergunta: "Se <span class=\"destaque-fundo\">18 + 27 = 45</span>, qual número completa corretamente:\n <span class=\"destaque-fundo\">19 + □ = 45</span>?",
             opcoes: ["26", "28", "27", "25"],
             correta: "26",
             dica: "Como a primeira parcela aumentou 1 (de 18 para 19), a segunda tem de diminuir 1."
@@ -2054,7 +2057,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 512,
             tipo: "input",
-            pergunta: "Pensei num número, <span class=\"destaque-fundo\">multipliquei-o por 4</span>, <span class=\"destaque-fundo\">somei 6</span> e obtive <span class=\"destaque-fundo\">30</span>. Em que número pensei?",
+            pergunta: "Pensei num número, <span class=\"destaque-fundo\">multipliquei-o por 4</span>, <span class=\"destaque-fundo\">somei 6</span> e obtive <span class=\"destaque-fundo\">30</span>.\n Em que número pensei?",
             correta: "6",
             placeholder: "0",
             dica: "Faz o caminho ao contrário: tira 6 a 30 (dá 24) e divide por 4."
@@ -2062,7 +2065,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 513,
             tipo: "input",
-            pergunta: "O <span class=\"destaque-fundo-azul\">Diogo</span> tem <span class=\"destaque-fundo\">15 cromos</span>. A <span class=\"destaque-fundo-azul\">Inês</span> tem o <span class=\"destaque-badge\">triplo</span> dos cromos do Diogo. Quantos cromos têm os dois <span class=\"destaque-amarelo\">juntos</span>?",
+            pergunta: "O Diogo tem <span class=\"destaque-badge\">15 cromos</span>. A Inês tem o <span class=\"destaque-badge\">triplo</span> dos cromos do Diogo.\n Quantos cromos têm os dois <span class=\"destaque-amarelo\">juntos</span>?",
             correta: "60",
             placeholder: "0",
             dica: "A Inês tem 15 × 3 = 45 cromos. Agora soma os 15 do Diogo com os 45 da Inês."
@@ -2070,7 +2073,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 514,
             tipo: "opcoes-texto",
-            pergunta: "Num autocarro seguiam <span class=\"destaque-fundo\">38 passageiros</span>. Saíram <span class=\"destaque-fundo\">14</span> e entraram <span class=\"destaque-fundo\">9</span>. Quantos passageiros ficaram?",
+            pergunta: "Num autocarro seguiam <span class=\"destaque-fundo\">38 passageiros</span>. Saíram <span class=\"destaque-fundo\">14</span> e entraram <span class=\"destaque-fundo\">9</span>.\n Quantos passageiros ficaram?",
             opcoes: ["33", "43", "24", "35"],
             correta: "33",
             dica: "Faz 38 − 14 = 24 e depois soma os 9 que entraram."
@@ -2078,7 +2081,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 515,
             tipo: "input",
-            pergunta: "Uma caixa com <span class=\"destaque-fundo\">6 cadernos</span> iguais custa <span class=\"destaque-fundo\">18 €</span>. Quanto custarão <span class=\"destaque-fundo\">10 cadernos</span> iguais?",
+            pergunta: "Uma caixa com <span class=\"destaque-fundo-azul\">6 cadernos</span> iguais custa <span class=\"destaque-fundo\">18 €</span>.\n Quanto custarão <span class=\"destaque-fundo\">10 cadernos</span> iguais?",
             correta: "30",
             unidade: "€",
             placeholder: "0",
@@ -2087,7 +2090,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 516,
             tipo: "opcoes-texto",
-            pergunta: "Observa a <span class=\"destaque-fundo-azul\">balança em equilíbrio</span>: <span class=\"destaque-fundo\">2 pacotes iguais</span> equilibram um peso de <span class=\"destaque-fundo\">1 kg</span>. Quanto pesa cada pacote?",
+            pergunta: "Observa a <span class=\"destaque-fundo-azul\">balança em equilíbrio</span>: <span class=\"destaque-fundo\">2 pacotes iguais</span> equilibram um peso de <span class=\"destaque-fundo\">1 kg</span>.\n Quanto pesa cada pacote?",
             imagemPergunta: criarSvgBalanca("2 pacotes", "1 kg (1 000 g)"),
             opcoes: ["500 g", "250 g", "1 000 g", "200 g"],
             correta: "500 g",
@@ -2120,7 +2123,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 518,
             tipo: "input",
-            pergunta: "A soma das idades de <span class=\"destaque-fundo-azul\">dois irmãos gémeos</span> com a irmã mais nova de <span class=\"destaque-fundo\">4 anos</span> é <span class=\"destaque-fundo\">22 anos</span>. Que idade tem cada gémeo?",
+            pergunta: "A soma das idades de <span class=\"destaque-fundo-azul\">dois irmãos gémeos</span> com a irmã mais nova de <span class=\"destaque-fundo\">4 anos</span> é <span class=\"destaque-fundo\">22 anos</span>.\n Que idade tem cada gémeo?",
             correta: "9",
             unidade: "anos",
             placeholder: "0",
@@ -2137,7 +2140,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 520,
             tipo: "opcoes-texto",
-            pergunta: "Um livro tem <span class=\"destaque-fundo\">120 páginas</span>. A <span class=\"destaque-fundo-azul\">Leonor</span> leu <span class=\"destaque-fundo\">1/4</span> ontem e <span class=\"destaque-fundo\">35 páginas</span> hoje. Quantas páginas lhe <span class=\"destaque-amarelo\">faltam ler</span>?",
+            pergunta: "Um livro tem <span class=\"destaque-badge\">120 páginas</span>. A Leonor leu <span class=\"destaque-fundo\">1/4</span> ontem e <span class=\"destaque-fundo\">35 páginas</span> hoje.\n Quantas páginas lhe <span class=\"destaque-amarelo\">faltam ler</span>?",
             opcoes: ["55 páginas", "65 páginas", "85 páginas", "30 páginas"],
             correta: "55 páginas",
             dica: "Ontem leu 120 : 4 = 30 páginas. Hoje leu 35 (total 65). Faltam 120 − 65."
@@ -2153,7 +2156,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 522,
             tipo: "opcoes-texto",
-            pergunta: "Num parque há <span class=\"destaque-fundo\">5 carros</span> (4 rodas) e <span class=\"destaque-fundo\">4 motas</span> (2 rodas). Quantas <span class=\"destaque-fundo-azul\">rodas</span> há ao todo?",
+            pergunta: "Num parque há <span class=\"destaque-fundo\">5 carros</span> e <span class=\"destaque-fundo\">4 motas</span>.\n Quantas <span class=\"destaque-fundo-azul\">rodas</span> há ao todo?",
             opcoes: ["28 rodas", "24 rodas", "30 rodas", "18 rodas"],
             correta: "28 rodas",
             dica: "Calcula 5 × 4 + 4 × 2."
@@ -2161,7 +2164,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 523,
             tipo: "input",
-            pergunta: "Tenho <span class=\"destaque-fundo\">3 notas de 5 €</span> e <span class=\"destaque-fundo\">4 moedas de 50 cêntimos</span>. Quantos <span class=\"destaque-badge\">euros</span> tenho no total?",
+            pergunta: "Tenho <span class=\"destaque-fundo\">3 notas de 5 €</span> e <span class=\"destaque-fundo\">4 moedas de 50 cêntimos</span>.\n Quantos <span class=\"destaque-badge\">euros</span> tenho no total?",
             correta: "17",
             unidade: "€",
             placeholder: "0",
@@ -2170,7 +2173,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 524,
             tipo: "opcoes-texto",
-            pergunta: "Observa a <span class=\"destaque-fundo-azul\">balança em equilíbrio</span>: <span class=\"destaque-fundo\">★ + ★ + 6 = 16</span>. Quanto vale cada <span class=\"destaque-amarelo\">★</span>?",
+            pergunta: "Observa a <span class=\"destaque-fundo-azul\">balança em equilíbrio</span>: <span class=\"destaque-fundo\">★ + ★ + 6 = 16</span>.\n Quanto vale cada <span class=\"destaque-amarelo\">★</span>?",
             imagemPergunta: criarSvgBalanca("★ + ★ + 6", "16"),
             opcoes: ["5", "10", "8", "6"],
             correta: "5",
@@ -2179,7 +2182,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 525,
             tipo: "dupla-opcao",
-            pergunta: "Numa adição, trocar a ordem das parcelas não altera a soma (<span class=\"destaque-badge\">propriedade comutativa</span>). Verdadeiro ou falso?",
+            pergunta: "Numa adição, trocar a ordem das parcelas não altera a soma (<span class=\"destaque-badge\">propriedade comutativa</span>).\n Verdadeiro ou falso?",
             opcoes: ["Verdadeiro", "Falso"],
             correta: "Verdadeiro",
             dica: "Por exemplo, 25 + 13 dá o mesmo resultado que 13 + 25."
@@ -2187,7 +2190,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 526,
             tipo: "opcoes-texto",
-            pergunta: "Uma escada tem <span class=\"destaque-fundo\">15 degraus</span>. O <span class=\"destaque-fundo-azul\">Martim</span> está exatamente no <span class=\"destaque-amarelo\">degrau do meio</span>. Em que degrau está?",
+            pergunta: "Uma escada tem <span class=\"destaque-fundo\">15 degraus</span>. O Martim está exatamente no <span class=\"destaque-amarelo\">degrau do meio</span>.\n Em que degrau está?",
             opcoes: ["8.º degrau", "7.º degrau", "9.º degrau", "5.º degrau"],
             correta: "8.º degrau",
             dica: "Há 7 degraus abaixo dele e 7 degraus acima dele (7 + 1 + 7 = 15)."
@@ -2195,7 +2198,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 527,
             tipo: "input",
-            pergunta: "Numa corrida de estafetas, <span class=\"destaque-fundo\">4 atletas</span> correram <span class=\"destaque-fundo\">250 m</span> cada um. Quantos <span class=\"destaque-badge\">quilómetros</span> correram ao todo?",
+            pergunta: "Numa corrida de estafetas, <span class=\"destaque-fundo\">4 atletas</span> correram <span class=\"destaque-fundo\">250 m</span> cada um.\n Quantos <span class=\"destaque-badge\">quilómetros</span> correram ao todo?",
             correta: "1",
             unidade: "km",
             placeholder: "0",
@@ -2212,7 +2215,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 529,
             tipo: "opcoes-texto",
-            pergunta: "Para fazer <span class=\"destaque-fundo\">3 bolos</span> iguais são precisos <span class=\"destaque-fundo\">12 ovos</span>. Quantos ovos são precisos para <span class=\"destaque-fundo\">5 bolos</span> iguais?",
+            pergunta: "Para fazer <span class=\"destaque-fundo\">3 bolos</span> iguais são precisos <span class=\"destaque-fundo\">12 ovos</span>.\n Quantos ovos são precisos para <span class=\"destaque-fundo\">5 bolos</span> iguais?",
             opcoes: ["20 ovos", "15 ovos", "24 ovos", "18 ovos"],
             correta: "20 ovos",
             dica: "Cada bolo leva 12 : 3 = 4 ovos. Multiplica 4 ovos por 5 bolos."
@@ -2220,7 +2223,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 530,
             tipo: "input",
-            pergunta: "Descobre o número que falta na <span class=\"destaque-badge\">sequência de Fibonacci</span>:",
+            pergunta: "Descobre o número que falta na <span class=\"destaque-badge\">sequência de Fibonacci</span> (cada termo é a soma dos dois anteriores):",
             imagemPergunta: criarSvgCartaoCalculo("SEQUÊNCIA DE FIBONACCI", "1 ,  1 ,  2 ,  3 ,  5 ,  8 ,  13 ,  ?", "rosa"),
             correta: "21",
             placeholder: "0",
@@ -2238,7 +2241,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 532,
             tipo: "opcoes-texto",
-            pergunta: "Observa a <span class=\"destaque-fundo-azul\">balança em equilíbrio</span>: <span class=\"destaque-fundo\">3 caixas iguais</span> equilibram <span class=\"destaque-fundo\">900 g</span>. Quanto pesa cada caixa?",
+            pergunta: "Observa a <span class=\"destaque-fundo-azul\">balança em equilíbrio</span>: <span class=\"destaque-fundo\">3 caixas iguais</span> equilibram <span class=\"destaque-fundo\">900 g</span>.\n Quanto pesa cada caixa?",
             imagemPergunta: criarSvgBalanca("3 caixas iguais", "900 g"),
             opcoes: ["300 g", "270 g", "450 g", "200 g"],
             correta: "300 g",
@@ -2264,7 +2267,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 535,
             tipo: "opcoes-texto",
-            pergunta: "O <span class=\"destaque-fundo-azul\">Gonçalo</span> tem <span class=\"destaque-fundo\">24 anos</span> e a sua irmã tem <span class=\"destaque-badge\">metade</span> da sua idade. Daqui a <span class=\"destaque-fundo\">5 anos</span>, quantos anos terá a irmã?",
+            pergunta: "O Gonçalo tem <span class=\"destaque-fundo\">24 anos</span> e a sua irmã tem <span class=\"destaque-badge\">metade</span> da sua idade.\n Daqui a <span class=\"destaque-fundo\">5 anos</span>, quantos anos terá a irmã?",
             opcoes: ["17 anos", "12 anos", "29 anos", "19 anos"],
             correta: "17 anos",
             dica: "Agora a irmã tem 24 : 2 = 12 anos. Daqui a 5 anos terá 12 + 5."
@@ -2272,7 +2275,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 536,
             tipo: "opcoes-texto",
-            pergunta: "Numa sequência de figuras, a Fig. 1 tem <span class=\"destaque-fundo\">3 fósforos</span>, a Fig. 2 tem <span class=\"destaque-fundo\">6</span>, a Fig. 3 tem <span class=\"destaque-fundo\">9</span>. Quantos fósforos terá a <span class=\"destaque-fundo-azul\">Fig. 7</span>?",
+            pergunta: "Numa sequência de figuras, a Fig. 1 tem <span class=\"destaque-fundo\">3 fósforos</span>, a Fig. 2 tem <span class=\"destaque-fundo\">6</span>, a Fig. 3 tem <span class=\"destaque-fundo\">9</span>.\n Quantos fósforos terá a <span class=\"destaque-fundo-azul\">Fig. 7</span>?",
             opcoes: ["21 fósforos", "18 fósforos", "24 fósforos", "15 fósforos"],
             correta: "21 fósforos",
             dica: "O número de fósforos é sempre o triplo do número da figura (7 × 3)."
@@ -2304,7 +2307,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 540,
             tipo: "opcoes-texto",
-            pergunta: "Numa fila, a <span class=\"destaque-fundo-azul\">Mafalda</span> é a <span class=\"destaque-fundo\">6.ª</span> a contar do início e a <span class=\"destaque-fundo\">6.ª</span> a contar do fim. Quantas pessoas estão na fila?",
+            pergunta: "Numa fila, a Mafalda é a <span class=\"destaque-fundo\">6.ª</span> a contar do início e a <span class=\"destaque-fundo\">6.ª</span> a contar do fim.\n Quantas pessoas estão na fila?",
             opcoes: ["11 pessoas", "12 pessoas", "10 pessoas", "13 pessoas"],
             correta: "11 pessoas",
             dica: "Há 5 pessoas à frente dela, ela própria (1) e 5 pessoas atrás dela (5 + 1 + 5)."

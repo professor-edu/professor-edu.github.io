@@ -635,12 +635,18 @@ function carregarRonda() {
             const coresSorteadas = baralharArray(paletaCores);
             const opcoesTexto = ronda.ordemFixa ? [...ronda.opcoes] : baralharArray(ronda.opcoes);
 
-            html += `<div class="opcoes-container" id="opcoes-container">`;
+            // Ativa grelha 2x2 em mobile sempre que as 4 opções forem curtas (<= 14 caracteres)
+            const todasOpcoesCurtas = Array.isArray(opcoesTexto) &&
+                opcoesTexto.length === 4 &&
+                opcoesTexto.every(op => String(op).trim().length <= 14);
+            const classeGrelha = todasOpcoesCurtas ? ' opcoes-duas-colunas' : '';
+
+            html += `<div class="opcoes-container${classeGrelha}" id="opcoes-container">`;
             opcoesTexto.forEach((opcao, index) => {
                 const fnClique = (opcao.trim().toLowerCase() === ronda.correta.trim().toLowerCase()) ? "simularAcerto(this)" : "simularErro(this)";
                 const classeCor = coresSorteadas[index % coresSorteadas.length];
                 html += `
-                    <button class="btn-opcao ${classeCor}" onmouseenter="lerTextoOpcao(this)" onmouseleave="pararLeituraOpcao()" onclick="${fnClique}">
+                    <button class="btn-opcao ${classeCor}" onclick="${fnClique}">
                         ${opcao}
                     </button>
                 `;

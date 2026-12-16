@@ -206,7 +206,7 @@ function obterPatenteAtual(percentagem) {
     }
     if (percentagem >= 80) {
         return {
-            titulo: 'Mestre do 4.º Ano',
+            titulo: 'Mestre da Matemática',
             corBorda: '#2563EB',
             svg: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                 <path d="M6 4 H18 V10 C18 13.5 15.5 16 12 16 C8.5 16 6 13.5 6 10 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="2"/>
@@ -218,7 +218,7 @@ function obterPatenteAtual(percentagem) {
     }
     if (percentagem >= 45) {
         return {
-            titulo: 'Calculista de Elite',
+            titulo: 'Ás da Matemática',
             corBorda: '#D97706',
             svg: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                 <circle cx="12" cy="14" r="7" fill="#FACC15" stroke="#854D0E" stroke-width="2"/>
@@ -289,7 +289,7 @@ function renderizarPainelMestria() {
         <div class="mestria-topo">
             <div class="patente-badge" style="border-color: ${patente.corBorda};">
                 ${patente.svg}
-                <span>Patente: ${patente.titulo}</span>
+                <span>Nível: ${patente.titulo}</span>
             </div>
             <div class="estrelas-douradas-pill">
                 ${SVG_STAR}
@@ -577,7 +577,7 @@ function gerarMenuInicial() {
     const rondasPorPartida = (typeof CONFIG_JOGO !== 'undefined' && CONFIG_JOGO.rondasPorPartida) ? CONFIG_JOGO.rondasPorPartida : 10;
 
     const subtituloBtn = porConquistar > 0
-        ? `Desafio de ${rondasPorPartida} rondas (${porConquistar} questões por dominar)`
+        ? `Desafio de ${rondasPorPartida} rondas (${porConquistar} questões por responder)`
         : `Caderneta completa! Modo Revisão Livre (${rondasPorPartida} rondas)`;
 
     const svgIconeBotao = `
@@ -1227,7 +1227,13 @@ function carregarRonda() {
             const coresSorteadas = baralharArray(paletaCores);
             const opcoesTexto = ronda.ordemFixa ? [...ronda.opcoes] : baralharArray(ronda.opcoes);
 
-            html += `<div class="opcoes-container" id="opcoes-container">`;
+            // Ativa grelha 2x2 em mobile sempre que as 4 opções forem curtas (<= 14 caracteres)
+            const todasOpcoesCurtas = Array.isArray(opcoesTexto) &&
+                opcoesTexto.length === 4 &&
+                opcoesTexto.every(op => String(op).trim().length <= 14);
+            const classeGrelha = todasOpcoesCurtas ? ' opcoes-duas-colunas' : '';
+
+            html += `<div class="opcoes-container${classeGrelha}" id="opcoes-container">`;
             opcoesTexto.forEach((opcao, index) => {
                 const fnClique = (opcao.trim().toLowerCase() === ronda.correta.trim().toLowerCase()) ? "simularAcerto(this)" : "simularErro(this)";
                 const classeCor = coresSorteadas[index % coresSorteadas.length];
@@ -1505,7 +1511,7 @@ function finalizarJogo() {
                 Completaste as ${totalDesafiosNivel} rondas da roleta!<br><br>
                 Tiveste <strong id="final-erros" style="color:var(--cor-erro); font-size:2rem;">${erradas}</strong> erros.${bonusTexto}<br>
                 <span style="display:inline-block; margin-top:8px; font-size:0.95rem; color:var(--azul-escuro); font-weight:800;">
-                    Caderneta AE: ${dominadas} / ${todas.length} questões dominadas
+                    Caderneta: ${dominadas} / ${todas.length} questões dominadas
                 </span>
             `;
         }
