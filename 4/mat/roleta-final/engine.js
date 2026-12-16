@@ -181,6 +181,18 @@ function obterTodasQuestoesBanco() {
     return todas;
 }
 
+function abrirModalInfo() {
+    tocarSom('flip');
+    const modal = document.getElementById('modal-info-overlay');
+    if (modal) modal.style.display = 'flex';
+}
+
+function fecharModalInfo() {
+    const modal = document.getElementById('modal-info-overlay');
+    if (modal) modal.style.display = 'none';
+}
+
+
 function obterPatenteAtual(percentagem) {
     if (percentagem >= 100) {
         return {

@@ -69,7 +69,7 @@ function criarSvgAbaco(cm, dm, um, c, d, u) {
     `);
 }
 
-// 2. Cartão de Expressão / Conceito com Pílula Adaptativa (Zero Sobreposições)
+// 2. Cartão de Expressão / Conceito com Pílula e Tipografia 100% Adaptativas
 function criarSvgCartaoCalculo(etiqueta, expressao, tema = "azul") {
     const paletas = {
         azul: { fundo: "#EFF6FF", borda: "#2563EB", badge: "#1E40AF", texto: "#0F172A" },
@@ -78,9 +78,14 @@ function criarSvgCartaoCalculo(etiqueta, expressao, tema = "azul") {
         rosa: { fundo: "#FDF2F8", borda: "#DB2777", badge: "#9D174D", texto: "#500724" }
     };
     const p = paletas[tema] || paletas.azul;
-    const fontSize = expressao.length > 26 ? 18 : (expressao.length > 18 ? 22 : 26);
 
-    // Largura adaptativa da pílula superior para nunca cortar texto
+    // Escala dinâmica do tamanho de letra consoante o comprimento do texto
+    let fontSize = 26;
+    if (expressao.length > 34) fontSize = 15;
+    else if (expressao.length > 26) fontSize = 17.5;
+    else if (expressao.length > 18) fontSize = 21;
+
+    // Largura adaptativa da pílula superior
     const badgeW = Math.min(340, Math.max(150, etiqueta.length * 8.2 + 34));
     const badgeX = (400 - badgeW) / 2;
 
@@ -90,7 +95,7 @@ function criarSvgCartaoCalculo(etiqueta, expressao, tema = "azul") {
             <rect x="16" y="14" width="368" height="104" rx="12" fill="${p.fundo}" stroke="${p.borda}" stroke-width="2.5"/>
             <rect x="${badgeX.toFixed(1)}" y="22" width="${badgeW.toFixed(1)}" height="24" rx="12" fill="${p.badge}"/>
             <text x="200" y="38" font-family="Roboto, sans-serif" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">${etiqueta}</text>
-            <text x="200" y="88" font-family="Roboto, sans-serif" font-size="${fontSize}" font-weight="900" fill="${p.texto}" text-anchor="middle">${expressao}</text>
+            <text x="200" y="87" font-family="Roboto, sans-serif" font-size="${fontSize}" font-weight="900" fill="${p.texto}" text-anchor="middle">${expressao}</text>
         </svg>
     `);
 }
@@ -232,19 +237,31 @@ function criarSvgRelogio(horas, minutos) {
     `);
 }
 
-// 8. Copo Medidor Graduado com Escala Lateral Limpa
+// 8. Copo Medidor Graduado com Pílula Adaptativa e Líquido Alinhado às Paredes
 function criarSvgCopoMedidor(litrosTexto, nivelPercent) {
-    const alturaAgua = Math.round(84 * (nivelPercent / 100));
-    const yAgua = 122 - alturaAgua;
+    const alturaAgua = Math.round(88 * (nivelPercent / 100));
+    const yAgua = 120 - alturaAgua;
+
+    // Largura dinâmica da caixa de texto inferior para nunca haver cortes
+    const pillW = Math.min(280, Math.max(110, litrosTexto.length * 8.2 + 28));
+    const pillX = (320 - pillW) / 2;
+
     return svgDataUri(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 166" width="320" height="166">
+            <defs>
+                <clipPath id="clipCopo">
+                    <polygon points="112,32 208,32 202,120 118,120"/>
+                </clipPath>
+            </defs>
             <rect x="4" y="4" width="312" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
-            <rect x="116" y="${yAgua}" width="88" height="${alturaAgua}" fill="#34D399" opacity="0.78"/>
+            <g clip-path="url(#clipCopo)">
+                <rect x="108" y="${yAgua}" width="104" height="${alturaAgua + 4}" fill="#34D399" opacity="0.8"/>
+            </g>
             <path d="M110 30 L116 122 H204 L210 30" fill="none" stroke="#064E3B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
             <line x1="115" y1="52" x2="132" y2="52" stroke="#064E3B" stroke-width="2"/>
-            <line x1="115" y1="75" x2="138" y2="75" stroke="#064E3B" stroke-width="2.2"/>
-            <line x1="115" y1="98" x2="132" y2="98" stroke="#064E3B" stroke-width="2"/>
-            <rect x="112" y="131" width="96" height="23" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+            <line x1="116" y1="75" x2="138" y2="75" stroke="#064E3B" stroke-width="2.2"/>
+            <line x1="117" y1="98" x2="132" y2="98" stroke="#064E3B" stroke-width="2"/>
+            <rect x="${pillX.toFixed(1)}" y="131" width="${pillW.toFixed(1)}" height="24" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
             <text x="160" y="147" font-family="Roboto, sans-serif" font-size="13" font-weight="900" fill="#064E3B" text-anchor="middle">${litrosTexto}</text>
         </svg>
     `);
@@ -344,7 +361,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 101,
             tipo: "opcoes-texto",
-            pergunta: "Que número está representado neste <span class=\"destaque-badge\">ábaco de seis ordens</span>?",
+            pergunta: "Que número está representado neste <span class=\"destaque-badge\">ábaco</span> de seis ordens?",
             imagemPergunta: criarSvgAbaco(4, 2, 0, 5, 1, 3),
             opcoes: ["420 513", "425 130", "402 513", "315 024"],
             correta: "420 513",
@@ -362,7 +379,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 103,
             tipo: "opcoes-texto",
-            pergunta: "No número <span class=\"destaque-fundo\">836 491</span>, qual é o <span class=\"destaque-badge\">valor posicional</span> do algarismo <span class=\"destaque-amarelo\">3</span>?",
+            pergunta: "No número <span class=\"destaque-badge\">836 491</span>, qual é o <span class=\"destaque-fundo-azul\">valor posicional</span> do algarismo <span class=\"destaque-amarelo\">3</span>?",
             imagemPergunta: criarSvgCartaoCalculo("VALOR POSICIONAL", "8  [ 3 ]  6   4  9  1", "azul"),
             opcoes: ["30 000", "3 000", "300 000", "300"],
             correta: "30 000",
@@ -371,7 +388,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 104,
             tipo: "opcoes-texto",
-            pergunta: "Quantas <span class=\"destaque-badge\">centenas de milhar</span> tem o número representado no <span class=\"destaque-fundo-azul\">ábaco</span>?",
+            pergunta: "Quantas <span class=\"destaque-fundo-azul\">centenas de milhar</span> tem o número representado no ábaco?",
             imagemPergunta: criarSvgAbaco(7, 4, 2, 5, 1, 0),
             opcoes: ["7", "74", "4", "742"],
             correta: "7",
@@ -380,7 +397,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 105,
             tipo: "lacuna",
-            pergunta: "A <span class=\"destaque-badge\">decomposição</span> apresentada corresponde ao número ________.",
+            pergunta: "A <span class=\"destaque-fundo-azul\">decomposição</span> apresentada corresponde ao número ________.",
             imagemPergunta: criarSvgCartaoCalculo("DECOMPOSIÇÃO", "600 000 + 40 000 + 500 + 9", "azul"),
             opcoes: ["640 509", "645 009", "604 509", "640 590"],
             correta: "640 509",
@@ -389,7 +406,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 106,
             tipo: "opcoes-texto",
-            pergunta: "Qual é o <span class=\"destaque-badge\">arredondamento</span> de <span class=\"destaque-fundo\">38 740</span> à <span class=\"destaque-amarelo\">unidade de milhar</span> mais próxima?",
+            pergunta: "Qual é o <span class=\"destaque-fundo\">arredondamento</span> de <span class=\"destaque-badge\">38 740</span> à <span class=\"destaque-amarelo\">unidade de milhar</span> mais próxima?",
             imagemPergunta: criarSvgRetaDecimal("38 000", "39 000", 10, 7, "#2563EB"),
             opcoes: ["39 000", "38 000", "40 000", "38 700"],
             correta: "39 000",
@@ -398,7 +415,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 107,
             tipo: "opcoes-texto",
-            pergunta: "Arredonda o número <span class=\"destaque-fundo\">542 380</span> à <span class=\"destaque-amarelo\">dezena de milhar</span> mais próxima.",
+            pergunta: "Arredonda o número <span class=\"destaque-badge\">542 380</span> à <span class=\"destaque-amarelo\">dezena de milhar</span> mais próxima.",
             opcoes: ["540 000", "550 000", "500 000", "542 000"],
             correta: "540 000",
             dica: "O algarismo das unidades de milhar é 2 (menor que 5), por isso mantém-se o 4 nas dezenas de milhar."
@@ -406,7 +423,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 108,
             tipo: "input",
-            pergunta: "Qual é o número <span class=\"destaque-amarelo\">imediatamente anterior</span> a <span class=\"destaque-fundo\">1 000 000</span>?",
+            pergunta: "Qual é o número <span class=\"destaque-amarelo\">imediatamente anterior</span> a <span class=\"destaque-badge\">1 000 000</span>?",
             imagemPergunta: criarSvgCartaoCalculo("ANTECESSOR", "1 000 000 − 1 = ?", "azul"),
             correta: ["999999", "999 999"],
             placeholder: "0",
@@ -415,7 +432,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 109,
             tipo: "opcoes-texto",
-            pergunta: "Qual dos seguintes números é <span class=\"destaque-badge\">múltiplo de 6</span>?",
+            pergunta: "Qual dos seguintes números é <span class=\"destaque-fundo-azul\">múltiplo de 6</span>?",
             opcoes: ["42", "32", "28", "52"],
             correta: "42",
             dica: "Procura na tabuada do 6: 6 × 7 = ?"
@@ -423,7 +440,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 110,
             tipo: "opcoes-texto",
-            pergunta: "Qual destes números é simultaneamente <span class=\"destaque-badge\">múltiplo de 2</span> e <span class=\"destaque-badge\">múltiplo de 5</span>?",
+            pergunta: "Qual destes números é simultaneamente <span class=\"destaque-fundo-azul\">múltiplo de 2</span> e <span class=\"destaque-fundo\">múltiplo de 5</span>?",
             opcoes: ["70", "45", "38", "25"],
             correta: "70",
             dica: "Os múltiplos de 2 e de 5 terminam sempre no algarismo 0."
@@ -431,7 +448,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 111,
             tipo: "opcoes-texto",
-            pergunta: "Quais são <span class=\"destaque-amarelo\">todos os divisores</span> do número <span class=\"destaque-fundo\">12</span>?",
+            pergunta: "Quais são <span class=\"destaque-amarelo\">todos os divisores</span> do número <span class=\"destaque-badge\">12</span>?",
             opcoes: [
                 "1, 2, 3, 4, 6 e 12",
                 "1, 2, 4, 6 e 12",
@@ -444,7 +461,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 112,
             tipo: "dupla-opcao",
-            pergunta: "A <span class=\"destaque-fundo-azul\">Rita</span> afirma que o número <span class=\"destaque-fundo\">15</span> é <span class=\"destaque-badge\">divisor de 45</span>. Ela tem razão?",
+            pergunta: "A Rita afirma que o número <span class=\"destaque-badge\">15</span> é <span class=\"destaque-fundo-azul\">divisor de 45</span>.\n Ela tem razão?",
             opcoes: ["Tem razão", "Não tem razão"],
             correta: "Tem razão",
             dica: "Calcula 15 × 3 para ver se dá exatamente 45."
@@ -479,7 +496,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 116,
             tipo: "input",
-            pergunta: "Numa <span class=\"destaque-badge\">divisão inteira</span>, o divisor é <span class=\"destaque-fundo\">8</span>, o quociente é <span class=\"destaque-fundo\">15</span> e o resto é <span class=\"destaque-fundo\">3</span>. Qual é o <span class=\"destaque-amarelo\">dividendo</span>?",
+            pergunta: "Numa <span class=\"destaque-badge\">divisão inteira</span>, o divisor é <span class=\"destaque-fundo\">8</span>, o quociente é <span class=\"destaque-fundo\">15</span> e o resto é <span class=\"destaque-fundo\">3</span>.\n Qual é o <span class=\"destaque-amarelo\">dividendo</span>?",
             imagemPergunta: criarSvgCartaoCalculo("PROVA REAL DA DIVISÃO", "Divisor: 8  |  Quociente: 15  |  Resto: 3", "azul"),
             correta: "123",
             placeholder: "0",
@@ -530,7 +547,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 122,
             tipo: "opcoes-texto",
-            pergunta: "Como se escreve o ano <span class=\"destaque-fundo\">2026</span> em <span class=\"destaque-badge\">numeração romana</span>?",
+            pergunta: "Como se escreve o ano <span class=\"destaque-badge\">2026</span> em <span class=\"destaque-fundo-azul\">numeração romana</span>?",
             opcoes: ["MMXXVI", "MMXXIV", "MCMXXVI", "MMXXXVI"],
             correta: "MMXXVI",
             dica: "MM = 2000, XX = 20 e VI = 6."
@@ -554,7 +571,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 125,
             tipo: "dupla-opcao",
-            pergunta: "A soma de <span class=\"destaque-badge\">dois números ímpares</span> dá sempre um <span class=\"destaque-badge\">número par</span>. Esta afirmação é verdadeira ou falsa?",
+            pergunta: "A soma de <span class=\"destaque-amarelo\">dois números ímpares</span> dá sempre um <span class=\"destaque-amarelo\">número par</span>.\n Esta afirmação é verdadeira ou falsa?",
             opcoes: ["Verdadeira", "Falsa"],
             correta: "Verdadeira",
             dica: "Experimenta somar dois números ímpares quaisquer, como 3 + 5 ou 7 + 9."
@@ -578,7 +595,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 128,
             tipo: "input",
-            pergunta: "Um camião transporta <span class=\"destaque-fundo\">24 paletes</span> com <span class=\"destaque-fundo\">50 garrafas</span> de água cada. Quantas <span class=\"destaque-fundo-azul\">garrafas</span> transporta ao todo?",
+            pergunta: "Um camião transporta <span class=\"destaque-fundo\">24 paletes</span> com <span class=\"destaque-fundo\">50 garrafas</span> de água cada.\n Quantas <span class=\"destaque-fundo-azul\">garrafas</span> transporta ao todo?",
             correta: "1200",
             placeholder: "0",
             dica: "Multiplica 24 por 100 e divide o resultado por 2."
@@ -595,10 +612,93 @@ const BANCO_QUESTOES_AE = {
         {
             id: 130,
             tipo: "opcoes-texto",
-            pergunta: "Qual destes números tem exatamente <span class=\"destaque-fundo\">840</span> <span class=\"destaque-badge\">centenas</span>?",
+            pergunta: "Qual destes números tem exatamente <span class=\"destaque-fundo\">840 centenas</span>?",
             opcoes: ["84 000", "8 400", "840 000", "840"],
             correta: "84 000",
             dica: "Uma centena vale 100. Multiplica 840 por 100."
+        },
+		,{
+            id: 131,
+            tipo: "opcoes-texto",
+            pergunta: "Qual é o número representado no <span class=\"destaque-fundo-azul\">ábaco</span> seguinte?",
+            imagemPergunta: criarSvgAbaco(8, 0, 5, 3, 4, 2),
+            opcoes: ["805 342", "850 342", "805 432", "853 420"],
+            correta: "805 342",
+            dica: "A haste das dezenas de milhar (DM) está vazia, por isso vale 0."
+        },
+        {
+            id: 132,
+            tipo: "input",
+            pergunta: "Calcula mentalmente o <span class=\"destaque-fundo\">produto</span> apresentado no cartão:",
+            imagemPergunta: criarSvgCartaoCalculo("MULTIPLICAÇÃO POR 1 000", "74 × 1 000 = ?", "azul"),
+            correta: ["74000", "74 000"],
+            placeholder: "0",
+            dica: "Acrescenta três zeros à direita do número 74."
+        },
+        {
+            id: 133,
+            tipo: "opcoes-texto",
+            pergunta: "Qual destes números é <span class=\"destaque-fundo\">múltiplo de 9</span>?",
+            opcoes: ["63", "56", "48", "74"],
+            correta: "63",
+            dica: "A soma dos algarismos de um múltiplo de 9 dá sempre 9 (6 + 3 = 9)."
+        },
+        {
+            id: 134,
+            tipo: "opcoes-texto",
+            pergunta: "Qual é o <span class=\"destaque-amarelo\">maior divisor comum</span> entre <span class=\"destaque-fundo\">12</span> e <span class=\"destaque-fundo\">18</span>?",
+            opcoes: ["6", "3", "2", "9"],
+            correta: "6",
+            dica: "Divisores de 12: 1, 2, 3, 4, 6, 12. Divisores de 18: 1, 2, 3, 6, 9, 18."
+        },
+        {
+            id: 135,
+            tipo: "input",
+            pergunta: "Num teatro há <span class=\"destaque-fundo\">28 filas</span> com <span class=\"destaque-fundo\">20 lugares</span> cada. Qual é a <span class=\"destaque-fundo-azul\">lotação total</span> do teatro?",
+            correta: "560",
+            placeholder: "0",
+            dica: "Calcula o dobro de 28 (56) e acrescenta um zero."
+        },
+        {
+            id: 136,
+            tipo: "opcoes-texto",
+            pergunta: "Qual é o <span class=\"destaque-fundo-azul\">arredondamento</span> de <span class=\"destaque-badge\">749 200</span> à <span class=\"destaque-amarelo\">centena de milhar</span> mais próxima?",
+            opcoes: ["700 000", "800 000", "750 000", "740 000"],
+            correta: "700 000",
+            dica: "Como o algarismo das dezenas de milhar é 4 (menor que 5), arredonda para 700 000."
+        },
+        {
+            id: 137,
+            tipo: "lacuna",
+            pergunta: "O número romano <span class=\"destaque-fundo\">DCCCXX</span> corresponde a ________.",
+            imagemPergunta: criarSvgCartaoCalculo("NUMERAÇÃO ROMANA", "D C C C X X", "azul"),
+            opcoes: ["820", "320", "720", "620"],
+            correta: "820",
+            dica: "D = 500, CCC = 300 e XX = 20."
+        },
+        {
+            id: 138,
+            tipo: "opcoes-texto",
+            pergunta: "Numa subtração, o aditivo é <span class=\"destaque-fundo\">900</span> e a diferença é <span class=\"destaque-fundo\">345</span>.\n Qual é o <span class=\"destaque-amarelo\">subtrativo</span>?",
+            opcoes: ["555", "655", "545", "645"],
+            correta: "555",
+            dica: "Calcula 900 − 345."
+        },
+        {
+            id: 139,
+            tipo: "dupla-opcao",
+            pergunta: "O produto de qualquer número inteiro por <span class=\"destaque-fundo\">zero</span> é sempre igual a <span class=\"destaque-fundo-azul\">zero</span>.\n Verdadeiro ou falso?",
+            opcoes: ["Verdadeira", "Falsa"],
+            correta: "Verdadeira",
+            dica: "O zero é o elemento absorvente da multiplicação."
+        },
+        {
+            id: 140,
+            tipo: "input",
+            pergunta: "Quantas <span class=\"destaque-amarelo\">dezenas</span> existem ao todo no número <span class=\"destaque-badge\">4 520</span>?",
+            correta: "452",
+            placeholder: "0",
+            dica: "Divide 4 520 por 10."
         }
     ],
 
@@ -609,7 +709,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 201,
             tipo: "opcoes-texto",
-            pergunta: "Que <span class=\"destaque-badge\">fração</span> da barra está <span class=\"destaque-amarelo\">pintada</span> a roxo?",
+            pergunta: "Que <span class=\"destaque-fundo\">fração</span> da barra está <span class=\"destaque-amarelo\">pintada</span> a roxo?",
             imagemPergunta: criarSvgBarraFracao(8, 3),
             opcoes: ["3/8", "5/8", "3/5", "8/3"],
             correta: "3/8",
@@ -618,7 +718,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 202,
             tipo: "opcoes-texto",
-            pergunta: "Observa o círculo dividido em <span class=\"destaque-fundo\">8 fatias</span>. Que fração está pintada?",
+            pergunta: "Observa o círculo dividido em <span class=\"destaque-fundo\">8 fatias</span>.\n Que fração está pintada?",
             imagemPergunta: criarSvgCirculoFracao(8, 4),
             opcoes: ["4/8 (ou 1/2)", "3/8", "4/4", "2/8"],
             correta: "4/8 (ou 1/2)",
@@ -644,7 +744,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 205,
             tipo: "opcoes-texto",
-            pergunta: "A <span class=\"destaque-fundo-azul\">Sofia</span> comeu <span class=\"destaque-fundo\">3/10</span> de um bolo e o irmão comeu <span class=\"destaque-fundo\">4/10</span>. Que fração comeram os dois juntos?",
+            pergunta: "A Sofia comeu <span class=\"destaque-badge\">3/10</span> de um bolo e o irmão comeu <span class=\"destaque-badge\">4/10</span>.\n Que fração comeram os dois juntos?",
             imagemPergunta: criarSvgBarraFracao(10, 7),
             opcoes: ["7/10", "7/20", "1/10", "12/10"],
             correta: "7/10",
@@ -653,7 +753,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 206,
             tipo: "opcoes-texto",
-            pergunta: "Numa turma de <span class=\"destaque-fundo\">24 alunos</span>, <span class=\"destaque-fundo\">3/4</span> praticam natação. Quantos <span class=\"destaque-fundo-azul\">alunos</span> praticam natação?",
+            pergunta: "Numa turma de <span class=\"destaque-fundo\">24 alunos</span>, <span class=\"destaque-fundo\">3/4</span> praticam natação.\n Quantos alunos praticam natação?",
             imagemPergunta: criarSvgCirculoFracao(4, 3),
             opcoes: ["18", "16", "12", "6"],
             correta: "18",
@@ -662,7 +762,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 207,
             tipo: "opcoes-texto",
-            pergunta: "Que <span class=\"destaque-badge\">número decimal</span> está assinalado pelo marcador na <span class=\"destaque-fundo-azul\">reta numérica</span>?",
+            pergunta: "Que <span class=\"destaque-fundo-azul\">número decimal</span> está assinalado pelo marcador na reta numérica?",
             imagemPergunta: criarSvgRetaDecimal("0", "1", 10, 7),
             opcoes: ["0,7", "0,07", "7,0", "0,6"],
             correta: "0,7",
@@ -671,7 +771,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 208,
             tipo: "opcoes-texto",
-            pergunta: "Que <span class=\"destaque-badge\">número decimal</span> corresponde à parte pintada nesta <span class=\"destaque-fundo-azul\">grelha de 100</span>?",
+            pergunta: "Que <span class=\"destaque-fundo-azul\">número decimal</span> corresponde à parte pintada nesta grelha de 100?",
             imagemPergunta: criarSvgGrelha100(35),
             opcoes: ["0,35", "3,5", "0,035", "35,1"],
             correta: "0,35",
@@ -680,7 +780,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 209,
             tipo: "lacuna",
-            pergunta: "A <span class=\"destaque-badge\">fração decimal</span> <span class=\"destaque-fundo\">9/10</span> corresponde ao número ________.",
+            pergunta: "A fração decimal <span class=\"destaque-badge\">9/10</span> corresponde ao número ________.",
             opcoes: ["0,9", "0,09", "9,1", "1,9"],
             correta: "0,9",
             dica: "Nove décimas escrevem-se com um algarismo depois da vírgula."
@@ -688,7 +788,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 210,
             tipo: "opcoes-texto",
-            pergunta: "Qual é o <span class=\"destaque-amarelo\">maior</span> destes <span class=\"destaque-badge\">números decimais</span>?",
+            pergunta: "Qual é o <span class=\"destaque-amarelo\">maior</span> destes números decimais?",
             opcoes: ["4,6", "4,58", "4,09", "4,49"],
             correta: "4,6",
             dica: "Compara primeiro o algarismo das décimas: 4,6 é o mesmo que 4,60."
@@ -696,7 +796,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 211,
             tipo: "opcoes-texto",
-            pergunta: "Qual é a <span class=\"destaque-badge\">soma</span> dos dois números decimais apresentados?",
+            pergunta: "Qual é a <span class=\"destaque-fundo\">soma</span> dos dois números decimais apresentados?",
             imagemPergunta: criarSvgCartaoCalculo("ADIÇÃO DE DECIMAIS", "2,4 + 1,35 = ?", "roxo"),
             opcoes: ["3,75", "3,39", "1,59", "3,85"],
             correta: "3,75",
@@ -705,7 +805,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 212,
             tipo: "input",
-            pergunta: "Calcula a <span class=\"destaque-badge\">diferença</span> apresentada no cartão:",
+            pergunta: "Calcula a <span class=\"destaque-fundo\">diferença</span> apresentada no cartão:",
             imagemPergunta: criarSvgCartaoCalculo("SUBTRAÇÃO DE DECIMAIS", "5 − 1,8 = ?", "roxo"),
             correta: ["3,2", "3.2"],
             placeholder: "0,0",
@@ -714,7 +814,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 213,
             tipo: "dupla-opcao",
-            pergunta: "O <span class=\"destaque-fundo-azul\">Tiago</span> diz que <span class=\"destaque-fundo\">0,5</span> é igual a <span class=\"destaque-fundo\">1/2</span>. Esta igualdade está correta?",
+            pergunta: "O Tiago diz que <span class=\"destaque-fundo\">0,5</span> é igual a <span class=\"destaque-fundo\">1/2</span>.\n Esta igualdade está correta?",
             opcoes: ["Correta", "Incorreta"],
             correta: "Correta",
             dica: "0,5 são 5 décimas (5/10), que é exatamente metade de uma unidade."
@@ -722,7 +822,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 214,
             tipo: "opcoes-texto",
-            pergunta: "Quantas <span class=\"destaque-badge\">centésimas</span> formam <span class=\"destaque-fundo\">1 unidade inteira</span>?",
+            pergunta: "Quantas <span class=\"destaque-fundo-azul\">centésimas</span> formam <span class=\"destaque-fundo\">1 unidade inteira</span>?",
             imagemPergunta: criarSvgGrelha100(100, "#8B5CF6"),
             opcoes: ["100", "10", "1 000", "1"],
             correta: "100",
@@ -756,7 +856,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 218,
             tipo: "opcoes-texto",
-            pergunta: "A barra tem <span class=\"destaque-fundo\">6 partes iguais</span>. Que fração <span class=\"destaque-amarelo\">falta pintar</span> para completar a unidade?",
+            pergunta: "A barra tem <span class=\"destaque-fundo\">6 partes iguais</span>.\n Que fração <span class=\"destaque-amarelo\">falta pintar</span> para completar a unidade?",
             imagemPergunta: criarSvgBarraFracao(6, 4, "#A78BFA", "#7C3AED"),
             opcoes: ["2/6", "4/6", "2/4", "6/2"],
             correta: "2/6",
@@ -790,7 +890,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 222,
             tipo: "opcoes-texto",
-            pergunta: "A <span class=\"destaque-badge\">fração imprópria</span> <span class=\"destaque-fundo\">9/4</span> é igual a que <span class=\"destaque-fundo-azul\">numeral misto</span>?",
+            pergunta: "A <span class=\"destaque-amarelo\">fração imprópria</span> <span class=\"destaque-fundo\">9/4</span> é igual a que <span class=\"destaque-fundo-azul\">numeral misto</span>?",
             opcoes: ["2 e 1/4", "1 e 5/4", "2 e 3/4", "3 e 1/4"],
             correta: "2 e 1/4",
             dica: "4/4 + 4/4 = 8/4 (2 unidades inteiras) e ainda sobra 1/4."
@@ -807,7 +907,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 224,
             tipo: "opcoes-texto",
-            pergunta: "Observa o círculo dividido em <span class=\"destaque-fundo\">8 fatias</span>. Que fração está pintada?",
+            pergunta: "Observa o círculo dividido em <span class=\"destaque-fundo\">8 fatias</span>.\n Que fração está pintada?",
             imagemPergunta: criarSvgCirculoFracao(8, 5),
             opcoes: ["5/8", "2/8", "3/7", "7/8"],
             correta: "5/8",
@@ -816,7 +916,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 225,
             tipo: "input",
-            pergunta: "Numa caixa há <span class=\"destaque-fundo\">30 bombons</span>. O <span class=\"destaque-fundo-azul\">Rui</span> comeu <span class=\"destaque-fundo\">1/3</span> dos bombons. Quantos bombons comeu?",
+            pergunta: "Numa caixa há <span class=\"destaque-fundo\">30 bombons</span>. O Rui comeu <span class=\"destaque-fundo-azul\">1/3</span> dos bombons.\n Quantos bombons comeu?",
             imagemPergunta: criarSvgCirculoFracao(3, 1),
             correta: "10",
             placeholder: "0",
@@ -825,7 +925,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 226,
             tipo: "dupla-opcao",
-            pergunta: "Os números <span class=\"destaque-fundo\">3,7</span> e <span class=\"destaque-fundo\">3,70</span> representam exatamente a mesma quantidade. Verdadeiro ou falso?",
+            pergunta: "Os números <span class=\"destaque-fundo\">3,7</span> e <span class=\"destaque-fundo\">3,70</span> representam exatamente a mesma quantidade.\n Verdadeiro ou falso?",
             opcoes: ["Verdadeiro", "Falso"],
             correta: "Verdadeiro",
             dica: "Acrescentar um zero à direita da parte decimal não altera o valor do número."
@@ -833,7 +933,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 227,
             tipo: "opcoes-texto",
-            pergunta: "Qual é o <span class=\"destaque-badge\">dobro</span> de <span class=\"destaque-fundo\">1,45</span>?",
+            pergunta: "Qual é o <span class=\"destaque-fundo\">dobro</span> de <span class=\"destaque-badge\">1,45</span>?",
             opcoes: ["2,9", "2,85", "2,95", "1,9"],
             correta: "2,9",
             dica: "Soma 1,45 + 1,45 = 2,90 (que é igual a 2,9)."
@@ -841,7 +941,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 228,
             tipo: "opcoes-texto",
-            pergunta: "Qual é o <span class=\"destaque-badge\">arredondamento</span> de <span class=\"destaque-fundo\">6,8</span> à <span class=\"destaque-amarelo\">unidade</span> mais próxima?",
+            pergunta: "Qual é o arredondamento de <span class=\"destaque-badge\">6,8</span> à <span class=\"destaque-amarelo\">unidade</span> mais próxima?",
             imagemPergunta: criarSvgRetaDecimal("6", "7", 10, 8, "#7C3AED"),
             opcoes: ["7", "6", "6,8", "8"],
             correta: "7",
@@ -858,11 +958,98 @@ const BANCO_QUESTOES_AE = {
         {
             id: 230,
             tipo: "opcoes-texto",
-            pergunta: "Qual destas frações é <span class=\"destaque-badge\">equivalente</span> a <span class=\"destaque-fundo\">2/3</span>?",
+            pergunta: "Qual destas frações é <span class=\"destaque-fundo-azul\">equivalente</span> a <span class=\"destaque-badge\">2/3</span>?",
             imagemPergunta: criarSvgCirculoFracao(6, 4),
             opcoes: ["6/9", "4/9", "3/6", "5/6"],
             correta: "6/9",
             dica: "Multiplica o numerador e o denominador de 2/3 pelo mesmo número (× 3)."
+        },
+		,{
+            id: 231,
+            tipo: "opcoes-texto",
+            pergunta: "Observa o círculo dividido em <span class=\"destaque-fundo\">6 fatias</span>.\n Que <span class=\"destaque-badge\">fração irredutível</span> está pintada?",
+            imagemPergunta: criarSvgCirculoFracao(6, 2),
+            opcoes: ["1/3", "2/3", "1/6", "2/4"],
+            correta: "1/3",
+            dica: "2/6 simplifica-se dividindo numerador e denominador por 2."
+        },
+        {
+            id: 232,
+            tipo: "opcoes-texto",
+            pergunta: "Que <span class=\"destaque-badge\">número decimal</span> está assinalado pelo marcador na reta numérica?",
+            imagemPergunta: criarSvgRetaDecimal("4", "5", 10, 9),
+            opcoes: ["4,9", "4,09", "5,9", "4,8"],
+            correta: "4,9",
+            dica: "Está apenas 1 décima antes do 5."
+        },
+        {
+            id: 233,
+            tipo: "input",
+            pergunta: "Observa a grelha de <span class=\"destaque-fundo\">100 quadrículas</span>.\n Escreve na forma de <span class=\"destaque-badge\">número decimal</span> a parte pintada.",
+            imagemPergunta: criarSvgGrelha100(8),
+            correta: ["0,08", "0.08"],
+            placeholder: "0,00",
+            dica: "São 8 centésimas (8/100 = 0,08)."
+        },
+        {
+            id: 234,
+            tipo: "opcoes-texto",
+            pergunta: "Qual é o resultado da <span class=\"destaque-badge\">multiplicação</span> apresentada no cartão?",
+            imagemPergunta: criarSvgCartaoCalculo("DECIMAIS × 100", "3,45 × 100 = ?", "roxo"),
+            opcoes: ["345", "34,5", "0,345", "3 450"],
+            correta: "345",
+            dica: "Desloca a vírgula duas casas para a direita."
+        },
+        {
+            id: 235,
+            tipo: "opcoes-texto",
+            pergunta: "A Beatriz gastou <span class=\"destaque-fundo\">2,75 €</span> num caderno e <span class=\"destaque-fundo\">1,25 €</span> numa caneta.\n Quanto pagou no total?",
+            opcoes: ["4 €", "3,90 €", "4,10 €", "3,85 €"],
+            correta: "4 €",
+            dica: "0,75 € + 0,25 € = 1,00 €. Soma com 2 € + 1 €."
+        },
+        {
+            id: 236,
+            tipo: "opcoes-texto",
+            pergunta: "Qual destas <span class=\"destaque-fundo-azul\">frações</span> representa <span class=\"destaque-fundo\">75%</span> da grelha de 100 quadrículas?",
+            imagemPergunta: criarSvgGrelha100(75),
+            opcoes: ["3/4", "2/4", "1/4", "3/5"],
+            correta: "3/4",
+            dica: "75/100 equivale a três quartos (3/4)."
+        },
+        {
+            id: 237,
+            tipo: "input",
+            pergunta: "Calcula <span class=\"destaque-fundo\">3/5</span> de <span class=\"destaque-fundo\">50 euros</span>.",
+            imagemPergunta: criarSvgBarraFracao(5, 3),
+            correta: "30",
+            unidade: "€",
+            placeholder: "0",
+            dica: "1/5 de 50 € são 10 €. Multiplica 10 € por 3."
+        },
+        {
+            id: 238,
+            tipo: "lacuna",
+            pergunta: "O número decimal <span class=\"destaque-fundo\">0,2</span> lê-se duas ________.",
+            opcoes: ["décimas", "centésimas", "milésimas", "unidades"],
+            correta: "décimas",
+            dica: "O primeiro algarismo a seguir à vírgula ocupa a ordem das décimas."
+        },
+        {
+            id: 239,
+            tipo: "dupla-opcao",
+            pergunta: "A fração <span class=\"destaque-fundo\">8/8</span> representa exatamente <span class=\"destaque-badge\">1 unidade inteira</span>.\n Verdadeiro ou falso?",
+            opcoes: ["Verdadeiro", "Falso"],
+            correta: "Verdadeiro",
+            dica: "Quando o numerador é igual ao denominador (diferente de zero), a fração vale 1."
+        },
+        {
+            id: 240,
+            tipo: "opcoes-texto",
+            pergunta: "Qual é a <span class=\"destaque-fundo\">metade</span> de <span class=\"destaque-badge\">6,8</span>?",
+            opcoes: ["3,4", "3,2", "3,8", "2,4"],
+            correta: "3,4",
+            dica: "Divide 6 por 2 (dá 3) e 8 décimas por 2 (dá 4 décimas)."
         }
     ],
 	
@@ -874,7 +1061,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 301,
             tipo: "input",
-            pergunta: "Calcula o <span class=\"destaque-badge\">perímetro</span> deste <span class=\"destaque-fundo-azul\">quadrado</span> cujo lado mede <span class=\"destaque-fundo\">9 cm</span>.",
+            pergunta: "Calcula o <span class=\"destaque-fundo\">perímetro</span> deste <span class=\"destaque-fundo-azul\">quadrado</span> cujo lado mede <span class=\"destaque-badge\">9 cm</span>.",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" width="320" height="176">
                     <rect x="4" y="4" width="312" height="168" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -897,7 +1084,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 302,
             tipo: "input",
-            pergunta: "Calcula a <span class=\"destaque-badge\">área</span> deste <span class=\"destaque-fundo-azul\">retângulo</span> com <span class=\"destaque-fundo\">8 m</span> de comprimento e <span class=\"destaque-fundo\">5 m</span> de largura.",
+            pergunta: "Calcula a <span class=\"destaque-fundo\">área</span> deste <span class=\"destaque-fundo-azul\">retângulo</span> com <span class=\"destaque-badge\">8 m</span> de comprimento e <span class=\"destaque-badge\">5 m</span> de largura.",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" width="340" height="176">
                     <rect x="4" y="4" width="332" height="168" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -916,7 +1103,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 303,
             tipo: "opcoes-texto",
-            pergunta: "Qual é o <span class=\"destaque-badge\">perímetro</span> deste retângulo com <span class=\"destaque-fundo\">12 cm</span> de comprimento e <span class=\"destaque-fundo\">4 cm</span> de largura?",
+            pergunta: "Qual é o <span class=\"destaque-fundo\">perímetro</span> deste retângulo com <span class=\"destaque-badge\">12 cm</span> de comprimento e <span class=\"destaque-badge\">4 cm</span> de largura?",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 166" width="340" height="166">
                     <rect x="4" y="4" width="332" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -934,7 +1121,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 304,
             tipo: "opcoes-texto",
-            pergunta: "Um <span class=\"destaque-fundo-azul\">quadrado</span> tem <span class=\"destaque-fundo\">25 cm²</span> de <span class=\"destaque-badge\">área</span>. Quanto mede cada um dos seus lados?",
+            pergunta: "Um <span class=\"destaque-fundo-azul\">quadrado</span> tem <span class=\"destaque-badge\">25 cm²</span> de <span class=\"destaque-fundo\">área</span>.\n Quanto mede cada um dos seus lados?",
             opcoes: ["5 cm", "6,25 cm", "10 cm", "25 cm"],
             correta: "5 cm",
             dica: "Procura um número que multiplicado por si próprio dê 25 (? × ? = 25)."
@@ -942,7 +1129,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 305,
             tipo: "opcoes-texto",
-            pergunta: "Quantos <span class=\"destaque-badge\">metros</span> equivalem a <span class=\"destaque-fundo\">3,5 km</span>?",
+            pergunta: "Quantos <span class=\"destaque-amarelo\">metros</span> equivalem a <span class=\"destaque-badge\">3,5 km</span>?",
             imagemPergunta: criarSvgCartaoCalculo("UNIDADES DE COMPRIMENTO", "3,5 km  →  ? m", "verde"),
             opcoes: ["3 500 m", "350 m", "35 000 m", "35 m"],
             correta: "3 500 m",
@@ -951,7 +1138,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 306,
             tipo: "input",
-            pergunta: "Converte <span class=\"destaque-fundo\">450 centímetros</span> em <span class=\"destaque-badge\">metros</span> (usa vírgula).",
+            pergunta: "Converte <span class=\"destaque-badge\">450 centímetros</span> em <span class=\"destaque-amarelo\">metros</span> (usa vírgula).",
             correta: ["4,5", "4.5"],
             unidade: "m",
             placeholder: "0,0",
@@ -960,7 +1147,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 307,
             tipo: "opcoes-texto",
-            pergunta: "Quantos <span class=\"destaque-badge\">gramas</span> tem <span class=\"destaque-fundo\">2,5 kg</span> de farinha?",
+            pergunta: "Quantos <span class=\"destaque-fundo\">gramas</span> tem <span class=\"destaque-badge\">2,5 kg</span> de farinha?",
             imagemPergunta: criarSvgCartaoCalculo("UNIDADES DE MASSA", "2,5 kg  →  ? g", "verde"),
             opcoes: ["2 500 g", "250 g", "25 000 g", "205 g"],
             correta: "2 500 g",
@@ -969,7 +1156,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 308,
             tipo: "opcoes-texto",
-            pergunta: "Observa o <span class=\"destaque-fundo-azul\">jarro medidor</span> com <span class=\"destaque-fundo\">1,5 litros</span> de sumo. A quantos <span class=\"destaque-badge\">mililitros</span> corresponde?",
+            pergunta: "Observa o jarro medidor com <span class=\"destaque-badge\">1,5 litros</span> de sumo.\n A quantos <span class=\"destaque-fundo-azul\">mililitros</span> corresponde?",
             imagemPergunta: criarSvgCopoMedidor("1,5 litros (1,5 l)", 75),
             opcoes: ["1 500 ml", "150 ml", "15 ml", "15 000 ml"],
             correta: "1 500 ml",
@@ -978,7 +1165,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 309,
             tipo: "opcoes-texto",
-            pergunta: "Um filme começou às <span class=\"destaque-fundo\">16:45</span> e terminou às <span class=\"destaque-fundo\">18:15</span>. Quanto tempo <span class=\"destaque-amarelo\">durou</span> o filme?",
+            pergunta: "Um filme começou às <span class=\"destaque-badge\">16:45</span> e terminou às <span class=\"destaque-badge\">18:15</span>.\n Quanto tempo durou o filme?",
             imagemPergunta: criarSvgRelogio(4, 45),
             opcoes: ["1 hora e 30 minutos", "2 horas e 30 minutos", "1 hora e 15 minutos", "1 hora e 45 minutos"],
             correta: "1 hora e 30 minutos",
@@ -987,7 +1174,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 310,
             tipo: "input",
-            pergunta: "Quantos <span class=\"destaque-badge\">minutos</span> são <span class=\"destaque-fundo\">2 horas e 20 minutos</span>?",
+            pergunta: "Quantos <span class=\"destaque-fundo-azul\">minutos</span> são <span class=\"destaque-fundo\">2 horas e 20 minutos</span>?",
             imagemPergunta: criarSvgRelogio(2, 20),
             correta: "140",
             unidade: "min",
@@ -997,7 +1184,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 311,
             tipo: "opcoes-texto",
-            pergunta: "Como se classifica um <span class=\"destaque-badge\">ângulo</span> que mede exatamente <span class=\"destaque-fundo\">90°</span>?",
+            pergunta: "Como se classifica um <span class=\"destaque-fundo\">ângulo</span> que mede exatamente <span class=\"destaque-badge\">90°</span>?",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 166" width="300" height="166">
                     <rect x="4" y="4" width="292" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -1081,7 +1268,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 316,
             tipo: "dupla-opcao",
-            pergunta: "Um <span class=\"destaque-fundo-azul\">cilindro</span> é um <span class=\"destaque-badge\">poliedro</span> (tem apenas superfícies planas). Esta afirmação é verdadeira ou falsa?",
+            pergunta: "Um <span class=\"destaque-fundo-azul\">cilindro</span> é um <span class=\"destaque-badge\">poliedro</span> (tem apenas superfícies planas).\n Esta afirmação é verdadeira ou falsa?",
             opcoes: ["Verdadeira", "Falsa"],
             correta: "Falsa",
             dica: "O cilindro tem uma superfície lateral curva, por isso é um não poliedro."
@@ -1106,7 +1293,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 318,
             tipo: "opcoes-texto",
-            pergunta: "Se o <span class=\"destaque-badge\">raio</span> de um círculo mede <span class=\"destaque-fundo\">6 cm</span>, quanto mede o seu <span class=\"destaque-amarelo\">diâmetro</span>?",
+            pergunta: "Se o <span class=\"destaque-fundo\">raio</span> de um círculo mede <span class=\"destaque-badge\">6 cm</span>, quanto mede o seu <span class=\"destaque-amarelo\">diâmetro</span>?",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 166" width="300" height="166">
                     <rect x="4" y="4" width="292" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -1123,7 +1310,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 319,
             tipo: "input",
-            pergunta: "Um terreno <span class=\"destaque-badge\">triangular equilátero</span> tem 3 lados iguais de <span class=\"destaque-fundo\">14 m</span> cada. Qual é o seu <span class=\"destaque-amarelo\">perímetro</span>?",
+            pergunta: "Um terreno <span class=\"destaque-badge\">triangular equilátero</span> tem 3 lados iguais de <span class=\"destaque-fundo\">14 m</span> cada.\n Qual é o seu <span class=\"destaque-amarelo\">perímetro</span>?",
             correta: "42",
             unidade: "m",
             placeholder: "0",
@@ -1140,7 +1327,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 321,
             tipo: "opcoes-texto",
-            pergunta: "A <span class=\"destaque-fundo-azul\">Maria</span> comprou <span class=\"destaque-fundo\">500 g</span> de queijo e <span class=\"destaque-fundo\">1,5 kg</span> de maçãs. Qual é a <span class=\"destaque-badge\">massa total</span>?",
+            pergunta: "A Maria comprou <span class=\"destaque-fundo\">500 g</span> de queijo e <span class=\"destaque-fundo\">1,5 kg</span> de maçãs. Qual é a <span class=\"destaque-amarelo\">massa total</span>?",
             opcoes: ["2 kg", "1,55 kg", "501,5 g", "2,5 kg"],
             correta: "2 kg",
             dica: "500 g é meio quilograma (0,5 kg). Soma 0,5 kg + 1,5 kg."
@@ -1164,7 +1351,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 324,
             tipo: "input",
-            pergunta: "Uma piscina retangular tem <span class=\"destaque-fundo\">10 m</span> de comprimento e <span class=\"destaque-fundo\">6 m</span> de largura. Qual é a sua <span class=\"destaque-badge\">área</span>?",
+            pergunta: "Uma piscina retangular tem <span class=\"destaque-badge\">10 m</span> de comprimento e <span class=\"destaque-badge\">6 m</span> de largura.\n Qual é a sua <span class=\"destaque-amarelo\">área</span>?",
             correta: "60",
             unidade: "m²",
             placeholder: "0",
@@ -1173,7 +1360,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 325,
             tipo: "opcoes-texto",
-            pergunta: "Qual destes <span class=\"destaque-badge\">sólidos geométricos</span> tem <span class=\"destaque-fundo\">2 bases circulares</span> e uma superfície lateral curva?",
+            pergunta: "Qual destes <span class=\"destaque-badge\">sólidos geométricos</span> tem 2 bases circulares e uma superfície lateral curva?",
             opcoes: ["Cilindro", "Cone", "Esfera", "Prisma triangular"],
             correta: "Cilindro",
             dica: "Pensa numa lata de conserva ou num rolo de papel."
@@ -1199,7 +1386,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 327,
             tipo: "opcoes-texto",
-            pergunta: "Um jarro contém <span class=\"destaque-fundo\">2 litros</span> de água. Quantos copos de <span class=\"destaque-fundo\">250 ml</span> se conseguem encher?",
+            pergunta: "Um jarro contém <span class=\"destaque-fundo\">2 litros</span> de água.\n Quantos copos de <span class=\"destaque-fundo\">250 ml</span> se conseguem encher?",
             imagemPergunta: criarSvgCopoMedidor("2,0 litros (2 000 ml)", 95),
             opcoes: ["8 copos", "4 copos", "6 copos", "10 copos"],
             correta: "8 copos",
@@ -1208,7 +1395,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 328,
             tipo: "dupla-opcao",
-            pergunta: "Todo o <span class=\"destaque-badge\">quadrado</span> é também um <span class=\"destaque-badge\">retângulo</span> especial (com os 4 lados iguais). Verdadeiro ou falso?",
+            pergunta: "Todo o <span class=\"destaque-badge\">quadrado</span> é também um <span class=\"destaque-badge\">retângulo</span> especial (com os 4 lados iguais).\n Verdadeiro ou falso?",
             opcoes: ["Verdadeiro", "Falso"],
             correta: "Verdadeiro",
             dica: "O quadrado tem os 4 ângulos retos e os lados opostos paralelos e iguais, tal como o retângulo."
@@ -1216,7 +1403,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 329,
             tipo: "input",
-            pergunta: "Se um retângulo tem <span class=\"destaque-fundo\">30 cm</span> de <span class=\"destaque-badge\">perímetro</span> e o comprimento mede <span class=\"destaque-fundo\">10 cm</span>, quanto mede a <span class=\"destaque-amarelo\">largura</span>?",
+            pergunta: "Se um retângulo tem <span class=\"destaque-badge\">30 cm</span> de <span class=\"destaque-fundo\">perímetro</span> e o comprimento mede <span class=\"destaque-badge\">10 cm</span>, quanto mede a <span class=\"destaque-amarelo\">largura</span>?",
             correta: "5",
             unidade: "cm",
             placeholder: "0",
@@ -1229,6 +1416,105 @@ const BANCO_QUESTOES_AE = {
             opcoes: ["Metro quadrado (m²)", "Metro cúbico (m³)", "Metro (m)", "Quilograma (kg)"],
             correta: "Metro quadrado (m²)",
             dica: "As superfícies medem-se em unidades quadradas."
+        },
+		,{
+            id: 331,
+            tipo: "opcoes-texto",
+            pergunta: "Que <span class=\"destaque-badge\">horas</span> marca este <span class=\"destaque-fundo-azul\">relógio analógico</span> (período da manhã)?",
+            imagemPergunta: criarSvgRelogio(9, 15),
+            opcoes: ["09:15", "03:45", "09:03", "08:15"],
+            correta: "09:15",
+            dica: "O ponteiro pequeno (horas) aponta para o 9 e o grande (minutos) aponta para o 3 (15 minutos)."
+        },
+        {
+            id: 332,
+            tipo: "opcoes-texto",
+            pergunta: "Como se classifica um <span class=\"destaque-fundo-azul\">ângulo</span> que mede <span class=\"destaque-badge\">130°</span> (<span class=\"destaque-amarelo\">maior que 90° e menor que 180°</span>)?",
+            imagemPergunta: svgDataUri(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 166" width="300" height="166">
+                    <rect x="4" y="4" width="292" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <path d="M 176 124 A 32 32 0 0 0 120 104" fill="none" stroke="#047857" stroke-width="2.5"/>
+                    <polyline points="84,66 144,124 228,124" fill="none" stroke="#059669" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="144" cy="124" r="4.5" fill="#064E3B"/>
+                </svg>
+            `),
+            opcoes: ["Ângulo obtuso", "Ângulo agudo", "Ângulo reto", "Ângulo giro"],
+            correta: "Ângulo obtuso",
+            dica: "É um ângulo mais 'aberto' do que o ângulo reto."
+        },
+        {
+            id: 333,
+            tipo: "input",
+            pergunta: "Um campo retangular tem <span class=\"destaque-badge\">25 m</span> de comprimento e <span class=\"destaque-badge\">10 m</span> de largura.\n Qual é a sua <span class=\"destaque-amarelo\">área</span>?",
+            correta: "250",
+            unidade: "m²",
+            placeholder: "0",
+            dica: "Multiplica o comprimento pela largura (25 × 10)."
+        },
+        {
+            id: 334,
+            tipo: "opcoes-texto",
+            pergunta: "Quantos <span class=\"destaque-fundo-azul\">milímetros (mm)</span> tem <span class=\"destaque-badge\">8,5 cm</span>?",
+            opcoes: ["85 mm", "850 mm", "8,5 mm", "0,85 mm"],
+            correta: "85 mm",
+            dica: "Cada centímetro tem 10 milímetros (8,5 × 10)."
+        },
+        {
+            id: 335,
+            tipo: "opcoes-texto",
+            pergunta: "Como se chama um <span class=\"destaque-fundo-azul\">polígono</span> com <span class=\"destaque-fundo\">5 lados</span>?",
+            imagemPergunta: svgDataUri(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 166" width="300" height="166">
+                    <rect x="4" y="4" width="292" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <polygon points="150,24 208,66 186,134 114,134 92,66" fill="#D1FAE5" stroke="#059669" stroke-width="3.5" stroke-linejoin="round"/>
+                </svg>
+            `),
+            opcoes: ["Pentágono", "Hexágono", "Quadrilátero", "Octógono"],
+            correta: "Pentágono",
+            dica: "Penta significa cinco."
+        },
+        {
+            id: 336,
+            tipo: "input",
+            pergunta: "Observa o copo medidor com <span class=\"destaque-fundo\">0,75 litros</span>. Quantos <span class=\"destaque-fundo-azul\">mililitros</span> faltam para completar <span class=\"destaque-fundo\">1 litro</span>?",
+            imagemPergunta: criarSvgCopoMedidor("0,75 litros (750 ml)", 75),
+            correta: "250",
+            unidade: "ml",
+            placeholder: "0",
+            dica: "1 litro = 1 000 ml. Subtrai 750 ml a 1 000 ml."
+        },
+        {
+            id: 337,
+            tipo: "opcoes-texto",
+            pergunta: "Quantas <span class=\"destaque-badge\">faces</span> tem um <span class=\"destaque-fundo-azul\">paralelepípedo retângulo</span> (como uma caixa de sapatos)?",
+            opcoes: ["6 faces", "8 faces", "12 faces", "4 faces"],
+            correta: "6 faces",
+            dica: "Tem base inferior, base superior e 4 faces laterais."
+        },
+        {
+            id: 338,
+            tipo: "lacuna",
+            pergunta: "Um <span class=\"destaque-badge\">ângulo raso</span> mede exatamente ________ graus.",
+            opcoes: ["180", "90", "360", "45"],
+            correta: "180",
+            dica: "Corresponde a meia volta completa (o dobro de um ângulo reto)."
+        },
+        {
+            id: 339,
+            tipo: "dupla-opcao",
+            pergunta: "Duas <span class=\"destaque-badge\">retas perpendiculares</span> cruzam-se formando quatro <span class=\"destaque-amarelo\">ângulos retos (90°)</span>.\n Verdadeiro ou falso?",
+            opcoes: ["Verdadeiro", "Falso"],
+            correta: "Verdadeiro",
+            dica: "Formam uma cruz perfeita com cantos de 90°."
+        },
+        {
+            id: 340,
+            tipo: "input",
+            pergunta: "Um treino de atletismo começou às <span class=\"destaque-fundo\">10:10</span> e durou <span class=\"destaque-fundo\">45 minutos</span>.\n A que minutos da hora <span class=\"destaque-fundo\">10:__</span> terminou?",
+            correta: "55",
+            unidade: "min",
+            placeholder: "00",
+            dica: "Soma 10 minutos + 45 minutos."
         }
     ],
 
@@ -1253,7 +1539,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 402,
             tipo: "input",
-            pergunta: "Com base no gráfico (Maçã: <span class=\"destaque-fundo\">7</span>, Banana: <span class=\"destaque-fundo\">11</span>, Pera: <span class=\"destaque-fundo\">5</span>, Uva: <span class=\"destaque-fundo\">6</span>), quantos <span class=\"destaque-fundo-azul\">alunos</span> responderam ao inquérito?",
+            pergunta: "Com base nestes dados (Maçã: <span class=\"destaque-fundo\">7</span>, Banana: <span class=\"destaque-fundo\">11</span>, Pera: <span class=\"destaque-fundo\">5</span>, Uva: <span class=\"destaque-fundo\">6</span>), quantos <span class=\"destaque-fundo-azul\">alunos</span> responderam ao inquérito?",
             correta: "29",
             placeholder: "0",
             dica: "Soma as frequências de todos os frutos: 7 + 11 + 5 + 6."
@@ -1261,7 +1547,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 403,
             tipo: "opcoes-texto",
-            pergunta: "Qual é a <span class=\"destaque-badge\">diferença de votos</span> entre o fruto mais escolhido (<span class=\"destaque-fundo\">11</span>) e o menos escolhido (<span class=\"destaque-fundo\">5</span>)?",
+            pergunta: "Num inquérito, qual é a <span class=\"destaque-amarelo\">diferença de votos</span> entre o fruto mais escolhido (<span class=\"destaque-fundo\">11</span>) e o menos escolhido (<span class=\"destaque-fundo\">5</span>)?",
             opcoes: ["6 votos", "5 votos", "16 votos", "4 votos"],
             correta: "6 votos",
             dica: "Subtrai o menor valor ao maior valor: 11 − 5."
@@ -1269,7 +1555,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 404,
             tipo: "opcoes-texto",
-            pergunta: "Num <span class=\"destaque-badge\">pictograma</span>, cada símbolo vale <span class=\"destaque-fundo\">4 livros</span>. Se a <span class=\"destaque-fundo-azul\">Ana</span> tem <span class=\"destaque-fundo\">5 símbolos</span>, quantos livros leu?",
+            pergunta: "Num <span class=\"destaque-badge\">pictograma</span>, cada símbolo vale <span class=\"destaque-fundo\">4 livros</span>.\n Se a Ana tem <span class=\"destaque-fundo\">5 símbolos</span>, quantos livros leu?",
             opcoes: ["20 livros", "9 livros", "16 livros", "25 livros"],
             correta: "20 livros",
             dica: "Multiplica o número de símbolos (5) pelo valor de cada símbolo (4)."
@@ -1285,7 +1571,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 406,
             tipo: "opcoes-texto",
-            pergunta: "Num saco há apenas <span class=\"destaque-fundo\">8 bolas vermelhas</span>. Tirar uma <span class=\"destaque-amarelo\">bola azul</span> sem olhar é um acontecimento...",
+            pergunta: "Num saco há apenas <span class=\"destaque-fundo\">8 bolas vermelhas</span>. Tirar uma <span class=\"destaque-fundo-azul\">bola azul</span> sem olhar é um acontecimento...",
             opcoes: ["Impossível", "Certo", "Provável", "Pouco provável"],
             correta: "Impossível",
             dica: "Não existe nenhuma bola azul dentro do saco."
@@ -1293,7 +1579,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 407,
             tipo: "opcoes-texto",
-            pergunta: "Num saco há <span class=\"destaque-fundo\">10 rebuçados de morango</span> e 0 de limão. Tirar um de morango é um acontecimento...",
+            pergunta: "Num saco há <span class=\"destaque-fundo-azul\">10 rebuçados de morango</span> e <span class=\"destaque-fundo\">0 de limão</span>.\n Tirar um de morango é um acontecimento...",
             opcoes: ["Certo", "Impossível", "Improvável", "Incerto"],
             correta: "Certo",
             dica: "Como todos os rebuçados são de morango, vai sair de certeza um de morango."
@@ -1301,7 +1587,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 408,
             tipo: "opcoes-texto",
-            pergunta: "Observa a <span class=\"destaque-fundo-azul\">roleta de probabilidades</span> (3 setores laranja e 1 azul). Sair <span class=\"destaque-amarelo\">laranja</span> é...",
+            pergunta: "Nesta <span class=\"destaque-fundo-azul\">roleta de probabilidades</span> (3 setores laranja e 1 azul), sair <span class=\"destaque-amarelo\">laranja</span> é...",
             imagemPergunta: criarSvgRoletaProb(["#EA580C", "#EA580C", "#2563EB", "#EA580C"]),
             opcoes: ["Mais provável do que sair azul", "Menos provável do que sair azul", "Impossível", "Igualmente provável"],
             correta: "Mais provável do que sair azul",
@@ -1310,7 +1596,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 409,
             tipo: "opcoes-texto",
-            pergunta: "Ao lançar uma <span class=\"destaque-fundo-azul\">moeda de euro</span> equilibrada ao ar, qual é a <span class=\"destaque-badge\">probabilidade</span> de sair 'Cara'?",
+            pergunta: "Ao lançar uma moeda de euro equilibrada ao ar, qual é a <span class=\"destaque-badge\">probabilidade</span> de sair <span class=\"destaque-fundo\">Cara</span>?",
             opcoes: ["1 em 2 (50%)", "1 em 4 (25%)", "Certa (100%)", "Impossível (0%)"],
             correta: "1 em 2 (50%)",
             dica: "A moeda tem 2 faces iguais: Cara e Coroa."
@@ -1326,7 +1612,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 411,
             tipo: "opcoes-texto",
-            pergunta: "As idades de 5 amigos são: <span class=\"destaque-fundo\">9, 10, 9, 11 e 9 anos</span>. Qual é a <span class=\"destaque-badge\">moda</span> destas idades?",
+            pergunta: "As idades de 5 amigos são:\n <span class=\"destaque-fundo\">9, 10, 9, 11 e 9 anos</span>.\n Qual é a <span class=\"destaque-badge\">moda</span> destas idades?",
             opcoes: ["9 anos", "10 anos", "11 anos", "48 anos"],
             correta: "9 anos",
             dica: "Conta qual é a idade que se repete mais vezes."
@@ -1334,7 +1620,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 412,
             tipo: "opcoes-texto",
-            pergunta: "Num conjunto de dados, o <span class=\"destaque-fundo\">máximo é 28</span> e o <span class=\"destaque-fundo\">mínimo é 12</span>. Qual é a <span class=\"destaque-badge\">amplitude</span>?",
+            pergunta: "Num conjunto de dados, o <span class=\"destaque-fundo\">máximo é 28</span> e o <span class=\"destaque-fundo\">mínimo é 12</span>.\n Qual é a <span class=\"destaque-badge\">amplitude</span>?",
             opcoes: ["16", "40", "14", "20"],
             correta: "16",
             dica: "A amplitude é a diferença entre o valor máximo e o valor mínimo (28 − 12)."
@@ -1342,7 +1628,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 413,
             tipo: "input",
-            pergunta: "Observa as pontuações do <span class=\"destaque-fundo-azul\">Pedro</span>: <span class=\"destaque-fundo\">14, 18, 12 e 20</span>. Qual é a <span class=\"destaque-badge\">amplitude</span>?",
+            pergunta: "Observa as pontuações do Pedro:\n <span class=\"destaque-fundo\">14, 18, 12 e 20</span>.\n Qual é a <span class=\"destaque-badge\">amplitude</span>?",
             correta: "8",
             placeholder: "0",
             dica: "Identifica a pontuação mais alta (20) e a mais baixa (12) e subtrai."
@@ -1350,7 +1636,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 414,
             tipo: "dupla-opcao",
-            pergunta: "Numa <span class=\"destaque-badge\">tabela de frequências</span>, a soma das frequências absolutas é igual ao total de dados observados. Verdadeiro ou falso?",
+            pergunta: "Numa <span class=\"destaque-badge\">tabela de frequências</span>, a soma das frequências absolutas é igual ao total de dados observados.\n Verdadeiro ou falso?",
             opcoes: ["Verdadeiro", "Falso"],
             correta: "Verdadeiro",
             dica: "Se somares todas as respostas dadas numa tabela, obténs o total de participantes."
@@ -1358,7 +1644,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 415,
             tipo: "opcoes-texto",
-            pergunta: "Observa o <span class=\"destaque-fundo-azul\">gráfico de pontos</span> sobre animais de estimação. Quantos alunos têm <span class=\"destaque-fundo\">2 animais</span>?",
+            pergunta: "Observa o <span class=\"destaque-fundo-azul\">gráfico de pontos</span> sobre animais de estimação.\n Quantos alunos têm <span class=\"destaque-fundo\">2 animais</span>?",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 176" width="360" height="176">
                     <rect x="4" y="4" width="352" height="168" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
@@ -1380,8 +1666,22 @@ const BANCO_QUESTOES_AE = {
         {
             id: 416,
             tipo: "opcoes-texto",
-            pergunta: "No gráfico anterior (0: 3, 1: 5, 2: 4, 3: 2), quantos alunos têm <span class=\"destaque-amarelo\">pelo menos 2</span> animais?",
-            opcoes: ["6 alunos", "4 alunos", "2 alunos", "11 alunos"],
+            pergunta: "Neste gráfico sobre animais de estimação, quantos alunos têm <span class=\"destaque-amarelo\">pelo menos 2 animais</span>?",
+            imagemPergunta: svgDataUri(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 176" width="360" height="176">
+                    <rect x="4" y="4" width="352" height="168" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <line x1="45" y1="136" x2="315" y2="136" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="90" y="156" font-family="Roboto, sans-serif" font-size="13" font-weight="900" fill="#1E293B" text-anchor="middle">0</text>
+                    <text x="150" y="156" font-family="Roboto, sans-serif" font-size="13" font-weight="900" fill="#1E293B" text-anchor="middle">1</text>
+                    <text x="210" y="156" font-family="Roboto, sans-serif" font-size="13" font-weight="900" fill="#1E293B" text-anchor="middle">2</text>
+                    <text x="270" y="156" font-family="Roboto, sans-serif" font-size="13" font-weight="900" fill="#1E293B" text-anchor="middle">3</text>
+                    <circle cx="90" cy="118" r="8" fill="#EA580C"/><circle cx="90" cy="96" r="8" fill="#EA580C"/><circle cx="90" cy="74" r="8" fill="#EA580C"/>
+                    <circle cx="150" cy="118" r="8" fill="#EA580C"/><circle cx="150" cy="96" r="8" fill="#EA580C"/><circle cx="150" cy="74" r="8" fill="#EA580C"/><circle cx="150" cy="52" r="8" fill="#EA580C"/><circle cx="150" cy="30" r="8" fill="#EA580C"/>
+                    <circle cx="210" cy="118" r="8" fill="#EA580C"/><circle cx="210" cy="96" r="8" fill="#EA580C"/><circle cx="210" cy="74" r="8" fill="#EA580C"/><circle cx="210" cy="52" r="8" fill="#EA580C"/>
+                    <circle cx="270" cy="118" r="8" fill="#EA580C"/><circle cx="270" cy="96" r="8" fill="#EA580C"/>
+                </svg>
+            `),
+			opcoes: ["6 alunos", "4 alunos", "2 alunos", "11 alunos"],
             correta: "6 alunos",
             dica: "'Pelo menos 2' significa 2 ou mais animais (soma os que têm 2 com os que têm 3)."
         },
@@ -1397,7 +1697,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 418,
             tipo: "opcoes-texto",
-            pergunta: "Numa turma de <span class=\"destaque-fundo\">20 alunos</span>, metade prefere futebol. Como se escreve essa <span class=\"destaque-badge\">frequência relativa</span> em percentagem?",
+            pergunta: "Numa turma de <span class=\"destaque-fundo\">20 alunos</span>, metade prefere futebol.\n Como se escreve essa <span class=\"destaque-badge\">frequência relativa</span> em percentagem?",
             opcoes: ["50%", "20%", "10%", "25%"],
             correta: "50%",
             dica: "Metade de qualquer grupo corresponde sempre a 50%."
@@ -1422,7 +1722,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 421,
             tipo: "input",
-            pergunta: "Numa tabela de contagem, cada grupo fechado vale <span class=\"destaque-fundo\">5</span>. Quanto valem <span class=\"destaque-fundo\">3 grupos</span> desses mais <span class=\"destaque-fundo\">2 traços</span>?",
+            pergunta: "Numa tabela de contagem, cada grupo fechado vale <span class=\"destaque-fundo\">5</span>.\n Quanto valem <span class=\"destaque-fundo-azul\">3 grupos</span> desses mais <span class=\"destaque-fundo\">2 traços</span>?",
             correta: "17",
             placeholder: "0",
             dica: "Calcula 3 × 5 + 2."
@@ -1438,7 +1738,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 423,
             tipo: "opcoes-texto",
-            pergunta: "Observa as temperaturas máximas registadas. Qual foi a <span class=\"destaque-badge\">amplitude térmica</span> entre o dia mais quente e o mais frio?",
+            pergunta: "Observa as temperaturas máximas registadas.\n Qual foi a <span class=\"destaque-badge\">amplitude térmica</span> entre o dia mais quente e o mais frio?",
             imagemPergunta: criarSvgGraficoBarras([
                 { label: "Seg", valor: 18 },
                 { label: "Ter", valor: 24 },
@@ -1452,7 +1752,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 424,
             tipo: "dupla-opcao",
-            pergunta: "Num <span class=\"destaque-badge\">gráfico de barras</span>, todas as barras devem ter a <span class=\"destaque-amarelo\">mesma largura</span>. Verdadeiro ou falso?",
+            pergunta: "Num <span class=\"destaque-badge\">gráfico de barras</span>, todas as barras devem ter a <span class=\"destaque-amarelo\">mesma largura</span>.\n Verdadeiro ou falso?",
             opcoes: ["Verdadeiro", "Falso"],
             correta: "Verdadeiro",
             dica: "Para não enganar quem lê o gráfico, só a altura (ou comprimento) da barra muda."
@@ -1489,7 +1789,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 428,
             tipo: "opcoes-texto",
-            pergunta: "Se hoje é quarta-feira, dizer que amanhã será quinta-feira é um acontecimento...",
+            pergunta: "Se hoje é <span class=\"destaque-fundo\">quarta-feira</span>, dizer que amanhã será <span class=\"destaque-fundo\">quinta-feira</span> é um acontecimento...",
             opcoes: ["Certo", "Impossível", "Pouco provável", "Incerto"],
             correta: "Certo",
             dica: "Depois de quarta-feira vem sempre quinta-feira."
@@ -1509,6 +1809,99 @@ const BANCO_QUESTOES_AE = {
             opcoes: ["Gráfico de linhas", "Pictograma de frutos", "Diagrama de Venn", "Tabela de tabuadas"],
             correta: "Gráfico de linhas",
             dica: "Os gráficos de linhas mostram muito bem como uma grandeza sobe ou desce ao longo do tempo."
+        },
+		,{
+            id: 431,
+            tipo: "opcoes-texto",
+            pergunta: "Observa o <span class=\"destaque-fundo-azul\">gráfico de barras</span> dos livros lidos no 1.º período.\n Quem leu <span class=\"destaque-amarelo\">exatamente o dobro</span> dos livros do Rui?",
+            imagemPergunta: criarSvgGraficoBarras([
+                { label: "Rui", valor: 4 },
+                { label: "Inês", valor: 8 },
+                { label: "Tiago", valor: 6 },
+                { label: "Clara", valor: 10 }
+            ], "#EA580C"),
+            opcoes: ["Inês", "Clara", "Tiago", "Rui"],
+            correta: "Inês",
+            dica: "O dobro de 4 é 8. Procura a barra com valor 8."
+        },
+        {
+            id: 432,
+            tipo: "input",
+            pergunta: "Com base no gráfico dos livros lidos no 1.º período, quantos livros leram os quatro alunos <span class=\"destaque-amarelo\">ao todo</span>?",
+            imagemPergunta: criarSvgGraficoBarras([
+                { label: "Rui", valor: 4 },
+                { label: "Inês", valor: 8 },
+                { label: "Tiago", valor: 6 },
+                { label: "Clara", valor: 10 }
+            ], "#EA580C"),
+			correta: "28",
+            placeholder: "0",
+            dica: "Soma as quatro barras: 4 + 8 + 6 + 10."
+        },
+        {
+            id: 433,
+            tipo: "opcoes-texto",
+            pergunta: "Observa a <span class=\"destaque-fundo-azul\">roleta</span> dividida em 5 partes iguais (2 azuis, 2 verdes e 1 amarela).\n Qual é a <span class=\"destaque-badge\">probabilidade</span> de sair <span class=\"destaque-amarelo\">Amarelo</span>?",
+            imagemPergunta: criarSvgRoletaProb(["#2563EB", "#10B981", "#F59E0B", "#2563EB", "#10B981"]),
+            opcoes: ["1/5", "2/5", "1/3", "3/5"],
+            correta: "1/5",
+            dica: "Existe apenas 1 setor amarelo num total de 5 setores iguais."
+        },
+        {
+            id: 434,
+            tipo: "opcoes-texto",
+            pergunta: "Num <span class=\"destaque-badge\">diagrama de caule-e-folhas</span>, a linha <span class=\"destaque-fundo\">4 | 2, 5, 9</span> representa quantos números?",
+            opcoes: ["3 números (42, 45 e 49)", "4 números (4, 2, 5 e 9)", "2 números (42 e 59)", "1 número (4259)"],
+            correta: "3 números (42, 45 e 49)",
+            dica: "Cada folha à direita da barra vertical forma um número com o caule 4."
+        },
+        {
+            id: 435,
+            tipo: "input",
+            pergunta: "Numa tabela de frequências absolutas, <span class=\"destaque-fundo\">14 alunos</span> preferem verão, <span class=\"destaque-fundo\">9</span> primavera, <span class=\"destaque-fundo\">4</span> outono e <span class=\"destaque-fundo\">3</span> inverno.\n Qual é a <span class=\"destaque-badge\">amplitude</span> destes dados?",
+            correta: "11",
+            placeholder: "0",
+            dica: "Subtrai a frequência menor (3) à frequência maior (14)."
+        },
+        {
+            id: 436,
+            tipo: "opcoes-texto",
+            pergunta: "Numa turma de <span class=\"destaque-fundo\">25 alunos</span>, todos praticam um desporto.\n Quantos alunos <span class=\"destaque-amarelo\">não</span> praticam desporto?",
+            opcoes: ["0 alunos", "25 alunos", "10 alunos", "5 alunos"],
+            correta: "0 alunos",
+            dica: "100% representa a totalidade do grupo."
+        },
+        {
+            id: 437,
+            tipo: "lacuna",
+            pergunta: "Num conjunto de dados, o valor que ocorre com <span class=\"destaque-amarelo\">maior frequência absoluta</span> chama-se ________.",
+            opcoes: ["moda", "amplitude", "mínimo", "extremo"],
+            correta: "moda",
+            dica: "É o valor 'mais na moda' (o que aparece mais vezes)."
+        },
+        {
+            id: 438,
+            tipo: "dupla-opcao",
+            pergunta: "Ao lançar um dado cúbico numerado de 1 a 6, sair um <span class=\"destaque-badge\">número par</span> ou sair um <span class=\"destaque-badge\">número ímpar</span> são acontecimentos <span class=\"destaque-amarelo\">igualmente prováveis</span>.\n Verdadeiro ou falso?",
+            opcoes: ["Verdadeiro", "Falso"],
+            correta: "Verdadeiro",
+            dica: "Há 3 números pares (2, 4, 6) e 3 números ímpares (1, 3, 5)."
+        },
+        {
+            id: 439,
+            tipo: "opcoes-texto",
+            pergunta: "Num pictograma, cada ícone de bicicleta representa <span class=\"destaque-fundo\">6 alunos</span>.\n Se a turma tem <span class=\"destaque-fundo\">30 alunos</span> que vêm de bicicleta, quantos ícones aparecem?",
+            opcoes: ["5 ícones", "6 ícones", "24 ícones", "36 ícones"],
+            correta: "5 ícones",
+            dica: "Divide 30 alunos por 6 (30 : 6 = 5)."
+        },
+        {
+            id: 440,
+            tipo: "opcoes-texto",
+            pergunta: "Numa caixa com <span class=\"destaque-fundo\">10 bolas</span> numeradas de 1 a 10, qual é a <span class=\"destaque-badge\">probabilidade</span> de tirar um <span class=\"destaque-amarelo\">múltiplo de 5</span>?",
+            opcoes: ["2/10 (ou 1/5)", "5/10 (ou 1/2)", "1/10", "3/10"],
+            correta: "2/10 (ou 1/5)",
+            dica: "Os múltiplos de 5 entre 1 e 10 são apenas o 5 e o 10 (2 bolas em 10)."
         }
     ],
 	
@@ -1832,6 +2225,89 @@ const BANCO_QUESTOES_AE = {
             correta: "21",
             placeholder: "0",
             dica: "Cada número é a soma dos dois anteriores: 8 + 13 = ?"
+        },
+		,{
+            id: 531,
+            tipo: "input",
+            pergunta: "Descobre o <span class=\"destaque-amarelo\">termo seguinte</span> na <span class=\"destaque-badge\">sequência numérica</span> apresentada:",
+            imagemPergunta: criarSvgCartaoCalculo("SEQUÊNCIA DE MÚLTIPLOS", "7 ,   14 ,   21 ,   28 ,   35 ,   ?", "rosa"),
+            correta: "42",
+            placeholder: "0",
+            dica: "A sequência avança de 7 em 7 (tabuada do 7)."
+        },
+        {
+            id: 532,
+            tipo: "opcoes-texto",
+            pergunta: "Observa a <span class=\"destaque-fundo-azul\">balança em equilíbrio</span>: <span class=\"destaque-fundo\">3 caixas iguais</span> equilibram <span class=\"destaque-fundo\">900 g</span>. Quanto pesa cada caixa?",
+            imagemPergunta: criarSvgBalanca("3 caixas iguais", "900 g"),
+            opcoes: ["300 g", "270 g", "450 g", "200 g"],
+            correta: "300 g",
+            dica: "Divide 900 g igualmente pelas 3 caixas (900 : 3)."
+        },
+        {
+            id: 533,
+            tipo: "opcoes-texto",
+            pergunta: "Qual é o valor da <span class=\"destaque-badge\">expressão numérica</span> apresentada no cartão?",
+            imagemPergunta: criarSvgCartaoCalculo("EXPRESSÃO NUMÉRICA", "100 − 5 × (6 + 4) = ?", "rosa"),
+            opcoes: ["50", "950", "70", "40"],
+            correta: "50",
+            dica: "Primeiro os parênteses (6 + 4 = 10), depois a multiplicação (5 × 10 = 50), e por fim 100 − 50."
+        },
+        {
+            id: 534,
+            tipo: "input",
+            pergunta: "Qual é o valor de <span class=\"destaque-fundo\">□</span> na igualdade: <span class=\"destaque-fundo\">□ : 4 = 12</span>?",
+            correta: "48",
+            placeholder: "0",
+            dica: "Usa a operação inversa da divisão: 12 × 4."
+        },
+        {
+            id: 535,
+            tipo: "opcoes-texto",
+            pergunta: "O <span class=\"destaque-fundo-azul\">Gonçalo</span> tem <span class=\"destaque-fundo\">24 anos</span> e a sua irmã tem <span class=\"destaque-badge\">metade</span> da sua idade. Daqui a <span class=\"destaque-fundo\">5 anos</span>, quantos anos terá a irmã?",
+            opcoes: ["17 anos", "12 anos", "29 anos", "19 anos"],
+            correta: "17 anos",
+            dica: "Agora a irmã tem 24 : 2 = 12 anos. Daqui a 5 anos terá 12 + 5."
+        },
+        {
+            id: 536,
+            tipo: "opcoes-texto",
+            pergunta: "Numa sequência de figuras, a Fig. 1 tem <span class=\"destaque-fundo\">3 fósforos</span>, a Fig. 2 tem <span class=\"destaque-fundo\">6</span>, a Fig. 3 tem <span class=\"destaque-fundo\">9</span>. Quantos fósforos terá a <span class=\"destaque-fundo-azul\">Fig. 7</span>?",
+            opcoes: ["21 fósforos", "18 fósforos", "24 fósforos", "15 fósforos"],
+            correta: "21 fósforos",
+            dica: "O número de fósforos é sempre o triplo do número da figura (7 × 3)."
+        },
+        {
+            id: 537,
+            tipo: "input",
+            pergunta: "Se <span class=\"destaque-fundo\">● + ● + ● = 27</span> e <span class=\"destaque-fundo\">● + ▲ = 15</span>, quanto vale <span class=\"destaque-amarelo\">▲</span>?",
+            correta: "6",
+            placeholder: "0",
+            dica: "Se 3 círculos valem 27, cada ● vale 9. Depois calcula 15 − 9."
+        },
+        {
+            id: 538,
+            tipo: "dupla-opcao",
+            pergunta: "A igualdade <span class=\"destaque-fundo\">35 + 15 = 60 − 10</span> é <span class=\"destaque-amarelo\">verdadeira</span>?",
+            opcoes: ["Verdadeira", "Falsa"],
+            correta: "Verdadeira",
+            dica: "35 + 15 = 50 e 60 − 10 também é igual a 50."
+        },
+        {
+            id: 539,
+            tipo: "lacuna",
+            pergunta: "Na sequência <span class=\"destaque-fundo\">2, 5, 11, 23, 47</span>, a regra é multiplicar o termo anterior por 2 e somar ________.",
+            opcoes: ["1", "2", "3", "0"],
+            correta: "1",
+            dica: "Testa: 2 × 2 + 1 = 5; 5 × 2 + 1 = 11; 11 × 2 + 1 = 23."
+        },
+        {
+            id: 540,
+            tipo: "opcoes-texto",
+            pergunta: "Numa fila, a <span class=\"destaque-fundo-azul\">Mafalda</span> é a <span class=\"destaque-fundo\">6.ª</span> a contar do início e a <span class=\"destaque-fundo\">6.ª</span> a contar do fim. Quantas pessoas estão na fila?",
+            opcoes: ["11 pessoas", "12 pessoas", "10 pessoas", "13 pessoas"],
+            correta: "11 pessoas",
+            dica: "Há 5 pessoas à frente dela, ela própria (1) e 5 pessoas atrás dela (5 + 1 + 5)."
         }
     ]
 
