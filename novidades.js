@@ -34,9 +34,9 @@ const novidadesSite = [
         ano: "ano4",
         rotulo: "4º ANO",
 		disciplina: "MAT",
-        nome: "Missão Limpeza",
-        icone: "4/icones/missao_limpeza.png",
-        link: "4/mat/missao-limpeza/"
+        nome: "Roleta Final",
+        icone: "4/icones/roleta_final.png",
+        link: "4/mat/roleta-final/"
     }
 ];
 

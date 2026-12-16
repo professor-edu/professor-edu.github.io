@@ -331,6 +331,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "Mestre da Álgebra", icone: "4/icones/mestre_algebra.png", link: "4/mat/mestre-algebra/", ano: "4º Ano" },
 	{ nome: "Fábrica das Frações", icone: "4/icones/fabrica_fracoes.png", link: "4/mat/fabrica-fracoes/", ano: "4º Ano" },
 	{ nome: "Arredondamentos e Estimativas", icone: "4/icones/arredondamentos_estimativas.png", link: "4/mat/arredondamentos-estimativas/", ano: "4º Ano" },
+	{ nome: "Roleta Final", icone: "4/icones/roleta_final.png", link: "4/mat/roleta-final/", ano: "4º Ano" },
 
 	// Estudo do Meio (em)
 	{ nome: "Sistemas do Corpo", icone: "4/icones/sistemas.png", link: "4/em/sistemas/", ano: "4º Ano" },

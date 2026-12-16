@@ -54,6 +54,7 @@ const todosOsJogos =[
 	{ nome: "Mestre da Álgebra", icone: "icones/mestre_algebra.png", link: "mat/mestre-algebra/", cat: "mat" },
 	{ nome: "Fábrica das Frações", icone: "icones/fabrica_fracoes.png", link: "mat/fabrica-fracoes/", cat: "mat" },
 	{ nome: "Arredondamentos e Estimativas", icone: "icones/arredondamentos_estimativas.png", link: "mat/arredondamentos-estimativas/", cat: "mat" },
+	{ nome: "Roleta Final", icone: "icones/roleta_final.png", link: "mat/roleta-final/", cat: "mat" },
 	
     
     // ------------------------------------
