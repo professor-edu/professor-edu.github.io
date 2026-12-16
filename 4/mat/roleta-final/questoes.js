@@ -4,7 +4,7 @@
 
 const CONFIG_JOGO = {
     titulo: "Roleta Matemática: Desafio Final",
-    subtituloMenu: "Gira a roleta, domina os 5 temas e torna-te uma Lenda da Matemática!",
+    subtituloMenu: "Gira a roleta e torna-te uma Lenda da Matemática!",
     rondasPorPartida: 10,
     cooldownDica: 3
 };

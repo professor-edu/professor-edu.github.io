@@ -1511,7 +1511,7 @@ function finalizarJogo() {
                 Completaste as ${totalDesafiosNivel} rondas da roleta!<br><br>
                 Tiveste <strong id="final-erros" style="color:var(--cor-erro); font-size:2rem;">${erradas}</strong> erros.${bonusTexto}<br>
                 <span style="display:inline-block; margin-top:8px; font-size:0.95rem; color:var(--azul-escuro); font-weight:800;">
-                    Caderneta: ${dominadas} / ${todas.length} questões dominadas
+                    Caderneta: Já tens ${dominadas} questões certas de ${todas.length}!
                 </span>
             `;
         }
