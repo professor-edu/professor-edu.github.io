@@ -1534,8 +1534,8 @@ function voltarAoMenu() {
     if (overlay) overlay.style.display = 'none';
 
     const subtitulo = (typeof CONFIG_JOGO !== 'undefined')
-        ? (CONFIG_JOGO.subtituloMenu || CONFIG_JOGO.subtitulo || "Gira a roleta e domina as Aprendizagens Essenciais!")
-        : "Gira a roleta e domina as Aprendizagens Essenciais!";
+        ? (CONFIG_JOGO.subtituloMenu || CONFIG_JOGO.subtitulo || "Gira a roleta e domina as Aprendizagens Matemáticas!")
+        : "Gira a roleta e domina as Aprendizagens Matemáticas!";
     const headerSub = document.getElementById('subtitulo-header');
     if (headerSub) headerSub.textContent = subtitulo;
 
