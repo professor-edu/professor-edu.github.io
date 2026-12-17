@@ -103,15 +103,39 @@
         .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; z-index: 150; }
         .overlay.active { display: block; }
 
-        main { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding: 10px 15px; gap: 10px; }
-
-        .cartao-jogo-container { 
-            background: white; width: 100%; max-width: 900px; flex: 1;
-            padding: 30px 20px; border-radius: 30px; box-shadow: 0 4px 15px #45b06285; 
-            border-top: 8px solid var(--cor-em); display: flex; flex-direction: column; 
-            align-items: center; justify-content: flex-start; position: relative; overflow: hidden; box-sizing: border-box;
+        main {
+            flex: 1;
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 25px 20px;
+            width: 100%;
+			box-sizing: border-box;
         }
+		
+		main > * {
+			margin-top: auto;
+			margin-bottom: auto;
+		}
 
+        .cartao-jogo-container {
+            background: white;
+            width: 100%;
+            max-width: 950px;
+            flex: 1;
+            min-height: 0;
+            padding: 25px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(69, 176, 98, 0.52);
+            border-top: 8px solid var(--cor-em);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+        }
         footer { height: 45px; display: flex; align-items: center; justify-content: center; background: white; border-top: 1px solid var(--azul-vibrante); flex-shrink: 0; z-index: 10; padding-bottom: env(safe-area-inset-bottom);}
         footer p { font-size: 0.8rem; color: var(--azul-vibrante); margin: 0; }
         
@@ -151,7 +175,7 @@
 			touch-action: manipulation;
 			user-select: none;
 		}
-        @media (hover: hover) { .btn-nivel-menu:hover { transform: translateY(-4px); border-color: var(--cor-1ano); box-shadow: 0 6px 0 var(--cor-1ano); color: var(--cor-1ano-dark); } }
+        @media (hover: hover) { .btn-nivel-menu:hover { transform: translateY(-4px); box-shadow: 0 6px 0 var(--cor-1ano); color: var(--cor-1ano-dark); } }
         .btn-nivel-menu:active {
 			transform: translateY(6px) !important;
 			box-shadow: 0 0px 0 transparent !important;
@@ -237,7 +261,7 @@
         .badge-erros { color: #ff4757; border: 3px solid #ffefef; }
 
         .progress-bg { 
-            background-color: #e2e8f0; border-radius: 20px; height: 35px; width: 100%; 
+            background-color: #e2e8f0; border-radius: 20px; height: 25px; width: 100%; 
             overflow: hidden; box-shadow: inset 0 3px 5px rgba(0,0,0,0.1); border: 2px solid #d4dbe3; 
         }
         .progress-fill { 
@@ -297,34 +321,54 @@
         .leo-container {
             position: relative; height: 85%; max-height: 350px;
             display: flex; align-items: flex-end; justify-content: center;
+			z-index: 2;
         }
         .leo-img {
             height: 100%; width: auto; object-fit: contain; position: relative; z-index: 2;
         }
 
         /* Efeitos do Leo (Frio e Calor) */
-        .shivering { animation: shiver 0.15s infinite; filter: hue-rotate(180deg) saturate(0.5); }
+        .shivering {
+			animation: shiver 0.16s infinite;
+			filter: brightness(0.96) saturate(0.88);
+		}
         .sweating::after {
-            content: "💧"; position: absolute; top: 10%; right: 20%; font-size: 2rem;
-            animation: sweatDrop 1s infinite; z-index: 10;
-        }
+			content: "";
+			position: absolute;
+			top: 10%;
+			right: 20%;
+			width: 24px;
+			height: 30px;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 2C12 2 2 13 2 20a10 10 0 0 0 20 0C22 13 12 2 12 2z' fill='%2329b6f6' stroke='%230288d1' stroke-width='2'/%3E%3Cpath d='M8 20a4 4 0 0 0 3 3.8' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat center / contain;
+			animation: sweatDrop 1s infinite;
+			z-index: 10;
+		}
 
-        /* As Roupas (Emojis sobrepostos) */
         .roupa-vestida {
-            position: absolute; z-index: 5; 
-            /* Damos uma largura e altura base à caixa */
-            width: clamp(80px, 20vh, 150px); height: clamp(80px, 20vh, 150px);
-            pointer-events: none; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
-            animation: popIn 0.3s ease; display: none; 
-            align-items: center; justify-content: center;
-        }
+			position: absolute;
+			z-index: 5;
+			width: 65%; /* Agora é proporcional à altura/largura do Leo! */
+			height: auto;
+			aspect-ratio: 1 / 1;
+			pointer-events: none;
+			filter: drop-shadow(0 4px 4px rgba(0,0,0,0.18));
+			animation: roupaFadeIn 0.22s ease-out;
+			display: none;
+			align-items: center;
+			justify-content: center;
+		}
+
+		@keyframes roupaFadeIn {
+			from { opacity: 0; }
+			to { opacity: 1; }
+		}
         
         /* Posições inteligentes: aceitam ajustes individuais! */
-        #peca-cabeca { top: -4%; left: 50%; transform: translateX(-50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0px)); z-index: 6;}
-        #peca-olhos  { top: 12%; left: 50%; transform: translateX(-50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0px)); z-index: 7;}
-        #peca-pescoco{ top: 25%; left: 50%; transform: translateX(-50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0px)); z-index: 6;}
-        #peca-tronco { top: 58%; left: 50%; transform: translate(-50%, -50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0px)); }
-        #peca-pernas { top: 72%; left: 50%; transform: translate(-50%, -50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0px)); }
+		#peca-cabeca  { top: -4%;  left: 50%; transform: translateX(-50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0%)); z-index: 6; }
+		#peca-olhos   { top: 12%;  left: 50%; transform: translateX(-50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0%)); z-index: 7; }
+		#peca-pescoco { top: 25%;  left: 50%; transform: translateX(-50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0%)); z-index: 6; }
+		#peca-tronco  { top: 58%;  left: 50%; transform: translate(-50%, -50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0%)); }
+		#peca-pernas  { top: 72%;  left: 50%; transform: translate(-50%, -50%) scale(var(--escala, 1)) translateY(var(--ajusteY, 0%)); }
 
         /* 3. O GUARDA-ROUPA */
         .armario-container {
@@ -334,16 +378,24 @@
 			user-select: none;
         }
         
-        .btn-roupa {
-            background: white; border: 3px solid #ced6e0; border-radius: 15px;
-            width: clamp(50px, 12vw, 70px); height: clamp(50px, 12vw, 70px);
-            font-size: 2rem; display: flex; align-items: center; justify-content: center;
-            cursor: pointer; box-shadow: 0 4px 0 #ced6e0; transition: 0.1s;
-        }
+		.btn-roupa {
+			background: white;
+			border: 3px solid #ced6e0;
+			border-radius: 15px;
+			width: clamp(56px, 13vw, 72px);
+			height: clamp(56px, 13vw, 72px);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			box-shadow: 0 4px 0 #ced6e0;
+			transition: transform 0.1s, border-color 0.15s, background-color 0.15s;
+			touch-action: manipulation;
+		}
         .btn-roupa:active { transform: translateY(4px); box-shadow: 0 0px 0 transparent; }
         .btn-roupa.usando { border-color: var(--cor-1ano); background: #e3f2fd; box-shadow: 0 4px 0 var(--cor-1ano-dark); }
 
-        .container-nav-jogo { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 2px dashed #e3f2fd; flex-shrink: 0; max-width: 800px; }
+        .container-nav-jogo { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 5px; flex-shrink: 0; max-width: 800px; }
         .btn-voltar-menu { background-color: #f0f4f8; color: #334e68; border: 2px solid var(--cor-1ano-dark); padding: 8px 15px; border-radius: 30px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: all 0.2s; }
         .btn-voltar-menu:hover { background-color: #e2e8f0; transform: translateY(-2px); }
         .info-nivel { font-size: 1rem; font-weight: 800; color: var(--cor-1ano-dark); background: #e3f2fd; padding: 6px 12px; border-radius: 20px; border: 2px solid var(--cor-1ano); white-space: nowrap;}
@@ -367,11 +419,6 @@
 			margin-top: 15px; 
 			margin-left: auto;
 			margin-right: auto; /* Centraliza o botão na horizontal */
-
-			/* RESERVA DE ESPAÇO: Mantém o espaço alocado para evitar saltos de layout e scroll */
-			opacity: 0;
-			pointer-events: none; /* Impede cliques acidentais enquanto invisível */
-			transform: scale(0.95);
 		}
 
 		/* Efeito Hover Apenas para PC */
@@ -451,6 +498,140 @@
 	.icon-svg-titulo { width: 1em; height: 1em; vertical-align: middle; object-fit: contain; }
 	
 	
+/* Dica rápida ao clicar em "Estou Pronto!" */
+.feedback-dica {
+    min-height: 28px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--azul-escuro);
+    margin: 4px 0 6px 0;
+    transition: opacity 0.25s ease;
+    opacity: 0;
+}
+.feedback-dica.visivel { opacity: 1; }
+.feedback-dica.frio { color: var(--cor-frio); }
+.feedback-dica.calor { color: var(--cor-calor); }
+.feedback-dica.ideal { color: var(--cor-ideal); }
+
+/* Termómetro em modo mistério (Dias Malucos) */
+.marcador-temp.misterio {
+    border-color: #a55eea;
+    color: #a55eea;
+    font-size: 1.4rem;
+}
+.clima-sol {
+    top: 12px;
+    right: 16px;
+    animation: girarSol 12s linear infinite;
+}
+@keyframes girarSol {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Chão suave para o Leo assentar no cenário */
+.cenario-window::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 16%;
+    background: #81c784;
+    border-top: 3px solid rgba(255,255,255,0.45);
+    z-index: 1;
+}
+.cenario-window.bg-inverno::after  { background: #e3f2fd; } /* Neve */
+.cenario-window.bg-outono::after   { background: #d4a373; } /* Folhas secas */
+.cenario-window.bg-primavera::after{ background: #7bed9f; } /* Relva fresca */
+.cenario-window.bg-verao::after    { background: #ffeaa7; } /* Areia/relva quente */
+
+/* Nuvens suaves em SVG a deslizar */
+.nuvem-fx {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+    animation: deslizarNuvem linear infinite;
+}
+.nuvem-fx.nuvem-1 { top: 14%; width: 90px; animation-duration: 24s; }
+.nuvem-fx.nuvem-2 { top: 28%; width: 65px; animation-duration: 34s; animation-delay: -12s; opacity: 0.7; }
+
+@keyframes deslizarNuvem {
+    from { transform: translateX(-120px); }
+    to   { transform: translateX(calc(100vw + 120px)); }
+}
+
+		.animacao-tutorial {
+            width: 100%;
+            max-width: 400px;
+            height: 180px;
+            background: #f4faff;
+            border: 3px dashed #bcdcff;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 15px rgba(0, 145, 255, 0.05);
+            color: var(--azul-vibrante);
+            font-size: 1.2rem;
+            font-weight: 900;
+            overflow: hidden;
+        }
+	
+	.tut-passo-1, .tut-passo-2, .tut-passo-3 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tutPulso 4.5s ease-in-out infinite;
+}
+.tut-passo-2 { animation-delay: 1.5s; }
+.tut-passo-3 { animation-delay: 3s; }
+
+.tut-seta {
+    animation: tutSeta 1.5s ease-in-out infinite;
+}
+.tut-seta-2 { animation-delay: 0.75s; }
+
+@keyframes tutPulso {
+    0%, 28%, 100% { transform: scale(1); opacity: 0.88; }
+    14%           { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes tutSeta {
+    0%, 100% { transform: translateX(0); opacity: 0.7; }
+    50%      { transform: translateX(4px); opacity: 1; }
+}
+
+/* Botões do Menu mais polidos */
+.modos-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.titulo-menu {
+    margin-bottom: 14px;
+}
+
+.nivel-seta {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.85;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .btn-nivel-menu:hover .nivel-seta {
+        transform: translateX(4px);
+        opacity: 1;
+    }
+}
+	
 </style>
 </head>
 <body>
@@ -478,37 +659,109 @@
         
         <!-- ECRÃ 1: MENU DE NÍVEIS -->
         <div id="ecra-selecao" class="ecra" style="display: flex;">
-            <div class="titulo-menu">Escolhe um Modo:</div>
-            
-            <!-- Adicionada a classe: modo-estacoes -->
-            <button class="btn-nivel-menu modo-estacoes" onclick="iniciarJogo(1)">
-                <span class="nivel-icon">🌍</span>
-                <span class="nivel-text">
-                    <span class="nivel-titulo">As 4 Estações</span>
-                    <span class="nivel-desc">Passa pelo Outono, Inverno, Primavera e Verão.</span>
-                </span>
-            </button>
-            
-            <!-- Adicionada a classe: modo-malucos -->
-            <button class="btn-nivel-menu modo-malucos" onclick="iniciarJogo(2)">
-                <span class="nivel-icon">🌪️</span>
-                <span class="nivel-text">
-                    <span class="nivel-titulo">Dias Malucos</span>
-                    <span class="nivel-desc">O tempo muda de repente! Fica atento!</span>
-                </span>
-            </button>
-        </div>
+    <!-- Animação Tutorial Responsiva -->
+    <div class="animacao-tutorial" aria-label="Como jogar: observa o tempo, escolhe a roupa e deixa o Leo confortável!">
+        <svg viewBox="0 0 360 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Fundo suave -->
+            <rect x="6" y="6" width="348" height="138" rx="14" fill="#eef6ff"/>
+
+            <!-- CENÁRIO ESQUERDA: Inverno / Frio -->
+            <g class="tut-passo-1">
+                <circle cx="72" cy="74" r="46" fill="#d0e8ff" stroke="#61A0FF" stroke-width="3"/>
+                <!-- Floco de neve -->
+                <path d="M46 38v16M38 46h16M40.3 40.3l11.4 11.4M51.7 40.3 40.3 51.7" stroke="#0091ff" stroke-width="2" stroke-linecap="round"/>
+                <!-- Cara com frio -->
+                <circle cx="72" cy="76" r="24" fill="#ffd5b8" stroke="#7a4424" stroke-width="2.5"/>
+                <circle cx="64" cy="72" r="2.8" fill="#4a2511"/>
+                <circle cx="80" cy="72" r="2.8" fill="#4a2511"/>
+                <path d="M63 85c2-2 4 2 6 0s4 2 6 0 4 2 6 0" fill="none" stroke="#1e88e5" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="72" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#0d47a1">1. Vê o tempo</text>
+            </g>
+
+            <!-- Seta 1 -> 2 -->
+            <path d="M128 74h18m0 0-6-6m6 6-6 6" fill="none" stroke="#0091ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tut-seta"/>
+
+            <!-- CENTRO: Escolher Roupa (Casaco + Gorro) -->
+            <g class="tut-passo-2">
+                <circle cx="184" cy="74" r="46" fill="#fff8d6" stroke="#fbc531" stroke-width="3"/>
+                <!-- Mini Gorro -->
+                <path d="M164 60c0-14 9-18 20-18s20 4 20 18z" fill="#fbc531" stroke="#b7860b" stroke-width="2"/>
+                <rect x="162" y="57" width="44" height="7" rx="3.5" fill="#e1b12c" stroke="#b7860b" stroke-width="2"/>
+                <!-- Mini Casaco -->
+                <path d="M166 72q18-4 36 0l8 26-8 4-5-14 2 18h-30l2-18-5 14-8-4z" fill="#48a8f5" stroke="#1f6cb0" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="184" y1="70" x2="184" y2="106" stroke="#1f6cb0" stroke-width="2"/>
+                <text x="184" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#0d47a1">2. Veste o Leo</text>
+            </g>
+
+            <!-- Seta 2 -> 3 -->
+            <path d="M240 74h18m0 0-6-6m6 6-6 6" fill="none" stroke="#2ed573" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tut-seta tut-seta-2"/>
+
+            <!-- DIREITA: Leo Confortável / Feliz -->
+            <g class="tut-passo-3">
+                <circle cx="296" cy="74" r="46" fill="#e6fcef" stroke="#2ed573" stroke-width="3"/>
+                <!-- Cara feliz -->
+                <circle cx="296" cy="76" r="24" fill="#ffd5b8" stroke="#7a4424" stroke-width="2.5"/>
+                <circle cx="288" cy="72" r="2.8" fill="#4a2511"/>
+                <circle cx="304" cy="72" r="2.8" fill="#4a2511"/>
+                <path d="M286 82c4 8 16 8 20 0" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- Estrela de sucesso -->
+                <polygon points="322,38 325,45 332,46 327,51 328,58 322,54 316,58 317,51 312,46 319,45" fill="#fbc531" stroke="#e1b12c" stroke-width="1.2"/>
+                <text x="296" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#219d53">3. Perfeito!</text>
+            </g>
+        </svg>
+    </div>
+
+    <div class="titulo-menu">Escolhe um Modo:</div>
+
+    <div class="modos-container">
+        <button class="btn-nivel-menu modo-estacoes" onclick="iniciarJogo(1)">
+            <span class="nivel-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.2)"/>
+                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                </svg>
+            </span>
+            <span class="nivel-text">
+                <span class="nivel-titulo">As 4 Estações</span>
+                <span class="nivel-desc">Vê o termómetro e veste o Leo para cada estação.</span>
+            </span>
+            <span class="nivel-seta" aria-hidden="true">›</span>
+        </button>
+
+        <button class="btn-nivel-menu modo-malucos" onclick="iniciarJogo(2)">
+            <span class="nivel-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                </svg>
+            </span>
+            <span class="nivel-text">
+                <span class="nivel-titulo">Dias Malucos</span>
+                <span class="nivel-desc">Tempo surpresa! Descobre a roupa sem ver o termómetro.</span>
+            </span>
+            <span class="nivel-seta" aria-hidden="true">›</span>
+        </button>
+    </div>
+</div>
 
         <!-- ECRÃ 2: O JOGO -->
         <div id="ecra-jogo" class="ecra">
             <!-- BARRINHA DE NAVEGAÇÃO UNIFICADA -->
             <div class="container-nav-jogo">
-                <button class="btn-voltar-menu" onclick="voltarAoMenu()"><span>🔄</span><span>Menu</span></button>
+                <button class="btn-voltar-menu" onclick="voltarAoMenu()">
+					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+					</svg>
+					<span>Menu</span>
+				</button>
                 
                 <!-- Score-container movido para dentro da barra de navegação! -->
                 <div class="score-container">
-                    <div class="badge badge-ronda">⭐ Ronda: <span id="val-progresso">1</span>/4</div>
-                    <div class="badge badge-erros">❌ Erros: <span id="val-erros">0</span></div>
+                    <div class="badge badge-ronda">
+					<svg viewBox="0 0 24 24" width="18" height="18" fill="#fbc531" stroke="#e1b12c" stroke-width="1.8" stroke-linejoin="round">
+						<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+					</svg>
+					Ronda: <span id="val-progresso">1</span>/4
+				</div>
                 </div>
 
                 <div class="info-nivel" id="info-nivel">Fase 1</div>
@@ -525,7 +778,7 @@
                 <!-- Termómetro -->
                 <div class="termometro-container">
                     <div class="barra-temp">
-                        <div class="marcador-temp" id="marcador-temp">😐</div>
+                        <div class="marcador-temp" id="marcador-temp"></div>
                     </div>
                 </div>
 
@@ -533,25 +786,173 @@
                 <div class="cenario-window" id="cenario-window">
                     <div class="nome-estacao" id="nome-estacao">A carregar...</div>
                     
-                    <div class="leo-container" id="leo-container">
-                        <img src="img/menino.png" alt="O Leo" class="leo-img" id="leo-img" width="220" height="350" fetchpriority="high">
-                        
-                        <!-- Roupas Sobrepostas -->
-                        <div class="roupa-vestida" id="peca-cabeca"></div>
-                        <div class="roupa-vestida" id="peca-olhos"></div>
-                        <div class="roupa-vestida" id="peca-pescoco"></div>
-                        <div class="roupa-vestida" id="peca-tronco"></div>
-                        <div class="roupa-vestida" id="peca-pernas"></div>
-                    </div>
+					<div class="nuvem-fx nuvem-1" aria-hidden="true">
+						<svg viewBox="0 0 100 50" width="100%" fill="white">
+							<path d="M25 42h52a16 16 0 0 0 2-31.8A20 20 0 0 0 40.5 14 14 14 0 0 0 25 42z"/>
+						</svg>
+					</div>
+					<div class="nuvem-fx nuvem-2" aria-hidden="true">
+						<svg viewBox="0 0 100 50" width="100%" fill="white">
+							<path d="M25 42h52a16 16 0 0 0 2-31.8A20 20 0 0 0 40.5 14 14 14 0 0 0 25 42z"/>
+						</svg>
+					</div>
+					
+					<div class="leo-container" id="leo-container">
+						<svg id="leo-svg" viewBox="0 0 220 350" class="leo-img" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O Leo">
+							<defs>
+								<linearGradient id="peleGrad" x1="0" y1="0" x2="0" y2="1">
+									<stop offset="0%" stop-color="#ffd5b8"/>
+									<stop offset="100%" stop-color="#f4b18a"/>
+								</linearGradient>
+								<linearGradient id="cabeloGrad" x1="0" y1="0" x2="0" y2="1">
+									<stop offset="0%" stop-color="#7a4424"/>
+									<stop offset="100%" stop-color="#562c14"/>
+								</linearGradient>
+							</defs>
+
+							<!-- CAMADA 0: CORPO BASE DO LEO -->
+							<g id="leo-corpo">
+								<!-- Orelhas -->
+								<ellipse cx="64" cy="112" rx="11" ry="14" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+								<ellipse cx="156" cy="112" rx="11" ry="14" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+								<path d="M62 108c-2 2-2 6 1 8" fill="none" stroke="#c9805b" stroke-width="2" stroke-linecap="round"/>
+								<path d="M158 108c2 2 2 6-1 8" fill="none" stroke="#c9805b" stroke-width="2" stroke-linecap="round"/>
+
+								<!-- Braços (mais baixos e escondidos dentro dos ombros) -->
+								<path d="M78 178 L52 232" stroke="#7a4424" stroke-width="20" stroke-linecap="round"/>
+								<path d="M78 178 L52 232" stroke="url(#peleGrad)" stroke-width="15" stroke-linecap="round"/>
+								<path d="M142 178 L168 232" stroke="#7a4424" stroke-width="20" stroke-linecap="round"/>
+								<path d="M142 178 L168 232" stroke="url(#peleGrad)" stroke-width="15" stroke-linecap="round"/>
+								
+								<!-- Mãos -->
+								<circle cx="50" cy="238" r="10" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+								<circle cx="170" cy="238" r="10" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+
+								<!-- Pernas -->
+								<rect x="82" y="256" width="22" height="58" rx="9" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+								<rect x="116" y="256" width="22" height="58" rx="9" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+								<!-- Pés -->
+								<ellipse cx="86" cy="318" rx="16" ry="9" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+								<ellipse cx="134" cy="318" rx="16" ry="9" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+
+								<!-- Roupa interior / pijama base azul-claro com ombros arredondados -->
+								<path d="M74 166 Q110 158 146 166 Q158 172 166 196 L150 206 L142 186 L146 236 L74 236 L78 186 L70 206 L54 196 Q62 172 74 166 Z"
+									  fill="#9fd3f2" stroke="#4f7c9b" stroke-width="2.5" stroke-linejoin="round"/>
+								<path d="M74 234 L146 234 L148 274 L115 274 L110 256 L105 274 L72 274 Z"
+									  fill="#9fd3f2" stroke="#4f7c9b" stroke-width="2.5" stroke-linejoin="round"/>
+
+								<!-- Pescoço -->
+								<rect x="97" y="146" width="26" height="22" rx="6" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+
+								<!-- Cabeça -->
+								<ellipse cx="110" cy="106" rx="46" ry="44" fill="url(#peleGrad)" stroke="#7a4424" stroke-width="2.5"/>
+
+								<!-- Cabelo castanho -->
+								<path d="M65 104 C58 66, 78 40, 112 40 C138 40, 158 58, 156 102 C152 94, 145 84, 136 74 C122 86, 102 90, 90 88 C94 80, 98 76, 98 76 C84 82, 72 86, 65 104 Z"
+									  fill="url(#cabeloGrad)" stroke="#4a230e" stroke-width="2.5" stroke-linejoin="round"/>
+								<!-- Pequena madeixa no topo -->
+								<path d="M128 43 C134 34, 142 36, 138 46" fill="url(#cabeloGrad)" stroke="#4a230e" stroke-width="2.2" stroke-linecap="round"/>
+
+								<!-- Sobrancelhas -->
+								<path d="M84 90 Q91 86 98 89" fill="none" stroke="#4a230e" stroke-width="3.5" stroke-linecap="round"/>
+								<path d="M122 89 Q129 86 136 90" fill="none" stroke="#4a230e" stroke-width="3.5" stroke-linecap="round"/>
+
+								<!-- Olhos -->
+								<circle cx="91" cy="105" r="7.5" fill="#ffffff" stroke="#4a230e" stroke-width="1.8"/>
+								<circle cx="91" cy="105" r="5" fill="#4a2511"/>
+								<circle cx="89" cy="103" r="1.8" fill="#ffffff"/>
+
+								<circle cx="129" cy="105" r="7.5" fill="#ffffff" stroke="#4a230e" stroke-width="1.8"/>
+								<circle cx="129" cy="105" r="5" fill="#4a2511"/>
+								<circle cx="127" cy="103" r="1.8" fill="#ffffff"/>
+
+								<!-- Bochechas rosadas -->
+								<ellipse cx="81" cy="119" rx="8" ry="4.5" fill="#f08066" opacity="0.55"/>
+								<ellipse cx="139" cy="119" rx="8" ry="4.5" fill="#f08066" opacity="0.55"/>
+
+								<!-- Nariz e sorriso -->
+								<path d="M110 107 Q106 113 111 115" fill="none" stroke="#a6603e" stroke-width="2" stroke-linecap="round"/>
+								<path d="M100 125 Q110 132 120 125" fill="none" stroke="#6d3a1f" stroke-width="2.5" stroke-linecap="round"/>
+							</g>
+
+							<!-- CAMADA 1: PERNAS (Calças e Calções) -->
+							<g id="svg-calcas" class="camada-roupa" style="display:none;">
+								<path d="M74 234 L146 234 L148 312 L117 312 L110 258 L103 312 L72 312 Z" fill="#2e8b7d" stroke="#1b5e54" stroke-width="2.5" stroke-linejoin="round"/>
+								<line x1="110" y1="234" x2="110" y2="258" stroke="#1b5e54" stroke-width="2"/>
+								<rect x="74" y="232" width="72" height="10" rx="3" fill="#267367" stroke="#1b5e54" stroke-width="2"/>
+							</g>
+
+							<g id="svg-calcoes" class="camada-roupa" style="display:none;">
+								<path d="M74 234 L146 234 L150 280 L115 280 L110 258 L105 280 L70 280 Z" fill="#6ab04c" stroke="#44782e" stroke-width="2.5" stroke-linejoin="round"/>
+								<rect x="74" y="232" width="72" height="10" rx="3" fill="#589a3c" stroke="#44782e" stroke-width="2"/>
+								<line x1="110" y1="242" x2="110" y2="258" stroke="#44782e" stroke-width="2"/>
+							</g>
+
+							<!-- CAMADA 2: T-SHIRT com ombros arredondados -->
+							<g id="svg-tshirt" class="camada-roupa" style="display:none;">
+								<path d="M72 164 Q110 156 148 164 Q162 172 170 198 L152 208 L142 186 L146 238 L74 238 L78 186 L68 208 L50 198 Q58 172 72 164 Z"
+									  fill="#ff9f68" stroke="#c86432" stroke-width="2.5" stroke-linejoin="round"/>
+								<path d="M94 162 Q110 174 126 162" fill="none" stroke="#c86432" stroke-width="2.5" stroke-linecap="round"/>
+							</g>
+
+							<!-- CAMADA 2: CAMISOLA com ombros arredondados -->
+							<g id="svg-camisola" class="camada-roupa" style="display:none;">
+								<path d="M72 164 Q110 156 148 164 Q162 172 176 228 L156 236 L142 190 L146 240 L74 240 L78 190 L64 236 L44 228 Q58 172 72 164 Z"
+									  fill="#feca57" stroke="#c7921e" stroke-width="2.5" stroke-linejoin="round"/>
+								<rect x="74" y="230" width="72" height="10" rx="3" fill="#ff6b6b" stroke="#c23616" stroke-width="2"/>
+								<path d="M94 162 Q110 174 126 162" fill="none" stroke="#c23616" stroke-width="4" stroke-linecap="round"/>
+							</g>
+
+							<!-- CAMADA 2: CASACO com ombros arredondados -->
+							<g id="svg-casaco" class="camada-roupa" style="display:none;">
+								<path d="M72 164 Q110 156 148 164 Q162 172 176 230 L156 238 L142 192 L149 246 L71 246 L78 192 L64 238 L44 230 Q58 172 72 164 Z"
+									  fill="#48a8f5" stroke="#1f6cb0" stroke-width="2.5" stroke-linejoin="round"/>
+								<!-- Fecho central e riscas acolchoadas -->
+								<line x1="110" y1="162" x2="110" y2="246" stroke="#1f6cb0" stroke-width="2.5"/>
+								<line x1="76" y1="194" x2="144" y2="194" stroke="#1f6cb0" stroke-width="1.8" opacity="0.6"/>
+								<line x1="74" y1="218" x2="146" y2="218" stroke="#1f6cb0" stroke-width="1.8" opacity="0.6"/>
+							</g>
+
+							<!-- CAMADA 3: PESCOÇO (Cachecol) -->
+							<g id="svg-cachecol" class="camada-roupa" style="display:none;">
+								<rect x="78" y="154" width="64" height="18" rx="9" fill="#eb4d4b" stroke="#b33939" stroke-width="2.2"/>
+								<path d="M120 170 L138 170 L142 214 L124 214 Z" fill="#eb4d4b" stroke="#b33939" stroke-width="2.2" stroke-linejoin="round"/>
+								<line x1="126" y1="214" x2="126" y2="222" stroke="#b33939" stroke-width="2.2" stroke-linecap="round"/>
+								<line x1="133" y1="214" x2="133" y2="222" stroke="#b33939" stroke-width="2.2" stroke-linecap="round"/>
+								<line x1="140" y1="214" x2="140" y2="222" stroke="#b33939" stroke-width="2.2" stroke-linecap="round"/>
+							</g>
+
+							<!-- CAMADA 4: OLHOS (Óculos de sol) -->
+							<g id="svg-oculos" class="camada-roupa" style="display:none;">
+								<path d="M74 96 L104 96 Q106 112 91 114 Q76 112 74 96 Z" fill="#1e272e" stroke="#000000" stroke-width="2.2"/>
+								<path d="M116 96 L146 96 Q144 112 129 114 Q114 112 116 96 Z" fill="#1e272e" stroke="#000000" stroke-width="2.2"/>
+								<line x1="104" y1="99" x2="116" y2="99" stroke="#000000" stroke-width="2.5"/>
+								<line x1="80" y1="100" x2="86" y2="106" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+								<line x1="122" y1="100" x2="128" y2="106" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+							</g>
+
+							<!-- CAMADA 5: CABEÇA (Gorro) -->
+							<g id="svg-gorro" class="camada-roupa" style="display:none;">
+								<circle cx="110" cy="30" r="9" fill="#fbc531" stroke="#b7860b" stroke-width="2.2"/>
+								<path d="M62 78 C62 44, 84 32, 110 32 C136 32, 158 44, 158 78 Z" fill="#fbc531" stroke="#b7860b" stroke-width="2.5" stroke-linejoin="round"/>
+								<rect x="58" y="68" width="104" height="18" rx="9" fill="#e1b12c" stroke="#b7860b" stroke-width="2.5"/>
+							</g>
+						</svg>
+					</div>
                 </div>
             </div>
-
+			<div class="feedback-dica" id="feedback-dica"></div>
             <!-- Guarda-Roupa -->
             <div class="armario-container" id="armario-container">
                 <!-- Gerado via JS -->
             </div>
             
-            <button class="btn-validar" id="btn-validar" onclick="validarRoupa()">ESTOU PRONTO! ✨</button>
+            <button class="btn-validar" id="btn-validar" onclick="validarRoupa()" style="display:inline-flex; align-items:center; justify-content:center; gap:8px;">
+				ESTOU PRONTO!
+				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+				</svg>
+			</button>
 
         </div>
 
@@ -559,11 +960,21 @@
         <div id="ecra-fim" class="ecra">
             <h2 class="end-title" id="end-title-text">Missão Cumprida! 🎉</h2>
             <div class="end-stats">
-                Completaste o ano todo!<br>
-                Tiveste <strong id="final-erros" style="color:#ff4757">0</strong> erros.
-            </div>
-            <button class="btn-reiniciar" onclick="iniciarJogo(currentLevel)">JOGAR NOVAMENTE 🔄</button>
-            <button class="btn-reiniciar btn-menu" onclick="voltarAoMenu()">VOLTAR AO MENU 🏠</button>
+				Completaste as 4 estações!<br>
+				Ajudaste o Leo a vestir-se muito bem!
+			</div>
+            <button class="btn-reiniciar" onclick="iniciarJogo(currentLevel)" style="align-items:center;">
+				JOGAR NOVAMENTE
+				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+				</svg>
+			</button>
+			<button class="btn-reiniciar btn-menu" onclick="voltarAoMenu()" style="align-items:center;">
+				VOLTAR AO MENU
+				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+				</svg>
+			</button>
         </div>
     </div>
 </main>
@@ -582,31 +993,39 @@
         document.getElementById('overlay').classList.toggle('active');
         document.getElementById('hamburgerBtn').classList.toggle('open');
     }
+	
+const SVGS = {
+    frio: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1e88e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="#e3f2fd"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 16c.8-.8 1.5.8 2.3 0s1.5.8 2.4 0 1.5.8 2.3 0"/></svg>`,
+    calor: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#e65100" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="#fff3e0"/><path d="M9 10h.01M15 10h.01"/><path d="M9 15.5c1 1.2 5 1.2 6 0"/><path d="M18.5 6.5c0 1.2-1 2-1.5 2s-1.5-.8-1.5-2 1.5-3 1.5-3 1.5 1.8 1.5 3z" fill="#29b6f6" stroke="#0288d1" stroke-width="1.2"/></svg>`,
+    ideal: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2e7d32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="#e8f5e9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14.2c1 2 6 2 7 0"/></svg>`,
+    interrogacao: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a55eea" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.2" r="0.6" fill="#a55eea"/></svg>`,
+    trofeu: `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4" fill="#fef3c7"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z" fill="#fbbf24"/><path d="M12 16v4M8 20h8"/></svg>`,
+    floco: `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>`,
+    folha: `<svg viewBox="0 0 24 24" width="26" height="26" fill="#e67e22" stroke="#a04000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12" fill="none"/></svg>`,
+    petala: `<svg viewBox="0 0 24 24" width="22" height="22" fill="#f48fb1" stroke="#c2185b" stroke-width="1.2"><path d="M12 3c3 0 5 2.5 5 5.5 0 4-5 11.5-5 11.5S7 12.5 7 8.5C7 5.5 9 3 12 3z"/></svg>`,
+    sol: `<svg viewBox="0 0 24 24" width="44" height="44" fill="#fbc531" stroke="#e1b12c" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>`
+};	
 
     /* =========================================
        DADOS DO JOGO
        ========================================= */
-    // As Estações definem a temperatura ambiente (0 = Conforto).
-    // O objetivo é que: Temperatura Base + Valor das Roupas = 0
-    const estacoes =[
-        { id: "inverno", nome: "Inverno Frio", tempBase: -3, css: "bg-inverno", fx: "❄️" },
-        { id: "outono", nome: "Outono Fresco", tempBase: -1, css: "bg-outono", fx: "🍂" },
-        { id: "primavera", nome: "Primavera Boa", tempBase: 0, css: "bg-primavera", fx: "🌸" },
-        { id: "verao", nome: "Verão Quente", tempBase: 2, css: "bg-verao", fx: "☀️" }
-    ];
+    const estacoes = [
+		{ id: "inverno", nome: "Inverno Frio", tempBase: -3, css: "bg-inverno", fx: "floco" },
+		{ id: "outono", nome: "Outono Fresco", tempBase: -1, css: "bg-outono", fx: "folha" },
+		{ id: "primavera", nome: "Primavera Boa", tempBase: 0, css: "bg-primavera", fx: "petala" },
+		{ id: "verao", nome: "Verão Quente", tempBase: 2, css: "bg-verao", fx: "sol" }
+	];
 
-    // scale: 1 é o tamanho normal. 0.8 é mais pequeno. 1.2 é maior.
-    // ajusteY: "-20px" sobe a peça. "20px" desce a peça.
-    const guardaRoupa =[
-        { id: "casaco", img: "img/casaco.svg", slot: "tronco", temp: 2, escala: 0.8, ajusteY: "-5px" },
-        { id: "camisola", img: "img/sweatshirt.svg", slot: "tronco", temp: 1, escala: 0.8, ajusteY: "-1px" },
-        { id: "tshirt", img: "img/tshirt.svg", slot: "tronco", temp: 0, escala: 0.8, ajusteY: "0px" }, 
-        { id: "calcas", img: "img/calcas.svg", slot: "pernas", temp: 1, escala: 0.8, ajusteY: "35px" },
-        { id: "calcoes", img: "img/calcoes.svg", slot: "pernas", temp: -1, escala: 0.5, ajusteY: "25px" }, 
-        { id: "gorro", img: "img/gorro.svg", slot: "cabeca", temp: 1, escala: 0.75, ajusteY: "-45px" },
-        { id: "cachecol", img: "img/cachecol.svg", slot: "pescoco", temp: 1, escala: 0.7, ajusteY: "40px" },
-        { id: "oculos", img: "img/oculos.svg", slot: "olhos", temp: -1, escala: 0.5, ajusteY: "-30px" }
-    ];
+	const guardaRoupa = [
+		{ id: "casaco",   slot: "tronco",  temp: 2  },
+		{ id: "camisola", slot: "tronco",  temp: 1  },
+		{ id: "tshirt",   slot: "tronco",  temp: 0  },
+		{ id: "calcas",   slot: "pernas",  temp: 1  },
+		{ id: "calcoes",  slot: "pernas",  temp: -1 },
+		{ id: "gorro",    slot: "cabeca",  temp: 1  },
+		{ id: "cachecol", slot: "pescoco", temp: 1  },
+		{ id: "oculos",   slot: "olhos",   temp: -1 }
+	];
 
     /* =========================================
        VARIÁVEIS GLOBAIS
@@ -614,7 +1033,7 @@
     const TOTAL_RONDAS = 4;
     let currentLevel = 1;
     let rondaAtual = 1;
-    let errorsCount = 0;
+
     
     let estacaoAtual = null;
     let roupasVestidas = {}; // Guarda a peça vestida em cada slot
@@ -622,7 +1041,6 @@
     let fxInterval; // Animação do clima
 
     const elProgresso = document.getElementById('val-progresso');
-    const elErros = document.getElementById('val-erros');
     const elProgressFill = document.getElementById('progress-fill');
     
     const cenarioWindow = document.getElementById('cenario-window');
@@ -632,6 +1050,8 @@
     const marcadorTemp = document.getElementById('marcador-temp');
     const armarioContainer = document.getElementById('armario-container');
     const btnValidar = document.getElementById('btn-validar');
+	const elDica = document.getElementById('feedback-dica');
+	let revelarTermometro = false;
 
     function mostrarEcra(id) {
         document.querySelectorAll('.ecra').forEach(e => e.style.display = 'none');
@@ -647,108 +1067,124 @@
     /* =========================================
        FLUXO DO JOGO
        ========================================= */
-    function iniciarJogo(nivel) {
-        currentLevel = nivel;
-        rondaAtual = 1;
-        errorsCount = 0;
-        
-        ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
-        
-        // Atualiza a etiqueta do nível no topo do ecrã!
-        const infoNivel = document.getElementById('info-nivel');
-        if (nivel === 1) {
-            infoNivel.textContent = "As 4 Estações";
-        } else if (nivel === 2) {
-            infoNivel.textContent = "Dias Malucos";
-        }
+function iniciarJogo(nivel) {
+    currentLevel = nivel;
+    rondaAtual = 1;
+    
+    ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
+    
+    const infoNivel = document.getElementById('info-nivel');
+    infoNivel.textContent = (nivel === 1) ? "As 4 Estações" : "Dias Malucos";
 
-        criarArmario();
-        atualizarPlacar();
-        mostrarEcra('ecra-jogo');
-        prepararRonda();
+    criarArmario();
+    atualizarPlacar();
+    mostrarEcra('ecra-jogo');
+    prepararRonda();
+}
+
+function atualizarPlacar() {
+    elProgresso.textContent = rondaAtual;
+    elProgressFill.style.width = `${((rondaAtual - 1) / TOTAL_RONDAS) * 100}%`;
+}
+
+function mostrarDica(texto, tipo = '') {
+    elDica.textContent = texto;
+    elDica.className = 'feedback-dica visivel' + (tipo ? ` ${tipo}` : '');
+}
+
+function esconderDica() {
+    elDica.textContent = '';
+    elDica.className = 'feedback-dica';
+}
+
+// Recortes (viewBox) exatos para cada peça aparecer centrada e grande no botão
+const ICON_VIEWBOX = {
+    casaco:   "38 152 144 100",
+    camisola: "38 152 144 96",
+    tshirt:   "44 152 132 92",
+    calcas:   "64 226 92 92",
+    calcoes:  "62 226 96 62",
+    gorro:    "50 18 120 74",
+    cachecol: "70 148 80 80",
+    oculos:   "66 86 88 38"
+};
+
+function criarArmario() {
+    armarioContainer.innerHTML = '';
+    guardaRoupa.forEach(roupa => {
+        let btn = document.createElement('button');
+        btn.className = 'btn-roupa';
+        btn.id = `btn-${roupa.id}`;
+        btn.setAttribute('aria-label', roupa.id);
+
+        // Copia o desenho exato da camada do Leo para dentro do botão
+        const camadaOriginal = document.getElementById(`svg-${roupa.id}`);
+        const vb = ICON_VIEWBOX[roupa.id] || "0 0 220 350";
+        const conteudoSvg = camadaOriginal ? camadaOriginal.innerHTML : '';
+
+        btn.innerHTML = `
+            <svg viewBox="${vb}" width="82%" height="82%" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;">
+                ${conteudoSvg}
+            </svg>
+        `;
+
+        btn.onclick = () => alternarRoupa(roupa, btn);
+        armarioContainer.appendChild(btn);
+    });
+}
+
+function prepararRonda() {
+    esconderDica();
+    revelarTermometro = (currentLevel === 1);
+
+    roupasVestidas = {};
+    // Esconde todas as camadas de roupa dentro do SVG do Leo
+    document.querySelectorAll('#leo-svg .camada-roupa').forEach(g => g.style.display = 'none');
+    document.querySelectorAll('.btn-roupa').forEach(b => b.classList.remove('usando'));
+
+    if (currentLevel === 1) {
+        const ordem = [1, 0, 2, 3];
+        estacaoAtual = estacoes[ordem[rondaAtual - 1]];
+    } else {
+        estacaoAtual = estacoes[Math.floor(Math.random() * estacoes.length)];
     }
 
-    function atualizarPlacar() {
-        elErros.textContent = errorsCount;
-        elProgresso.textContent = rondaAtual;
-        elProgressFill.style.width = `${((rondaAtual - 1) / TOTAL_RONDAS) * 100}%`;
-    }
-
-    function criarArmario() {
-        armarioContainer.innerHTML = '';
-        guardaRoupa.forEach(roupa => {
-            let btn = document.createElement('button');
-            btn.className = 'btn-roupa';
-            btn.id = `btn-${roupa.id}`;
-            btn.innerHTML = `<img src="${roupa.img}" style="width: 80%; height: 80%; object-fit: contain;">`;
-            btn.onclick = () => alternarRoupa(roupa, btn);
-            armarioContainer.appendChild(btn);
-        });
-    }
-
-    function prepararRonda() {
-        btnValidar.classList.remove('visivel');
-        
-        // Limpar roupas do menino
-        roupasVestidas = {};
-        document.querySelectorAll('.roupa-vestida').forEach(el => {
-            el.textContent = '';
-            el.style.display = 'none';
-        });
-        document.querySelectorAll('.btn-roupa').forEach(b => b.classList.remove('usando'));
-
-        // Escolher Estação
-        if (currentLevel === 1) {
-            // Nível 1: Sequência Normal (Outono, Inverno, Primavera, Verão)
-            const ordem = [1, 0, 2, 3]; // Índices da array estacoes
-            estacaoAtual = estacoes[ordem[rondaAtual - 1]];
-        } else {
-            // Nível 2: Aleatório
-            estacaoAtual = estacoes[Math.floor(Math.random() * estacoes.length)];
-        }
-
-        // Aplicar cenário
-        cenarioWindow.className = `cenario-window ${estacaoAtual.css}`;
-        nomeEstacao.textContent = estacaoAtual.nome;
-        
-        // Efeitos climáticos
-        iniciarClima(estacaoAtual.fx);
-
-        calcularTemperatura();
-    }
+    cenarioWindow.className = `cenario-window ${estacaoAtual.css}`;
+    nomeEstacao.textContent = estacaoAtual.nome;
+    iniciarClima(estacaoAtual.fx);
+    calcularTemperatura();
+}
 
     /* =========================================
        MECÂNICA DE VESTIR E TERMÓMETRO
        ========================================= */
-    function alternarRoupa(roupa, btn) {
-        tocarSom('flip');
-        let slotEl = document.getElementById(`peca-${roupa.slot}`);
+function alternarRoupa(roupa, btn) {
+    tocarSom('flip');
+    esconderDica();
+    if (currentLevel === 2) revelarTermometro = false;
 
-        // Se a roupa já está vestida, tira-a
-        if (roupasVestidas[roupa.slot] && roupasVestidas[roupa.slot].id === roupa.id) {
-            delete roupasVestidas[roupa.slot];
-            btn.classList.remove('usando');
-            slotEl.style.display = 'none';
-            slotEl.textContent = '';
-        } 
-        // Senão, veste-a (substituindo a anterior se existir)
-        else {
-            // Tira a classe 'usando' de todas as peças deste slot
-            guardaRoupa.filter(r => r.slot === roupa.slot).forEach(r => {
-                document.getElementById(`btn-${r.id}`).classList.remove('usando');
-            });
-            
-            roupasVestidas[roupa.slot] = roupa;
-            btn.classList.add('usando');
+    const camada = document.getElementById(`svg-${roupa.id}`);
 
-            slotEl.style.setProperty('--escala', roupa.escala || 1);
-            slotEl.style.setProperty('--ajusteY', roupa.ajusteY || "0px");
-            slotEl.innerHTML = `<img src="${roupa.img}" style="width: 100%; height: 100%; object-fit: contain;">`;
-            slotEl.style.display = 'block';
-        }
+    // Se já está vestida, tira-a
+    if (roupasVestidas[roupa.slot] && roupasVestidas[roupa.slot].id === roupa.id) {
+        delete roupasVestidas[roupa.slot];
+        btn.classList.remove('usando');
+        if (camada) camada.style.display = 'none';
+    } else {
+        // Retira a peça anterior do mesmo slot
+        guardaRoupa.filter(r => r.slot === roupa.slot).forEach(r => {
+            document.getElementById(`btn-${r.id}`).classList.remove('usando');
+            const antiga = document.getElementById(`svg-${r.id}`);
+            if (antiga) antiga.style.display = 'none';
+        });
 
-        calcularTemperatura();
+        roupasVestidas[roupa.slot] = roupa;
+        btn.classList.add('usando');
+        if (camada) camada.style.display = 'inline';
     }
+
+    calcularTemperatura();
+}
 
     function calcularTemperatura() {
         let tempRoupas = 0;
@@ -760,93 +1196,95 @@
         atualizarTermometroBoneco();
     }
 
-    function atualizarTermometroBoneco() {
-        // Limite visual da temperatura entre -3 e +3
-        let tempVisual = Math.max(-3, Math.min(3, tempAtual));
-        
-        // Mover o Termómetro (0% é no topo/quente, 100% no fundo/frio)
-        // tempVisual: -3 (fundo), 0 (meio), +3 (topo)
-        let percentagem = ((3 - tempVisual) / 6) * 100;
-        marcadorTemp.style.top = `calc(${percentagem}% - 20px)`;
+function atualizarTermometroBoneco() {
+    leoContainer.classList.remove('shivering', 'sweating');
+    marcadorTemp.classList.remove('misterio');
 
-        // Resetar estados do Leo
-        leoContainer.classList.remove('shivering', 'sweating');
-        
-        if (tempAtual < 0) {
-            marcadorTemp.textContent = "🥶";
-            leoContainer.classList.add('shivering');
-            btnValidar.classList.remove('visivel');
-        } else if (tempAtual > 0) {
-            marcadorTemp.textContent = "🥵";
-            leoContainer.classList.add('sweating');
-            btnValidar.classList.remove('visivel');
-        } else {
-            // PERFEITO! Temp == 0
-            marcadorTemp.textContent = "😊";
-            btnValidar.classList.add('visivel');
-            tocarSom('encaixe');
-        }
+    if (currentLevel === 2 && !revelarTermometro) {
+        marcadorTemp.style.top = `calc(50% - 20px)`;
+        marcadorTemp.innerHTML = SVGS.interrogacao;
+        marcadorTemp.classList.add('misterio');
+        return;
     }
 
-    function validarRoupa() {
-        if (tempAtual === 0) {
-            // Acertou!
-            tocarSom('acerto');
-            btnValidar.classList.remove('visivel');
-            
-            setTimeout(() => {
-                rondaAtual++;
-                if (rondaAtual > TOTAL_RONDAS) {
-                    finalizarJogo();
-                } else {
-                    atualizarPlacar();
-                    prepararRonda();
-                }
-            }, 1000);
-        } else {
-            // Errou (Teoricamente o botão só aparece a 0, mas por segurança)
-            errorsCount++;
-            atualizarPlacar();
-            tocarSom('erro');
-        }
+    let tempVisual = Math.max(-3, Math.min(3, tempAtual));
+    let percentagem = ((3 - tempVisual) / 6) * 100;
+    marcadorTemp.style.top = `calc(${percentagem}% - 20px)`;
+    
+    if (tempAtual < 0) {
+        marcadorTemp.innerHTML = SVGS.frio;
+        leoContainer.classList.add('shivering');
+    } else if (tempAtual > 0) {
+        marcadorTemp.innerHTML = SVGS.calor;
+        leoContainer.classList.add('sweating');
+    } else {
+        marcadorTemp.innerHTML = SVGS.ideal;
     }
+}
+
+function validarRoupa() {
+    if (currentLevel === 2) {
+        revelarTermometro = true;
+        atualizarTermometroBoneco();
+    }
+
+    if (tempAtual === 0) {
+        tocarSom('acerto');
+        mostrarDica("Perfeito! O Leo está mesmo confortável!", "ideal");
+        
+        setTimeout(() => {
+            rondaAtual++;
+            if (rondaAtual > TOTAL_RONDAS) {
+                finalizarJogo();
+            } else {
+                atualizarPlacar();
+                prepararRonda();
+            }
+        }, 1100);
+    } else if (tempAtual < 0) {
+        tocarSom('erro');
+        mostrarDica("O Leo ainda tem frio! Veste mais roupa quente.", "frio");
+    } else {
+        tocarSom('erro');
+        mostrarDica("O Leo está com calor! Tira roupa quente ou põe roupa fresca.", "calor");
+    }
+}
 
     /* =========================================
        EFEITOS DE CLIMA E SOM
        ========================================= */
-    function iniciarClima(emojiFx) {
-        clearInterval(fxInterval);
-        document.querySelectorAll('.clima-fx').forEach(el => el.remove());
-        
-        if (emojiFx === "🌸" || emojiFx === "☀️") return; // Primavera e Verão limpos (para não poluir)
+function iniciarClima(tipoFx) {
+    clearInterval(fxInterval);
+    document.querySelectorAll('.clima-fx').forEach(el => el.remove());
 
-        fxInterval = setInterval(() => {
-            let gota = document.createElement('div');
-            gota.className = 'clima-fx';
-            gota.textContent = emojiFx;
-            gota.style.left = Math.random() * 100 + "%";
-            gota.style.animationDuration = (Math.random() * 2 + 2) + "s";
-            cenarioWindow.appendChild(gota);
-            
-            setTimeout(() => gota.remove(), 4000);
-        }, 500);
+    if (tipoFx === "sol") {
+        let sol = document.createElement('div');
+        sol.className = 'clima-fx clima-sol';
+        sol.innerHTML = SVGS.sol;
+        cenarioWindow.appendChild(sol);
+        return;
     }
 
-    function finalizarJogo() {
-        clearInterval(fxInterval);
-        elProgressFill.style.width = `100%`;
-        mostrarEcra('ecra-fim');
+    fxInterval = setInterval(() => {
+        let gota = document.createElement('div');
+        gota.className = 'clima-fx';
+        gota.innerHTML = SVGS[tipoFx] || '';
+        gota.style.left = Math.random() * 95 + "%";
+        gota.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+        cenarioWindow.appendChild(gota);
         
-        document.getElementById('final-erros').textContent = errorsCount;
+        setTimeout(() => gota.remove(), 4500);
+    }, 600);
+}
 
-        if (errorsCount === 0) {
-            document.getElementById('end-title-text').textContent = "PERFEITO! 🏆";
-            tocarSom('vitoria'); dispararConfetis();
-        } else {
-            document.getElementById('end-title-text').textContent = "MUITO BEM! 🎉";
-            tocarSom('vitoria'); dispararConfetis();
-        }
-    }
+function finalizarJogo() {
+    clearInterval(fxInterval);
+    elProgressFill.style.width = `100%`;
+    mostrarEcra('ecra-fim');
+    document.getElementById('end-title-text').innerHTML = `PERFEITO! ${SVGS.trofeu}`;
+    tocarSom('vitoria');
+    dispararConfetis();
+}
 
 	/* =========================================
        ÁUDIO SEGURO E COMPATÍVEL (LAZY INITIALIZATION)
