@@ -1498,23 +1498,45 @@ function finalizarJogo() {
         const finalErros = document.getElementById('final-erros');
         if (finalErros) finalErros.textContent = erradas;
 
+        const todas = obterTodasQuestoesBanco();
+        const dominadas = obterQuestoesAcertadas().length;
+
         // Atualiza o estatuto no ecrã final com o progresso acumulado
         const endStats = document.querySelector('#ecra-fim .end-stats');
         if (endStats) {
-            const todas = obterTodasQuestoesBanco();
-            const dominadas = obterQuestoesAcertadas().length;
+            const textoErros = erradas === 1 ? 'erro' : 'erros';
             const bonusTexto = estrelasGanhasNaSessao > 0
                 ? `<br>Conquistaste <strong>+${estrelasGanhasNaSessao} Estrelas Douradas</strong> nesta partida!`
                 : '';
 
             endStats.innerHTML = `
                 Completaste as ${totalDesafiosNivel} rondas da roleta!<br><br>
-                Tiveste <strong id="final-erros" style="color:var(--cor-erro); font-size:2rem;">${erradas}</strong> erros.${bonusTexto}<br>
+                Tiveste <strong id="final-erros" style="color:var(--cor-erro); font-size:2rem;">${erradas}</strong> ${textoErros}.${bonusTexto}<br>
                 <span style="display:inline-block; margin-top:8px; font-size:0.95rem; color:var(--azul-escuro); font-weight:800;">
                     Caderneta: Já tens ${dominadas} questões certas de ${todas.length}!
                 </span>
             `;
         }
+
+        // Atualiza o subtítulo do botão "JOGAR DE NOVO"
+		const subtituloJogarNovo = document.querySelector('#ecra-fim .botoes-acao-container .btn-acao.primario .btn-subtitulo');
+		if (subtituloJogarNovo) {
+			const restantesParaProxima = todas.length - dominadas;
+
+			if (restantesParaProxima >= totalDesafiosNivel) {
+				// Ainda há pelo menos 10 questões por descobrir
+				subtituloJogarNovo.textContent = "(questões diferentes)";
+				subtituloJogarNovo.style.display = "";
+			} else if (restantesParaProxima > 0) {
+				// Faltam entre 1 e 9 questões para completar as 200
+				const textoQuestoes = restantesParaProxima === 1 ? "questão" : "questões";
+				subtituloJogarNovo.textContent = `(já só falta${restantesParaProxima === 1 ? '' : 'm'} ${restantesParaProxima} ${textoQuestoes}!)`;
+				subtituloJogarNovo.style.display = "";
+			} else {
+				// 200/200 concluídas: esconde o subtítulo
+				subtituloJogarNovo.style.display = "none";
+			}
+		}
 
         tocarSom('vitoria');
         dispararConfetis();

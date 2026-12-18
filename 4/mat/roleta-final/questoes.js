@@ -1106,7 +1106,7 @@ const BANCO_QUESTOES_AE = {
         {
             id: 303,
             tipo: "opcoes-texto",
-            pergunta: "Qual é o <span class=\"destaque-fundo\">perímetro</span> deste retângulo com <span class=\"destaque-badge\">12 cm</span> de comprimento e <span class=\"destaque-badge\">4 cm</span> de largura?",
+            pergunta: "Qual é o <span class=\"destaque-fundo\">perímetro</span> deste retângulo?",
             imagemPergunta: svgDataUri(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 166" width="340" height="166">
                     <rect x="4" y="4" width="332" height="158" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>

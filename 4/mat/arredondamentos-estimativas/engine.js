@@ -921,7 +921,14 @@ function finalizarJogo() {
     setTimeout(() => {
         mostrarEcra('ecra-fim');
         const finalErros = document.getElementById('final-erros');
-        if (finalErros) finalErros.textContent = erradas;
+        if (finalErros) {
+            finalErros.textContent = erradas;
+            const textoErros = erradas === 1 ? 'erro' : 'erros';
+            // Atualiza o nó de texto imediatamente a seguir ao <strong id="final-erros">
+            if (finalErros.nextSibling && finalErros.nextSibling.nodeType === Node.TEXT_NODE) {
+                finalErros.nextSibling.textContent = ` ${textoErros}.`;
+            }
+        }
         tocarSom('vitoria');
         dispararConfetis();
     }, 500);

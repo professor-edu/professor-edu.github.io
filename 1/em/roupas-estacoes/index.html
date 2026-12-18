@@ -508,7 +508,14 @@
         .error-shake { animation: shakeError 0.4s ease; border-color: #ff4757 !important; background-color: #ffefef !important; }
         @keyframes shakeError { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px) rotate(-2deg); } 75% { transform: translateX(6px) rotate(2deg); } }
 
-        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+        #confetti-canvas {
+			position: absolute;
+			inset: 0; /* Ocupa exatamente o espaço do .cartao-jogo-container */
+			width: 100%;
+			height: 100%;
+			pointer-events: none;
+			z-index: 50;
+		}
 	.icon-svg-menu { width: 20px; height: 20px; display: inline-block; vertical-align: middle; object-fit: contain; }
 	.icon-svg-voltar { width: 1.3em; height: 1.3em; vertical-align: middle; margin-right:0px; object-fit: contain; }
 	.icon-svg-footer { width: 2.3em; height: 2.3em; vertical-align: middle; margin-right:5px; margin-left: 7px; object-fit: contain; }
@@ -648,6 +655,23 @@
         opacity: 1;
     }
 }
+
+		/* Confetis Limitados ao Container */
+        .confetti { 
+            position: absolute; 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 2px;
+            opacity: 0; 
+            animation: fall linear forwards; 
+            pointer-events: none;
+            z-index: 15;
+        }
+        @keyframes fall { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; } 
+            80% { opacity: 1; }
+            100% { transform: translateY(1000px) rotate(720deg); opacity: 0; } 
+        }
 	
 </style>
 </head>
@@ -673,7 +697,7 @@
 
 <main>
     <div class="cartao-jogo-container">
-        
+        <canvas id="confetti-canvas"></canvas>
         <!-- ECRÃ 1: MENU DE NÍVEIS -->
         <div id="ecra-selecao" class="ecra" style="display: flex;">
     <!-- Animação Tutorial Responsiva -->
@@ -989,9 +1013,10 @@
 			</button>
 			<button class="btn-reiniciar btn-menu" onclick="voltarAoMenu()" style="align-items:center;">
 				VOLTAR AO MENU
-				<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-					<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
-				</svg>
+				<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" style="margin-right:4px; vertical-align:middle;">
+						<path d="M3 9.5L12 3l9 6.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.5z" fill="#fff" stroke="#d35400" stroke-width="2"/>
+						<rect x="10" y="12" width="4" height="10" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+					</svg>
 			</button>
         </div>
     </div>
@@ -1027,16 +1052,36 @@ const SVGS = {
     /* =========================================
        DADOS DO JOGO
        ========================================= */
-    const estacoes = [
-		{ id: "inverno", nome: "Inverno Frio", tempBase: -3, css: "bg-inverno", fx: "floco" },
-		{ id: "outono", nome: "Outono Fresco", tempBase: -1, css: "bg-outono", fx: "folha" },
-		{ id: "primavera", nome: "Primavera Boa", tempBase: 0, css: "bg-primavera", fx: "petala" },
-		{ id: "verao", nome: "Verão Quente", tempBase: 2, css: "bg-verao", fx: "sol" }
-	];
+const estacoes = [
+    {
+        nome: "Inverno",
+        css: "bg-inverno",
+        fx: "neve",
+        baseTemp: -6 // Casaco (+3) + Calças (+1) + Gorro (+1) + Cachecol (+1) = 0
+    },
+    {
+        nome: "Outono",
+        css: "bg-outono",
+        fx: "folhas",
+        baseTemp: -3 // Camisola (+2) + Calças (+1) = 0
+    },
+    {
+        nome: "Primavera",
+        css: "bg-primavera",
+        fx: "petalas",
+        baseTemp: -1 // T-shirt (0) + Calças (+1) = 0
+    },
+    {
+        nome: "Verão",
+        css: "bg-verao",
+        fx: "sol",
+        baseTemp: 2 // T-shirt (0) + Calções (-1) + Óculos (-1) = 0
+    }
+];
 
 	const guardaRoupa = [
-		{ id: "casaco",   slot: "tronco",  temp: 2  },
-		{ id: "camisola", slot: "tronco",  temp: 1  },
+		{ id: "casaco",   slot: "tronco",  temp: 3  },
+		{ id: "camisola", slot: "tronco",  temp: 2  },
 		{ id: "tshirt",   slot: "tronco",  temp: 0  },
 		{ id: "calcas",   slot: "pernas",  temp: 1  },
 		{ id: "calcoes",  slot: "pernas",  temp: -1 },
@@ -1054,9 +1099,10 @@ const SVGS = {
 
     
     let estacaoAtual = null;
-    let roupasVestidas = {}; // Guarda a peça vestida em cada slot
-    let tempAtual = 0; // A temperatura final do menino
-    let fxInterval; // Animação do clima
+    let roupasVestidas = {};
+    let tempAtual = 0;
+    let fxInterval;
+	let ordemEstacoes = [];
 
     const elProgresso = document.getElementById('val-progresso');
     const elProgressFill = document.getElementById('progress-fill');
@@ -1077,7 +1123,7 @@ const SVGS = {
     }
 
     function voltarAoMenu() {
-        ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
+        pararConfetis();
         clearInterval(fxInterval);
         mostrarEcra('ecra-selecao');
     }
@@ -1089,7 +1135,7 @@ function iniciarJogo(nivel) {
     currentLevel = nivel;
     rondaAtual = 1;
     
-    ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
+    pararConfetis();
     
     const infoNivel = document.getElementById('info-nivel');
     infoNivel.textContent = (nivel === 1) ? "As 4 Estações" : "Dias Malucos";
@@ -1097,7 +1143,15 @@ function iniciarJogo(nivel) {
     criarArmario();
     atualizarPlacar();
     mostrarEcra('ecra-jogo');
-    prepararRonda();
+    
+	if (currentLevel === 1) {
+		ordemEstacoes = [1, 0, 2, 3]; // Ordem fixa: Outono, Inverno, Primavera, Verão
+	} else {
+		// Baralha os índices [0, 1, 2, 3] aleatoriamente (Fisher-Yates)
+		ordemEstacoes = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+	}
+	
+	prepararRonda();
 }
 
 function atualizarPlacar() {
@@ -1156,16 +1210,13 @@ function prepararRonda() {
     revelarTermometro = (currentLevel === 1);
 
     roupasVestidas = {};
-    // Esconde todas as camadas de roupa dentro do SVG do Leo
     document.querySelectorAll('#leo-svg .camada-roupa').forEach(g => g.style.display = 'none');
-    document.querySelectorAll('.btn-roupa').forEach(b => b.classList.remove('usando'));
 
-    if (currentLevel === 1) {
-        const ordem = [1, 0, 2, 3];
-        estacaoAtual = estacoes[ordem[rondaAtual - 1]];
-    } else {
-        estacaoAtual = estacoes[Math.floor(Math.random() * estacoes.length)];
-    }
+    // Mantém os botões baralhados a cada ronda
+    guardaRoupa.sort(() => Math.random() - 0.5);
+    criarArmario();
+
+    estacaoAtual = estacoes[ordemEstacoes[rondaAtual - 1]];
 
     cenarioWindow.className = `cenario-window ${estacaoAtual.css}`;
     nomeEstacao.textContent = estacaoAtual.nome;
@@ -1209,7 +1260,7 @@ function alternarRoupa(roupa, btn) {
         Object.values(roupasVestidas).forEach(r => tempRoupas += r.temp);
         
         // Temperatura final = Ambiente + Roupas
-        tempAtual = estacaoAtual.tempBase + tempRoupas;
+        tempAtual = estacaoAtual.baseTemp + tempRoupas;
         
         atualizarTermometroBoneco();
     }
@@ -1241,15 +1292,25 @@ function atualizarTermometroBoneco() {
 }
 
 function validarRoupa() {
+    if (!roupasVestidas.tronco || !roupasVestidas.pernas) {
+        mostrarDica("O Leo ainda não está vestido! Escolhe uma camisola e umas calças ou calções.");
+        return;
+    }
+
     if (currentLevel === 2) {
         revelarTermometro = true;
         atualizarTermometroBoneco();
     }
 
-    if (tempAtual === 0) {
+    // No Verão, t-shirt + calções está certo tanto COM óculos (0) como SEM óculos (+1)
+    const veraoValido = (estacaoAtual.nome === "Verão" && (tempAtual === 0 || tempAtual === 1));
+    // Nas restantes estações, aceita o alvo exato (0)
+    const acertou = (tempAtual === 0) || veraoValido;
+
+    if (acertou) {
         tocarSom('acerto');
         mostrarDica("Perfeito! O Leo está mesmo confortável!", "ideal");
-        
+
         setTimeout(() => {
             rondaAtual++;
             if (rondaAtual > TOTAL_RONDAS) {
@@ -1402,30 +1463,69 @@ function finalizarJogo() {
         }
     }
 
-    const canvasConfetti = document.getElementById('confetti-canvas');
+    const cartaoJogo = document.querySelector('.cartao-jogo-container');
+	const canvasConfetti = document.getElementById('confetti-canvas');
     const ctxConfetti = canvasConfetti.getContext('2d');
     let confetis =[];
+	let confettiAnimId = null;
+	
+    function redimensionarCanvas() {
+		if (!cartaoJogo) return;
+		canvasConfetti.width = cartaoJogo.clientWidth;
+		canvasConfetti.height = cartaoJogo.clientHeight;
+	}
+	window.addEventListener('resize', redimensionarCanvas);
 
-    function redimensionarCanvas() { canvasConfetti.width = window.innerWidth; canvasConfetti.height = window.innerHeight; }
-    window.addEventListener('resize', redimensionarCanvas);
-
-    function dispararConfetis() {
-        redimensionarCanvas(); confetis =[]; const cores =['#0091ff', '#2ed573', '#ff4757', '#ffa502', '#eccc68'];
-        for (let i = 0; i < 100; i++) {
-            confetis.push({ x: Math.random() * canvasConfetti.width, y: Math.random() * canvasConfetti.height - canvasConfetti.height, w: Math.random() * 10 + 5, h: Math.random() * 10 + 5, cor: cores[Math.floor(Math.random() * cores.length)], velY: Math.random() * 3 + 2, velX: Math.random() * 2 - 1, rotacao: Math.random() * 360, velRotacao: Math.random() * 5 - 2.5 });
-        }
-        animarConfetis();
+function pararConfetis() {
+    if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
     }
+    confetis = [];
+    ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
+}
 
-    function animarConfetis() {
-        ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height); let ativos = false;
-        confetis.forEach(c => {
-            c.y += c.velY; c.x += c.velX; c.rotacao += c.velRotacao; if (c.y < canvasConfetti.height) ativos = true;
-            ctxConfetti.save(); ctxConfetti.translate(c.x, c.y); ctxConfetti.rotate(c.rotacao * Math.PI / 180);
-            ctxConfetti.fillStyle = c.cor; ctxConfetti.fillRect(-c.w/2, -c.h/2, c.w, c.h); ctxConfetti.restore();
+function dispararConfetis() {
+    pararConfetis(); // Garante que não ficam duas animações ao mesmo tempo
+    redimensionarCanvas();
+    const cores = ['#0091ff', '#2ed573', '#ff4757', '#ffa502', '#eccc68'];
+    for (let i = 0; i < 100; i++) {
+        confetis.push({
+            x: Math.random() * canvasConfetti.width,
+            y: Math.random() * canvasConfetti.height - canvasConfetti.height,
+            w: Math.random() * 10 + 5,
+            h: Math.random() * 10 + 5,
+            cor: cores[Math.floor(Math.random() * cores.length)],
+            velY: Math.random() * 3 + 2,
+            velX: Math.random() * 2 - 1,
+            rotacao: Math.random() * 360,
+            velRotacao: Math.random() * 5 - 2.5
         });
-        if (ativos) requestAnimationFrame(animarConfetis);
     }
+    animarConfetis();
+}
+
+function animarConfetis() {
+    ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
+    let ativos = false;
+    confetis.forEach(c => {
+        c.y += c.velY;
+        c.x += c.velX;
+        c.rotacao += c.velRotacao;
+        if (c.y < canvasConfetti.height) ativos = true;
+        ctxConfetti.save();
+        ctxConfetti.translate(c.x, c.y);
+        ctxConfetti.rotate(c.rotacao * Math.PI / 180);
+        ctxConfetti.fillStyle = c.cor;
+        ctxConfetti.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctxConfetti.restore();
+    });
+    if (ativos) {
+        confettiAnimId = requestAnimationFrame(animarConfetis);
+    } else {
+        confettiAnimId = null;
+    }
+}
     
     window.onload = () => mostrarEcra('ecra-selecao');
 </script>
