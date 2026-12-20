@@ -1792,7 +1792,7 @@ const BANCO_QUESTOES_AE = {
             pergunta: "No gráfico, quantos alunos escolheram <span class=\"destaque-fundo-azul\">Futebol ou Ténis</span>?",
             imagemPergunta: criarSvgGraficoBarras([
                 { label: "Futebol", valor: 12 },
-                { label: "Basket", valor: 8 },
+                { label: "Basquetebol", valor: 8 },
                 { label: "Ténis", valor: 5 }
             ]),
             correta: "17",
