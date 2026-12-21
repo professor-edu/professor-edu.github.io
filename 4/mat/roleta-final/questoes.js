@@ -1859,11 +1859,11 @@ const BANCO_QUESTOES_AE = {
         {
             id: 433,
             tipo: "opcoes-texto",
-            pergunta: "Qual é a <span class=\"destaque-badge\">probabilidade</span> de sair <span class=\"destaque-amarelo\">Amarelo</span> nesta roleta?",
+            pergunta: "Qual é a <span class=\"destaque-badge\">probabilidade</span> de sair <span class=\"destaque-amarelo\">Laranja</span> nesta roleta?",
             imagemPergunta: criarSvgRoletaProb(["#2563EB", "#10B981", "#F59E0B", "#2563EB", "#10B981"]),
             opcoes: ["1/5 (20%)", "2/5 (40%)", "1/3", "3/5 (60%)"],
             correta: "1/5 (20%)",
-            dica: "Existe apenas 1 setor amarelo num total de 5 setores iguais."
+            dica: "Existe apenas 1 setor laranja num total de 5 setores iguais."
         },
         {
             id: 434,
