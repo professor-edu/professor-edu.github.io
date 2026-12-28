@@ -263,8 +263,44 @@
         .pergunta-texto { font-size: clamp(1.4rem, 4vw, 1.8rem); color: var(--azul-escuro); font-weight: bold; text-align: center; margin: 0 0 20px 0; animation: fadeIn 0.4s ease;}
         
         /* Comboio */
-        .comboio-container { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 25px; padding-top: 30px; margin-bottom: 20px; width: 100%; position: relative;}
-        
+		.pista-comboio {
+			position: relative;
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			overflow: hidden;
+			padding-top: 26px;
+			padding-bottom: 14px;
+			margin-bottom: 15px;
+		}
+
+		.linha-comboio {
+			position: absolute;
+			bottom: 6px;
+			left: 0;
+			width: 100%;
+			height: 6px;
+			background: #ced6e0;
+			border-radius: 3px;
+			z-index: 0;
+		}
+
+		.comboio-container {
+			display: flex;
+			align-items: flex-end;
+			justify-content: center;
+			width: 100%;
+			position: relative;
+			z-index: 2;
+			padding: 0;
+			margin: 0;
+		}
+
+		/* Ajuste exato das rodas sobre a linha */
+		.locomotiva::before, .locomotiva::after,
+		.carruagem::before, .carruagem::after {
+			bottom: -8px;
+		}
         .locomotiva { width: clamp(50px, 10vw, 65px); height: clamp(45px, 8vw, 55px); background: var(--cor-1ano); border-radius: 20px 10px 0 0; position: relative; border: 4px solid var(--azul-escuro); border-bottom: none; box-shadow: inset -5px -5px 0 rgba(0,0,0,0.1); z-index: 2; flex-shrink: 0;}
         .janela-loc { width: 30%; height: 35%; background: #e3f2fd; border: 3px solid var(--azul-escuro); position: absolute; right: 8%; top: 15%; border-radius: 5px; }
         .chamine { width: 25%; height: 40%; background: var(--cor-1ano); border: 3px solid var(--azul-escuro); border-bottom: none; position: absolute; left: 12%; top: -40%; border-radius: 3px 3px 0 0; }
@@ -281,7 +317,6 @@
         .locomotiva::before { left: 10%; } .locomotiva::after { right: 10%; }
         .carruagem::before { left: 5%; } .carruagem::after { right: 5%; }
 
-        .linha-comboio { position: absolute; bottom: -10px; left: -20%; width: 140%; height: 6px; background: #ced6e0; border-radius: 3px; z-index: 0; }
 
         /* Animações Diretas (Entra pela Direita, Sai pela Esquerda) */
         .entrar { animation: entrarEstacao 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
@@ -392,6 +427,284 @@
 	.icon-svg-voltar { width: 1.3em; height: 1.3em; vertical-align: middle; margin-right:0px; object-fit: contain; }
 	.icon-svg-footer { width: 2.3em; height: 2.3em; vertical-align: middle; margin-right:5px; margin-left: 7px; object-fit: contain; }
 	.icon-svg-titulo { width: 1em; height: 1em; vertical-align: middle; object-fit: contain; }
+
+	.icon-acao {
+		width: 1.5em;
+		height: 1.5em;
+		object-fit: contain;
+		display: inline-block;
+		flex-shrink: 0;
+	}
+	
+/* =========================================
+   MELHORIAS VISUAL + MOBILE (COMBOIO)
+   ========================================= */
+
+/* Botões de opção coloridos (Azul, Verde, Laranja) */
+.opcoes-container .btn-opcao:nth-child(1) {
+    border-color: #4dabf7;
+    box-shadow: 0 5px 0 #339af0;
+    color: #0d47a1;
+}
+.opcoes-container .btn-opcao:nth-child(2) {
+    border-color: #51cf66;
+    box-shadow: 0 5px 0 #37b24d;
+    color: #1e7e34;
+}
+.opcoes-container .btn-opcao:nth-child(3) {
+    border-color: #ffa94d;
+    box-shadow: 0 5px 0 #f76707;
+    color: #b84b00;
+}
+
+@media (hover: hover) {
+    .opcoes-container .btn-opcao:nth-child(1):hover:not(.btn-disabled):not(.success-flash):not(.error-shake) {
+        border-color: #228be6; color: #228be6; box-shadow: 0 8px 0 #228be6;
+    }
+    .opcoes-container .btn-opcao:nth-child(2):hover:not(.btn-disabled):not(.success-flash):not(.error-shake) {
+        border-color: #2f9e44; color: #2f9e44; box-shadow: 0 8px 0 #2f9e44;
+    }
+    .opcoes-container .btn-opcao:nth-child(3):hover:not(.btn-disabled):not(.success-flash):not(.error-shake) {
+        border-color: #e8590c; color: #e8590c; box-shadow: 0 8px 0 #e8590c;
+    }
+}
+
+/* Estrelas do ecrã final */
+.estrelas-final {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.estrela-final {
+    width: 48px;
+    height: 48px;
+    opacity: 0;
+    transform: scale(0.3);
+    animation: popStar 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.estrela-final:nth-child(2) { animation-delay: 0.15s; }
+.estrela-final:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes popStar {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.carruagem-img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+.opcao-img {
+    width: 2.2rem;
+    height: 2.2rem;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .opcao-img {
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+}
+
+.icon-nivel-svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* Ajustes Mobile (até 768px) */
+@media (max-width: 768px) {
+    /* Afasta o título dos símbolos + − × ÷ no canto superior direito */
+    .area-jogo-custom {
+        padding-top: 44px;
+    }
+
+    /* 3 botões de resposta sempre numa única linha */
+    .opcoes-container {
+        flex-wrap: nowrap;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    .btn-opcao {
+        flex: 1;
+        min-width: 0;
+        max-width: 90px;
+        padding: 10px 8px;
+        font-size: 1.6rem;
+    }
+
+    .estrela-final {
+        width: 38px;
+        height: 38px;
+    }
+	
+	.status-bar-jogo {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between; /* Mantém os 4 botões distribuídos na Linha 1 */
+        align-items: center;
+        gap: 6px 2px;
+        padding: 6px 8px;
+    }
+
+    /* 1. LINHA 1: Os 4 elementos alinhados no topo */
+    .btn-voltar-menu,
+    .btn-dica,
+    .badge-ronda,
+    .badge-erros {
+        order: 1;
+        padding: 4px 6px !important;
+        font-size: 0.78rem !important;
+        gap: 3px !important;
+        flex: 0 1 auto;
+        white-space: nowrap;
+    }
+
+    /* Redução proporcional dos ícones sem alterar cores ou formas */
+    .btn-voltar-menu svg, 
+    .btn-dica svg, 
+    .badge-ronda svg, 
+    .badge-erros svg,
+    .svg-icon {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    /* 2. LINHA 2: Barra de progresso isolada a 100% em baixo */
+    .progress-bg {
+        order: 2;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        margin: 4px 0 0 0 !important;
+        height: 16px !important;
+    }
+	
+	.titulo-menu {
+        font-size: 1.3rem;
+        margin: 0 0 12px 0;
+    }
+
+    .animacao-tutorial-dummy {
+        height: 120px;
+        margin-bottom: 16px;
+    }
+
+    .grid-niveis-3 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        max-width: 320px;
+        margin-bottom: 8px;
+    }
+
+    .btn-nivel-novo {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 14px 20px;
+        gap: 16px;
+        font-size: 1.25rem;
+        border-radius: 18px;
+        border-width: 3px;
+    }
+
+    .icon-nivel-svg {
+        width: 2.2rem;
+        height: 2.2rem;
+        flex-shrink: 0;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .area-jogo-custom {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .locomotiva {
+        width: 36px;
+        height: 32px;
+        border-width: 3px;
+        border-radius: 12px 6px 0 0;
+    }
+    .janela-loc {
+        border-width: 2px;
+    }
+    .chamine {
+        border-width: 2px;
+        top: -38%;
+    }
+
+    .carruagem {
+        width: 32px;
+        height: 28px;
+        border-width: 3px;
+        font-size: 0.95rem;
+        border-radius: 6px;
+    }
+    .carruagem.oculta {
+        font-size: 1.1rem;
+    }
+    .carruagem-img {
+        width: 78%;
+        height: 78%;
+    }
+
+    .engate {
+        width: 4px;
+        height: 4px;
+        margin-bottom: 8px;
+    }
+
+    .locomotiva::before, .locomotiva::after,
+    .carruagem::before, .carruagem::after {
+        width: 9px;
+        height: 9px;
+        border-width: 2px;
+        bottom: -6px;
+    }
+
+    .linha-comboio {
+        bottom: 6px;
+        height: 5px;
+    }
+	
+	.end-title {
+        font-size: 1.8rem;
+        margin-bottom: 12px;
+    }
+
+    .end-stats {
+        font-size: 1.15rem;
+        padding: 18px 14px;
+        margin-bottom: 24px;
+    }
+
+    .btn-acao {
+        padding: 12px 18px;
+        font-size: 1.05rem;
+        white-space: nowrap;
+        border-radius: 18px;
+    }
+}
+
+
 </style>
 
 <style>
@@ -399,6 +712,60 @@
     background-image: radial-gradient(rgba(13, 71, 161, 0.06) 2px, transparent 2px);
     background-size: 25px 25px;
   }
+  
+  /* =========================================
+   AUMENTO DO COMBOIO EM ECRÃS LARGOS (DESKTOP)
+   ========================================= */
+@media (min-width: 769px) {
+    .pista-comboio {
+        padding-top: 42px;
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+    }
+
+    .locomotiva {
+        width: 95px;
+        height: 82px;
+        border-width: 5px;
+        border-radius: 26px 12px 0 0;
+    }
+
+    .carruagem {
+        width: 84px;
+        height: 72px;
+        border-width: 5px;
+        border-radius: 10px;
+        font-size: 2.3rem;
+    }
+
+    .carruagem.oculta {
+        font-size: 2.8rem;
+    }
+
+    .carruagem-img {
+        width: 82%;
+        height: 82%;
+    }
+
+    .engate {
+        width: 12px;
+        height: 8px;
+        margin-bottom: 18px;
+    }
+
+    .locomotiva::before, .locomotiva::after,
+    .carruagem::before, .carruagem::after {
+        width: 22px;
+        height: 22px;
+        border-width: 4px;
+        bottom: -12px;
+    }
+
+    .linha-comboio {
+        bottom: 8px;
+        height: 8px;
+    }
+}
 </style>
 </head>
 <body>
@@ -451,22 +818,20 @@
             
             <!-- GRELHA 3 COLUNAS COM AS CORES DO ROOT -->
             <div class="grid-niveis-3">
-                <button class="btn-nivel-novo bg-azul" onclick="iniciarJogo(1)">
-                    <span style="font-size:2rem;">🍎</span>
+                <button class="btn-nivel-novo bg-roxo" onclick="iniciarJogo(1)">
+                    <img src="img/maca.svg" class="icon-nivel-svg" alt="">
                     Visuais
                 </button>
                 
-                <button class="btn-nivel-novo bg-amarelo" onclick="iniciarJogo(3)">
-                    <span style="font-size:2rem;">🕵️</span>
+                <button class="btn-nivel-novo bg-laranja" onclick="iniciarJogo(3)">
+                    <img src="img/nivel_2.svg" class="icon-nivel-svg" alt="">
                     Meio da Linha
                 </button>
-				
-				<button class="btn-nivel-novo bg-verde" onclick="iniciarJogo(2)">
-                    <span style="font-size:2rem;">🔢</span>
+                
+                <button class="btn-nivel-novo bg-vermelho" onclick="iniciarJogo(2)">
+                    <img src="img/nivel_3.svg" class="icon-nivel-svg" alt="">
                     Fim da Linha
                 </button>
-                
-                
             </div>
         </div>
 
@@ -491,26 +856,27 @@
 
         <!-- ECRÃ DE TRANSIÇÃO (Placeholder opcional) -->
         <div id="ecra-transicao" class="ecra" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.95); z-index:20; border-radius:30px;">
-            <h2 class="end-title" id="transicao-title-text">Nível Completo! ⭐</h2>
+            <h2 class="end-title" id="transicao-title-text">Nível Completo! <img src="../../../SVG/estrela.svg" class="icon-acao" alt=""></h2>
             <div class="end-stats">
                 <p>Estás a ir muito bem!</p>
             </div>
             <div class="botoes-acao-container">
                 <button class="btn-acao primario">Próximo Nível ➔</button>
-                <button class="btn-acao terciario" onclick="voltarAoMenu()">Menu 🏠</button>
+                <button class="btn-acao terciario" onclick="voltarAoMenu()">Menu <img src="../../../SVG/home.svg" class="icon-acao" alt=""></button>
             </div>
         </div>
 
         <!-- ECRÃ DE FIM -->
         <div id="ecra-fim" class="ecra">
-            <h2 class="end-title" id="end-title-text">Missão Cumprida! 🎉</h2>
+            <h2 class="end-title" id="end-title-text">Missão Cumprida!</h2>
+            <div class="estrelas-final" id="estrelas-final"></div>
             <div class="end-stats">
                 Completaste o desafio!<br><br>
-                Tiveste <strong id="final-erros" style="color:var(--cor-erro); font-size:2rem;">0</strong> erros.
+                Tiveste <strong id="final-erros" style="color:var(--cor-erro); font-size:2rem;">0</strong> <span id="label-erros">erros</span>.
             </div>
             <div class="botoes-acao-container">
-                <button class="btn-acao primario" onclick="reiniciarNivelAtual()">JOGAR DE NOVO 🔄</button>
-                <button class="btn-acao terciario" onclick="voltarAoMenu()">OUTRO NÍVEL 🏠</button>
+                <button class="btn-acao primario" onclick="reiniciarNivelAtual()"><img src="../../../SVG/jogar_novo.svg" class="icon-acao" alt=""> JOGAR DE NOVO</button>
+                <button class="btn-acao terciario" onclick="voltarAoMenu()">OUTRO NÍVEL <img src="../../../SVG/home.svg" class="icon-acao" alt=""></button>
             </div>
         </div>
     </div>
@@ -567,13 +933,13 @@
         const texto = document.getElementById('ajuda-texto');
 
         if (nivelAtual === 1) {
-            icone.innerHTML = "🗣️";
+            icone.innerHTML = `<img src="img/ajuda_1.svg" style="width:64px; height:64px; object-fit:contain;" alt="">`;
             texto.innerHTML = "Diz os desenhos em voz alta para descobrires o segredo!<br><br>Exemplo: Maçã, Banana, Maçã, Banana...";
         } else if (nivelAtual === 2) {
-            icone.innerHTML = "🦘";
+            icone.innerHTML = `<img src="img/ajuda_3.svg" style="width:64px; height:64px; object-fit:contain;" alt="">`;
             texto.innerHTML = "Descobre de quanto em quanto o comboio salta!<br><br>Pode estar a crescer de 1 em 1, de 2 em 2 ou de 5 em 5.";
         } else if (nivelAtual === 3) {
-            icone.innerHTML = "🕵️";
+            icone.innerHTML = `<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="var(--cor-btn-amarelo)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
             texto.innerHTML = "Atenção Detetive!<br><br>O comboio pode estar a crescer OU a andar para trás! O buraco também pode estar em qualquer lado.";
         }
         
@@ -592,8 +958,6 @@
     const TOTAL_DESAFIOS = 10;
 
     const gameArea = document.getElementById('game-area');
-    const endScreen = document.getElementById('ecra-fim');
-    const statusBar = document.querySelector('.status-bar-jogo');
     
     const elProgresso = document.getElementById('val-progresso');
     const elTotal = document.getElementById('val-total');
@@ -651,11 +1015,28 @@ function atualizarPlacar() {
         else if (nivelAtual === 3) gerarNivel3();
     }
 
-    // NÍVEL 1: MAIS VARIAÇÕES E 6 CARRUAGENS
+    function formatarItem(valor, classe) {
+        if (typeof valor === 'string' && valor.endsWith('.svg')) {
+            return `<img src="${valor}" class="${classe}" alt="">`;
+        }
+        return valor;
+    }
+
+    // NÍVEL 1: MAIS VARIAÇÕES E 6 CARRUAGENS (SVGs)
     function gerarNivel1() {
         const temas = [
-            ['🍎','🍌'],['🐶','🐱'], ['🚗','🚙'], ['🔴','🔵','🟡'], ['⭐','🌙'],
-            ['🌸','🌺'],['⚽','🏀'], ['🌞','⛅'], ['🍓','🍇','🍉'], ['🐷','🐮'],['🦋','🐌'], ['🟢','🟣','🟠']
+            ['img/maca.svg', 'img/banana.svg'],
+            ['img/cao.svg', 'img/gato.svg'],
+            ['img/carro_vermelho.svg', 'img/carro_azul.svg'],
+            ['img/circulo_vermelho.svg', 'img/circulo_azul.svg', 'img/circulo_amarelo.svg'],
+            ['img/estrela.svg', 'img/lua.svg'],
+            ['img/flor_rosa.svg', 'img/flor_vermelha.svg'],
+            ['img/bola_futebol.svg', 'img/bola_basquetebol.svg'],
+            ['img/sol.svg', 'img/nuvem.svg'],
+            ['img/morango.svg', 'img/uvas.svg', 'img/melancia.svg'],
+            ['img/porco.svg', 'img/vaca.svg'],
+            ['img/borboleta.svg', 'img/caracol.svg'],
+            ['img/circulo_verde.svg', 'img/circulo_roxo.svg', 'img/circulo_laranja.svg']
         ];
         const tema = temas[Math.floor(Math.random() * temas.length)];
         
@@ -665,11 +1046,11 @@ function atualizarPlacar() {
 
         sequencia = [];
         if (padrao === 'AB') {
-            for(let i=0; i<6; i++) sequencia.push(tema[i%2]);
+            for (let i = 0; i < 6; i++) sequencia.push(tema[i % 2]);
         } else if (padrao === 'AABB') {
             sequencia = [tema[0], tema[0], tema[1], tema[1], tema[0], tema[0]]; 
         } else if (padrao === 'ABC') {
-            for(let i=0; i<6; i++) sequencia.push(tema[i%3]);
+            for (let i = 0; i < 6; i++) sequencia.push(tema[i % 3]);
         }
 
         // Pode esconder a última ou a penúltima
@@ -678,15 +1059,18 @@ function atualizarPlacar() {
 
         let opcoes = [respostaCorreta];
         let possiveis = [...tema];
+        const distratoresExtra = [
+            'img/melancia.svg', 'img/estrela.svg', 'img/sol.svg',
+            'img/borboleta.svg', 'img/maca.svg', 'img/flor_rosa.svg'
+        ];
         
-        while(opcoes.length < 3) {
-            let rnd = possiveis[Math.floor(Math.random()*possiveis.length)];
-            if(!opcoes.includes(rnd)) opcoes.push(rnd);
+        while (opcoes.length < 3) {
+            let rnd = possiveis[Math.floor(Math.random() * possiveis.length)];
+            if (!opcoes.includes(rnd)) opcoes.push(rnd);
             
-            // Distratores extra para dificultar
-            if(possiveis.length < 3) {
-                let extra = ['🍉','🐸','🎈','🍄','🎲'][Math.floor(Math.random()*5)];
-                if(!opcoes.includes(extra)) opcoes.push(extra);
+            if (possiveis.length < 3) {
+                let extra = distratoresExtra[Math.floor(Math.random() * distratoresExtra.length)];
+                if (!opcoes.includes(extra)) opcoes.push(extra);
             }
         }
         renderComboio(opcoes);
@@ -745,16 +1129,25 @@ function atualizarPlacar() {
         }
         renderComboio(opcoes);
     }
+	
+	function baralharArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
 
     function renderComboio(opcoes) {
-        opcoes.sort(() => Math.random() - 0.5);
+        opcoes = baralharArray(opcoes);
 
         let html = `<div class="pergunta-texto">Completa a sequência!</div>`;
-        html += `<div style="position:relative; width:100%; display:flex; justify-content:center; overflow:hidden;">`;
+        html += `<div class="pista-comboio">`;
+        html += `<div class="linha-comboio"></div>`;
         
         // Adiciona classe de animação "entrar" sempre que rende um comboio novo
         html += `<div class="comboio-container entrar" id="o-comboio">`;
-        html += `<div class="linha-comboio"></div>`; 
         
         // LOCOMOTIVA FICA DO LADO ESQUERDO A PUXAR!
         html += `
@@ -769,7 +1162,7 @@ function atualizarPlacar() {
             if (i === indiceOculto) {
                 html += `<div class="carruagem oculta" id="carruagem-alvo">?</div>`;
             } else {
-                html += `<div class="carruagem">${sequencia[i]}</div>`;
+                html += `<div class="carruagem">${formatarItem(sequencia[i], 'carruagem-img')}</div>`;
             }
         }
 
@@ -777,7 +1170,7 @@ function atualizarPlacar() {
 
         html += `<div class="opcoes-container" id="opcoes-container">`;
         opcoes.forEach(op => {
-            html += `<button class="btn-opcao" onclick="verificarResposta(this, '${op}')">${op}</button>`;
+            html += `<button class="btn-opcao" onclick="verificarResposta(this, '${op}')">${formatarItem(op, 'opcao-img')}</button>`;
         });
         html += `</div>`;
 
@@ -794,7 +1187,7 @@ function atualizarPlacar() {
             tocarSom('acerto');
             
             const alvo = document.getElementById('carruagem-alvo');
-            alvo.textContent = respostaCorreta;
+            alvo.innerHTML = formatarItem(respostaCorreta, 'carruagem-img');
             alvo.classList.remove('oculta');
             alvo.classList.add('sucesso');
             
@@ -830,18 +1223,35 @@ function atualizarPlacar() {
 
         setTimeout(() => {
             mostrarEcra('ecra-fim');
-            
             document.getElementById('final-erros').textContent = erradas;
+			document.getElementById('label-erros').textContent = erradas === 1 ? 'erro' : 'erros';
+
+            // Define quantas estrelas (3: 0 erros | 2: 1-3 erros | 1: 4+ erros)
+            const totalEstrelas = erradas === 0 ? 3 : (erradas <= 3 ? 2 : 1);
+            const containerEstrelas = document.getElementById('estrelas-final');
+            if (containerEstrelas) {
+                containerEstrelas.innerHTML = '';
+                for (let i = 0; i < 3; i++) {
+                    const cor = i < totalEstrelas ? '#f1c40f' : '#e2e8f0';
+                    const borda = i < totalEstrelas ? '#f39c12' : '#cbd5e1';
+                    containerEstrelas.innerHTML += `
+                        <svg class="estrela-final" viewBox="0 0 24 24" fill="${cor}" stroke="${borda}" stroke-width="1.5" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>`;
+                }
+            }
 
             if (erradas === 0) {
-                document.getElementById('end-title-text').textContent = "PERFEITO! 🏆";
-                tocarSom('vitoria'); dispararConfetis();
+                document.getElementById('end-title-text').textContent = "PERFEITO!";
+                tocarSom('vitoria');
+                dispararConfetis();
             } else if (erradas <= 3) {
-                document.getElementById('end-title-text').textContent = "MUITO BEM! 🎉";
-                tocarSom('vitoria'); dispararConfetis();
+                document.getElementById('end-title-text').textContent = "MUITO BEM!";
+                tocarSom('vitoria');
+                dispararConfetis();
             } else {
-                document.getElementById('end-title-text').textContent = "BOM ESFORÇO! 💪";
-                tocarSom('acerto'); 
+                document.getElementById('end-title-text').textContent = "BOM ESFORÇO!";
+                tocarSom('acerto');
             }
         }, 500);
     }
