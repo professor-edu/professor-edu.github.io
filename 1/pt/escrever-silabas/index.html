@@ -549,7 +549,7 @@
     }
 
     function voltarAoMenu() {
-        ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
+        limparConfetis();
         elStatus.style.display = 'none';
         mostrarEcra('ecra-selecao');
     }
@@ -581,7 +581,7 @@ function atualizarPlacarUI() {
        LÓGICA PRINCIPAL
        ========================================= */
     function iniciarJogo() {
-        ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
+        limparConfetis();
         rondaAtual = 1;
         palavraAtualIndex = 0;
         errosTotais = 0;
@@ -785,7 +785,6 @@ function atualizarPlacarUI() {
 
     const canvasConfetti = document.getElementById('confetti-canvas');
     const ctxConfetti = canvasConfetti.getContext('2d');
-    let confetis = [];
 
     function redimensionarCanvas() { 
         canvasConfetti.width = document.querySelector('.cartao-jogo-container').clientWidth; 
@@ -794,7 +793,8 @@ function atualizarPlacarUI() {
     window.addEventListener('resize', redimensionarCanvas);
 
     function dispararConfetis() {
-        redimensionarCanvas(); confetis = []; const cores = ['#0091ff', '#2ed573', '#ff4757', '#ffa502', '#eccc68'];
+        limparConfetis();
+		redimensionarCanvas(); confetis = []; const cores = ['#0091ff', '#2ed573', '#ff4757', '#ffa502', '#eccc68'];
         for (let i = 0; i < 150; i++) {
             confetis.push({ x: Math.random() * canvasConfetti.width, y: Math.random() * canvasConfetti.height - canvasConfetti.height, w: Math.random() * 10 + 5, h: Math.random() * 10 + 5, cor: cores[Math.floor(Math.random() * cores.length)], velY: Math.random() * 3 + 2, velX: Math.random() * 2 - 1, rotacao: Math.random() * 360, velRotacao: Math.random() * 5 - 2.5 });
         }
@@ -808,7 +808,23 @@ function atualizarPlacarUI() {
             ctxConfetti.save(); ctxConfetti.translate(c.x, c.y); ctxConfetti.rotate(c.rotacao * Math.PI / 180);
             ctxConfetti.fillStyle = c.cor; ctxConfetti.fillRect(-c.w/2, -c.h/2, c.w, c.h); ctxConfetti.restore();
         });
-        if (ativos) requestAnimationFrame(animarConfetis);
+        if (ativos) {
+            confettiAnimId = requestAnimationFrame(animarConfetis);
+        } else {
+            confettiAnimId = null;
+        }
+    }
+	
+	let confetis = [];
+    let confettiAnimId = null;
+
+    function limparConfetis() {
+        if (confettiAnimId) {
+            cancelAnimationFrame(confettiAnimId);
+            confettiAnimId = null;
+        }
+        confetis = [];
+        ctxConfetti.clearRect(0, 0, canvasConfetti.width, canvasConfetti.height);
     }
 
     // Arranca no menu
