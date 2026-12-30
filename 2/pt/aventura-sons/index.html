@@ -118,7 +118,7 @@
         footer p { font-size: 0.8rem; color: var(--cor-borda); margin: 0; }
         
         .ecra { width: 100%; flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center; animation: fadeIn 0.4s ease; min-height: 0;}
-        #ecra-selecao .grelha-opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; max-width: 900px; }
+        #ecra-selecao .grelha-opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; width: 100%; max-width: 800px; }
         #ecra-jogo { justify-content: flex-start; }
         .titulo-menu { font-size: 1.6rem; color: var(--azul-escuro); margin-bottom: 20px; font-weight: 900;}
         
@@ -377,7 +377,7 @@
 
         .palavra-container {
             background: white; padding: clamp(10px, 2vh, 20px) clamp(20px, 4vw, 40px);
-            border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
             display: flex; align-items: center; justify-content: center;
         }
 
@@ -395,27 +395,129 @@
 
         .lacuna.hovered { background: #fff9c4; border-color: var(--cor-2ano-dark); transform: scale(1.1); }
 
-        /* NOVA ESTRUTURA PARA LINHAS DE BOTÕES */
+        /* =========================================
+           BOTÕES DE RESPOSTA POR GRUPO (1 LINHA + CORES)
+           ========================================= */
         .opcoes-container {
-            display: flex; flex-direction: column; align-items: center; gap: 25px; width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(12px, 2.5vh, 22px);
+            width: 100%;
+            max-width: 680px;
         }
 
         .opcoes-linha {
-            display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(8px, 1.5vw, 15px); width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap; /* Mantém sempre o grupo todo numa única linha */
+            gap: clamp(6px, 1.8vw, 14px);
+            width: 100%;
         }
 
         .opcao-arrastar {
-            padding: clamp(8px, 1.5vh, 15px) clamp(15px, 3vw, 25px);
-            background: #e3f2fd; border: 3px solid #ced6e0; border-radius: 15px;
-            font-size: clamp(1.4rem, 3vh, 2.2rem); font-weight: 800; color: var(--azul-escuro);
-            cursor: grab; box-shadow: 0 6px 0 #ced6e0;
-            transition: transform 0.1s, box-shadow 0.1s, border-color 0.2s, background-color 0.2s; touch-action: none; 
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 130px;
+            padding: clamp(10px, 1.6vh, 15px) clamp(4px, 1.5vw, 18px);
+            background: #e3f2fd;
+            border: 3px solid #1e90ff;
+            border-radius: 16px;
+            font-size: clamp(1.15rem, 4.2vw, 2rem);
+            font-weight: 900;
+            color: var(--azul-escuro);
+            text-align: center;
+            white-space: nowrap;
+            cursor: grab;
+            box-shadow: 0 6px 0 #1e90ff;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s, background-color 0.2s;
+            touch-action: none;
         }
 
-        .opcao-arrastar:active { cursor: grabbing; transform: translateY(6px); box-shadow: 0 0 0 transparent; }
-        .opcao-arrastar.certo { border-color: #2ecc71; color: #2ecc71; box-shadow: 0 6px 0 #2ecc71; }
-        .opcao-arrastar.erro { border-color: #ff4757; color: #ff4757; box-shadow: 0 6px 0 #ff4757; }
-        .opcao-arrastar.selecionada { border-color: var(--azul-vibrante); background-color: #e3f2fd; transform: scale(1.1); box-shadow: 0 8px 15px rgba(0,145,255,0.2); }
+        /* Cor por grupo (linha) */
+        .opcoes-linha:nth-child(1) .opcao-arrastar {
+            background: #e3f2fd;
+            border-color: #1e90ff;
+            color: #0d47a1;
+            box-shadow: 0 6px 0 #1e90ff;
+        }
+        .opcoes-linha:nth-child(2) .opcao-arrastar {
+            background: #f3e5f5;
+            border-color: #a55eea;
+            color: #5b2c82;
+            box-shadow: 0 6px 0 #a55eea;
+        }
+        .opcoes-linha:nth-child(3) .opcao-arrastar {
+            background: #eafff0;
+            border-color: #2ed573;
+            color: #1e8449;
+            box-shadow: 0 6px 0 #2ed573;
+        }
+        .opcoes-linha:nth-child(4) .opcao-arrastar {
+            background: #fff3e0;
+            border-color: #fa983a;
+            color: #b75c00;
+            box-shadow: 0 6px 0 #fa983a;
+        }
+        .opcoes-linha:nth-child(5) .opcao-arrastar {
+            background: #f3e5f5;
+            border-color: #a55eea;
+            color: #5b2c82;
+            box-shadow: 0 6px 0 #a55eea;
+        }
+
+        @media (hover: hover) {
+            .opcao-arrastar:hover {
+                transform: translateY(-2px);
+                filter: brightness(0.98);
+            }
+        }
+
+        .opcao-arrastar:active {
+            cursor: grabbing;
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 transparent !important;
+        }
+
+        .opcao-arrastar.selecionada {
+            transform: translateY(-4px) scale(1.06);
+            filter: brightness(0.95);
+            box-shadow: 0 8px 16px rgba(13, 71, 161, 0.22);
+        }
+
+        .opcao-arrastar.certo {
+            background: #eafff0 !important;
+            border-color: #2ecc71 !important;
+            color: #1e8449 !important;
+            box-shadow: 0 6px 0 #2ecc71 !important;
+        }
+
+        .opcao-arrastar.erro {
+            background: #ffefef !important;
+            border-color: #ff4757 !important;
+            color: #c92a2a !important;
+            box-shadow: 0 6px 0 #ff4757 !important;
+        }
+
+        @media (max-width: 600px) {
+            .area-jogo-custom {
+                padding: 18px 10px;
+            }
+            .opcoes-container {
+                gap: 14px;
+            }
+            .opcoes-linha {
+                gap: 6px;
+            }
+            .opcao-arrastar {
+                border-width: 2.5px;
+                border-radius: 13px;
+                box-shadow: 0 4px 0;
+                padding: 10px 2px;
+                font-size: clamp(1rem, 4.5vw, 1.35rem);
+            }
+        }
 
         @media (max-width: 768px), (max-height: 600px) { .pergunta-container { flex-direction: column; gap: 15px; } }
 
@@ -524,6 +626,25 @@
             margin-left: 6px;
             object-fit: contain;
         }
+		
+		.end-title {
+			font-size: clamp(1.8rem, 5vw, 2.5rem);
+			font-weight: 900;
+			color: var(--azul-escuro);
+			margin: 0 0 12px;
+		}
+
+		.end-stats {
+			font-size: clamp(1.1rem, 3vw, 1.35rem);
+			color: var(--text-main);
+			margin-bottom: 28px;
+			text-align: center;
+			background: #ffffff;
+			padding: 16px 26px;
+			border-radius: 20px;
+			border: 2px solid #ffebeb;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+		}
         
         #confetti-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }	
         
@@ -694,7 +815,7 @@
                         <img src="../../../SVG/menu_principal_1.svg" alt="">
                     </span>
                     <span class="btn-card-texto">
-                        <strong>OUTRO NÍVEL</strong>
+                        <strong>OUTRO SOM</strong>
                         <small>Escolher outro jogo</small>
                     </span>
                 </button>
@@ -837,8 +958,7 @@
                                       ondragover="event.preventDefault(); this.classList.add('hovered')"
                                       ondragenter="event.preventDefault(); this.classList.add('hovered')"
                                       ondragleave="this.classList.remove('hovered')"
-                                      ondrop="JogoArrastar.handleDrop(event)"
-                                      onclick="JogoArrastar.handleLacunaClick()">
+                                      ondrop="JogoArrastar.handleDrop(event)">
                                 </span>
                                 ${fim}
                             </div>
@@ -868,20 +988,12 @@
         },
 
         handleOpcaoClick(event) {
-            document.querySelectorAll('.opcao-arrastar').forEach(el => el.classList.remove('selecionada'));
             const alvo = event.currentTarget;
-            alvo.classList.add('selecionada');
-            this.opcaoSelecionada = alvo;
+            this.avaliarArrasto(alvo.dataset.valor, alvo);
         },
 
         handleLacunaClick() {
-            if (this.opcaoSelecionada) {
-                this.avaliarArrasto(this.opcaoSelecionada.dataset.valor, this.opcaoSelecionada);
-                this.opcaoSelecionada.classList.remove('selecionada');
-                this.opcaoSelecionada = null;
-            } else {
-                showToast("Clica primeiro numa opção em baixo!", true);
-            }
+            // Desativado: agora basta um único clique na opção
         },
 
         avaliarArrasto(valorArrastado, elemento) {
@@ -1113,6 +1225,7 @@
         errosTotais: 0,
         dadosAtuais:[], 
         isVerificando: false,
+		historico: {},
 
         iniciar: function(tipoJogo, dadosJogo, letraRegra) {
             if (!dadosJogo || dadosJogo.length === 0) {
@@ -1126,8 +1239,22 @@
             
             this.atualizarBanner(letraRegra);
 
-            let poolEmbaralhado =[...dadosJogo].sort(() => Math.random() - 0.5);
+            if (!this.historico[letraRegra]) this.historico[letraRegra] = [];
+
+            // Filtra palavras que ainda não saíram neste desafio
+            let disponiveis = dadosJogo.filter(item => !this.historico[letraRegra].includes(item.palavra));
+
+            // Se sobrarem menos de 10, reinicia o ciclo para não faltar perguntas
+            if (disponiveis.length < 10) {
+                this.historico[letraRegra] = [];
+                disponiveis = [...dadosJogo];
+            }
+
+            let poolEmbaralhado = disponiveis.sort(() => Math.random() - 0.5);
             this.dadosAtuais = poolEmbaralhado.slice(0, 10);
+
+            // Guarda as palavras desta ronda no histórico
+            this.dadosAtuais.forEach(item => this.historico[letraRegra].push(item.palavra));
             
             this.totalRondas = 10;
             this.rondaAtual = 0;
