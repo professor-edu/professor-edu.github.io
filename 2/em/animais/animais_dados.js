@@ -54,7 +54,6 @@ const baseDadosAnimais =[
     { id: "panda", nome: "Panda", rev: "pelo", hab: ["terra"], loc: "marcha", ali: "herbivoro", rep: "viviparo", emoji: "🐼" },
     { id: "papagaio", nome: "Papagaio", rev: "penas", hab: ["ar"], loc: "voo", ali: "herbivoro", rep: "oviparo", emoji: "🦜" },
     { id: "pavao", nome: "Pavão", rev: "penas", hab: ["terra"], loc: "marcha", ali: "omnivoro", rep: "oviparo", emoji: "🦚" },
-    { id: "peixe", nome: "Peixe", rev: "escamas", hab: ["agua"], loc: "natacao", ali: "omnivoro", rep: "oviparo", emoji: "🐟" },
     { id: "peru", nome: "Peru", rev: "penas", hab: ["terra"], loc: "marcha", ali: "omnivoro", rep: "oviparo", emoji: "🦃" },
     { id: "polvo", nome: "Polvo", rev: "pele_nua", hab: ["agua"], loc: "natacao", ali: "carnivoro", rep: "oviparo", emoji: "🐙" },
     { id: "pomba", nome: "Pomba", rev: "penas", hab: ["ar"], loc: "voo", ali: "herbivoro", rep: "oviparo", emoji: "🕊️" },
