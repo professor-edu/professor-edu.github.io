@@ -53,7 +53,7 @@ const todosOsJogos =[
 	{ nome: "Comboio das Sequências", icone: "icones/comboio_sequencias.png", link: "mat/comboio-sequencias/", cat: "mat" },
 	{ nome: "Revisão de Sequências", icone: "icones/sequencias_revisoes.png", link: "mat/sequencias-revisoes/", cat: "mat" },
    	{ nome: "Simetria", icone: "icones/simetria.png", link: "mat/simetria/", cat: "mat" },
-	{ nome: "Gráficos", icone: "icones/graficos.png", link: "mat/graficos/", cat: "mat" },
+	{ nome: "Detetive de Gráficos", icone: "icones/graficos.png", link: "mat/graficos/", cat: "mat" },
 	{ nome: "Figuras e Sólidos", icone: "icones/figuras_solidos.png", link: "mat/figuras-solidos/", cat: "mat" },
 	{ nome: "Super Quiz", icone: "icones/quiz_matematica.png", link: "mat/quiz/", cat: "mat" },
 	{ nome: "Enigmas da Selva", icone: "icones/enigmas_selva.png", link: "mat/enigmas-selva/", cat: "mat" },

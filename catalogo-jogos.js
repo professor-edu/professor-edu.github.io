@@ -193,7 +193,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "Comboio das Sequências", icone: "2/icones/comboio_sequencias.png", link: "2/mat/comboio-sequencias/", ano: "2º Ano" },
 	{ nome: "Revisão de Sequências", icone: "2/icones/sequencias_revisoes.png", link: "2/mat/sequencias-revisoes/", ano: "2º Ano" },
 	{ nome: "Simetria", icone: "2/icones/simetria.png", link: "2/mat/simetria/", ano: "2º Ano" },
-	{ nome: "Gráficos", icone: "2/icones/graficos.png", link: "2/mat/graficos/", ano: "2º Ano" },
+	{ nome: "Detetive de Gráficos", icone: "2/icones/graficos.png", link: "2/mat/graficos/", ano: "2º Ano" },
 	{ nome: "Figuras e Sólidos", icone: "2/icones/figuras_solidos.png", link: "2/mat/figuras-solidos/", ano: "2º Ano" },
 	{ nome: "Super Quiz", icone: "2/icones/quiz_matematica.png", link: "2/mat/quiz/", ano: "2º Ano" },
 	{ nome: "Enigmas da Selva", icone: "2/icones/enigmas_selva.png", link: "2/mat/enigmas-selva/", ano: "2º Ano" },
