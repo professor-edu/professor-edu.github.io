@@ -180,7 +180,7 @@ export const CATALOGO_JOGOS = [
 	{ nome: "Missão Matemática", icone: "2/icones/missao_matematica.png", link: "2/mat/missao-matematica/", ano: "2º Ano" },
 	{ nome: "Balança da Adição", icone: "2/icones/balanca_adicao.png", link: "2/mat/balanca-adicao/", ano: "2º Ano" },
 	{ nome: "Balança da Subtração", icone: "2/icones/balanca_subtracao.png", link: "2/mat/balanca-subtracao/", ano: "2º Ano" },
-	{ nome: "O Monstro Guloso", icone: "2/icones/comparar.png", link: "2/mat/comparar/", ano: "2º Ano" },
+	{ nome: "Pac-Man Guloso", icone: "2/icones/comparar.png", link: "2/mat/comparar/", ano: "2º Ano" },
 	{ nome: "Construtor de Números", icone: "2/icones/construtor_numeros.png", link: "2/mat/construtor-numeros/", ano: "2º Ano" },
 	{ nome: "O Trator MAB", icone: "2/icones/trator_mab.png", link: "2/mat/trator-mab/", ano: "2º Ano" },
 	{ nome: "Problemas Mágicos", icone: "2/icones/problemas_magicos.png", link: "2/mat/problemas-magicos/", ano: "2º Ano" },

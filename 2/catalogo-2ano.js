@@ -40,7 +40,7 @@ const todosOsJogos =[
 	{ nome: "Missão Matemática", icone: "icones/missao_matematica.png", link: "mat/missao-matematica/", cat: "mat" },
 	{ nome: "Balança da Adição", icone: "icones/balanca_adicao.png", link: "mat/balanca-adicao/", cat: "mat" },
 	{ nome: "Balança da Subtração", icone: "icones/balanca_subtracao.png", link: "mat/balanca-subtracao/", cat: "mat" },
-	{ nome: "O Monstro Guloso", icone: "icones/comparar.png", link: "mat/comparar/", cat: "mat" },
+	{ nome: "Pac-Man Guloso", icone: "icones/comparar.png", link: "mat/comparar/", cat: "mat" },
 	{ nome: "Construtor de Números", icone: "icones/construtor_numeros.png", link: "mat/construtor-numeros/", cat: "mat" },
 	{ nome: "O Trator MAB", icone: "icones/trator_mab.png", link: "mat/trator-mab/", cat: "mat" },
 	{ nome: "Problemas Mágicos", icone: "icones/problemas_magicos.png", link: "mat/problemas-magicos/", cat: "mat" },
