@@ -1122,6 +1122,58 @@
     background-image: radial-gradient(rgba(13, 71, 161, 0.06) 2px, transparent 2px);
     background-size: 25px 25px;
   }
+  
+  /* Recorte para os ícones flutuantes não saírem do cartão branco */
+.cartao-jogo-container {
+    overflow: hidden;
+}
+
+.fundo-svgs-quiz {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 30px;
+}
+
+/* Mantém o globo e o botão sempre por cima dos ícones */
+#ecra-selecao .animacao-tutorial,
+#ecra-selecao .titulo-menu,
+#ecra-selecao .btn-nivel-novo {
+    position: relative;
+    z-index: 2;
+}
+
+.svg-flutuante-bg {
+    position: absolute;
+    opacity: 0.22; /* Subtil para não distrair do botão */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+    animation: flutuarSuaveBg ease-in-out infinite;
+}
+
+.svg-flutuante-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes flutuarSuaveBg {
+    0%, 100% {
+        transform: translateY(0px) rotate(var(--rot-ini, 0deg));
+    }
+    50% {
+        transform: translateY(-14px) rotate(var(--rot-fim, 8deg));
+    }
+}
+
+/* Em mobile ficam mais pequenos e discretos */
+@media (max-width: 600px) {
+    .svg-flutuante-bg {
+        opacity: 0.16;
+        transform: scale(0.75);
+    }
+}
 </style>
 </head>
 <body>
@@ -1155,7 +1207,7 @@
 
         <!-- ECRÃ DE SELEÇÃO -->
         <div id="ecra-selecao" class="ecra">
-            
+            <div class="fundo-svgs-quiz" id="fundo-svgs-quiz" aria-hidden="true"></div>
 			<!-- ANIMAÇÃO DO QUADRO MATEMÁTICO MÁGICO (LATERAIS FLUTUANTES) -->
 			<div class="animacao-tutorial" style="padding: 0; background: none; border: 3px dashed #bcdcff; box-shadow: none;">
 				<div class="tutorial-container">
@@ -1297,8 +1349,69 @@
 	<path d="M2 2 L12 12 M12 2 L2 12" stroke="var(--cor-pt,#ff4757)" stroke-width="3" stroke-linecap="round"/>
 	</svg>`;
 
-	const SVG_CERTO_BTN = `<img src="../../../SVG/certo.svg" class="icon-certo" alt="">`;
-	const SVG_ERRADO_BTN = `<img src="../../../SVG/errado.svg" class="icon-errado" alt="">`;
+	const SVG_CERTO_BTN = `<img src="../../../SVG/certo_2.svg" class="icon-certo" alt="">`;
+	const SVG_ERRADO_BTN = `<img src="../../../SVG/errado_2.svg" class="icon-errado" alt="">`;
+	
+	
+	const SVGS_CATEGORIA = {
+    "Números e MAB": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#e7f5ff" stroke="#339af0" stroke-width="3"/><rect x="16" y="18" width="14" height="14" rx="2" fill="#4dabf7" stroke="#0d47a1" stroke-width="2.2"/><rect x="34" y="18" width="14" height="14" rx="2" fill="#fbc531" stroke="#0d47a1" stroke-width="2.2"/><rect x="16" y="36" width="14" height="14" rx="2" fill="#51cf66" stroke="#0d47a1" stroke-width="2.2"/><rect x="34" y="36" width="14" height="14" rx="2" fill="#ff6b6b" stroke="#0d47a1" stroke-width="2.2"/><text x="23" y="29" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="10" fill="#fff">1</text><text x="41" y="29" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="10" fill="#fff">2</text><text x="23" y="47" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="10" fill="#fff">3</text><text x="41" y="47" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="10" fill="#fff">4</text></svg>`,
+
+    "Multiplicação": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#fff3e0" stroke="#fa983a" stroke-width="3"/><path d="M22 22l20 20M42 22L22 42" stroke="#fa983a" stroke-width="7" stroke-linecap="round"/><path d="M22 22l20 20M42 22L22 42" stroke="#0d47a1" stroke-width="2" stroke-linecap="round"/></svg>`,
+
+    "Cálculo Mental": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#f3f0ff" stroke="#a55eea" stroke-width="3"/><path d="M21 24h10M26 19v10" stroke="#a55eea" stroke-width="4" stroke-linecap="round"/><path d="M35 24h10" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/><path d="M22 40h20M22 46h20" stroke="#0d47a1" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+
+    "Geometria": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#ebfbee" stroke="#51cf66" stroke-width="3"/><polygon points="32,14 48,44 16,44" fill="#51cf66" stroke="#0d47a1" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="34" r="6" fill="#fff" stroke="#0d47a1" stroke-width="2"/></svg>`,
+
+    "Medida e Dinheiro": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#fff9c4" stroke="#fbc531" stroke-width="3"/><circle cx="32" cy="32" r="16" fill="#fbc531" stroke="#b18500" stroke-width="2.8"/><text x="32" y="38" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="18" fill="#0d47a1">€</text></svg>`,
+
+    "Tratamento de Dados": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#e6fcf5" stroke="#139ea3" stroke-width="3"/><rect x="17" y="34" width="7" height="14" rx="2" fill="#ff6b6b" stroke="#0d47a1" stroke-width="2"/><rect x="28.5" y="20" width="7" height="28" rx="2" fill="#4dabf7" stroke="#0d47a1" stroke-width="2"/><rect x="40" y="27" width="7" height="21" rx="2" fill="#51cf66" stroke="#0d47a1" stroke-width="2"/></svg>`
+};
+
+function preencherFundoMenu() {
+    const contentor = document.getElementById('fundo-svgs-quiz');
+    if (!contentor || typeof SVGS_CATEGORIA === 'undefined') return;
+
+    // 12 posições espalhadas à volta do centro para preencher todo o cartão
+    const posicoes = [
+        { top: '8%',  left: '6%',   size: 56, rot: -12, dur: 6.5, delay: 0 },
+        { top: '12%', left: '84%',  size: 52, rot: 10,  dur: 7.2, delay: 0.5 },
+        { top: '28%', left: '16%',  size: 46, rot: 8,   dur: 5.8, delay: 1.2 },
+        { top: '30%', left: '78%',  size: 48, rot: -8,  dur: 6.8, delay: 0.8 },
+        { top: '52%', left: '5%',   size: 58, rot: -15, dur: 7.5, delay: 1.8 },
+        { top: '54%', left: '88%',  size: 54, rot: 14,  dur: 6.2, delay: 0.3 },
+        { top: '76%', left: '12%',  size: 52, rot: 12,  dur: 7.0, delay: 2.1 },
+        { top: '78%', left: '82%',  size: 56, rot: -10, dur: 6.4, delay: 1.0 },
+        { top: '85%', left: '34%',  size: 44, rot: -6,  dur: 8.0, delay: 0.6 },
+        { top: '84%', left: '62%',  size: 44, rot: 9,   dur: 7.8, delay: 1.5 },
+        { top: '10%', left: '28%',  size: 42, rot: -10, dur: 6.9, delay: 2.4 },
+        { top: '10%', left: '68%',  size: 42, rot: 11,  dur: 7.1, delay: 0.9 }
+    ];
+
+    const chaves = Object.keys(SVGS_CATEGORIA);
+    if (chaves.length === 0) return;
+
+    contentor.innerHTML = '';
+
+    // Percorre as 12 posições e repete os 6 SVGs de forma equilibrada
+    posicoes.forEach((pos, i) => {
+        const cat = chaves[i % chaves.length];
+        const div = document.createElement('div');
+        div.className = 'svg-flutuante-bg';
+        div.style.top = pos.top;
+        div.style.left = pos.left;
+        div.style.width = `${pos.size}px`;
+        div.style.height = `${pos.size}px`;
+        div.style.setProperty('--rot-ini', `${pos.rot}deg`);
+        div.style.setProperty('--rot-fim', `${pos.rot + (pos.rot >= 0 ? -8 : 8)}deg`);
+        div.style.animationDuration = `${pos.dur}s`;
+        div.style.animationDelay = `${pos.delay}s`;
+        div.innerHTML = SVGS_CATEGORIA[cat];
+        contentor.appendChild(div);
+    });
+}
+
+// Chama ao carregar a página
+document.addEventListener('DOMContentLoaded', preencherFundoMenu);
 
 	/* ==========================================================================
 	   ESTADO DO JOGO
@@ -1484,10 +1597,12 @@
 		const area = document.getElementById('game-area');
 		if (!area) return;
 
-		// 1. CONSTRÓI O HTML DA IMAGEM SE ELA EXISTIR
-		let imgHTML = '';
+		// 1. CONSTRÓI O HTML VISUAL:
+		// - Se existir imagem específica, mantém o contentor com zoom + etiqueta da categoria
+		// - Se NÃO existir, injeta o SVG genérico da categoria
+		let visualHTML = '';
 		if (ronda.imagem) {
-			imgHTML = `
+			visualHTML = `
 				<div class="imagem-pergunta-container" onclick="abrirModalZoom('img/${ronda.imagem}')">
 					<img src="img/${ronda.imagem}" class="imagem-pergunta" alt="Ilustração da pergunta">
 					<button class="btn-zoom-badge" aria-label="Ampliar imagem">
@@ -1499,12 +1614,21 @@
 						</svg>
 					</button>
 				</div>
+				<span class="nome-categoria" style="margin-bottom: 6px;">${ronda.categoria}</span>
+			`;
+		} else {
+			const svgCategoria = SVGS_CATEGORIA[ronda.categoria] || SVGS_CATEGORIA["Números e MAB"];
+			visualHTML = `
+				<div class="badge-categoria-wrap">
+					<div class="icone-categoria">${svgCategoria}</div>
+					<span class="nome-categoria">${ronda.categoria}</span>
+				</div>
 			`;
 		}
 
-		// 2. INJETA A IMAGEM JUNTAMENTE COM A PERGUNTA E O MONSTRO
+		// 2. INJETA O BLOCO VISUAL JUNTAMENTE COM A PERGUNTA E O MONSTRO
 		area.innerHTML = `
-			${imgHTML}
+			${visualHTML}
 			<div class="pergunta-texto">${ronda.pergunta}</div>
 			<div class="opcoes-3-col" id="opcoes-container"></div>
 			<div class="boneco-container" id="boneco-feedback-container">

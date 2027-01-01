@@ -1076,10 +1076,113 @@
     </style>
 
 <style>
+/* Recorte para os ícones flutuantes não saírem do cartão branco */
+.cartao-jogo-container {
+    overflow: hidden;
+}
+
+.fundo-svgs-quiz {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 30px;
+}
+
+/* Mantém o globo e o botão sempre por cima dos ícones */
+#ecra-selecao .animacao-tutorial,
+#ecra-selecao .titulo-menu,
+#ecra-selecao .btn-nivel-novo {
+    position: relative;
+    z-index: 2;
+}
+
+.svg-flutuante-bg {
+    position: absolute;
+    opacity: 0.22; /* Subtil para não distrair do botão */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+    animation: flutuarSuaveBg ease-in-out infinite;
+}
+
+.svg-flutuante-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes flutuarSuaveBg {
+    0%, 100% {
+        transform: translateY(0px) rotate(var(--rot-ini, 0deg));
+    }
+    50% {
+        transform: translateY(-14px) rotate(var(--rot-fim, 8deg));
+    }
+}
+
+/* Em mobile ficam mais pequenos e discretos */
+@media (max-width: 600px) {
+    .svg-flutuante-bg {
+        opacity: 0.16;
+        transform: scale(0.75);
+    }
+}
+
+
   body {
     background-image: radial-gradient(rgba(13, 71, 161, 0.06) 2px, transparent 2px);
     background-size: 25px 25px;
   }
+  
+.badge-categoria-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    animation: fadeIn 0.4s ease;
+}
+
+.icone-categoria {
+    width: clamp(58px, 14vw, 82px);
+    height: clamp(58px, 14vw, 82px);
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.12));
+    animation: floatCategoria 3.5s ease-in-out infinite;
+}
+
+.icone-categoria svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.nome-categoria {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--azul-escuro);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2px 10px;
+    border-radius: 12px;
+    border: 1.5px solid #ced6e0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+@keyframes floatCategoria {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+}
+
+@media (max-width: 600px) {
+    .icone-categoria {
+        width: 56px;
+        height: 56px;
+    }
+    .pergunta-texto {
+        margin-top: 8px !important; /* Já não precisa de tanta margem no topo */
+    }
+}  
+  
 </style>
 </head>
 <body>
@@ -1113,7 +1216,7 @@
 
         <!-- ECRÃ DE SELEÇÃO -->
         <div id="ecra-selecao" class="ecra">
-            
+            <div class="fundo-svgs-quiz" id="fundo-svgs-quiz" aria-hidden="true"></div>
 
             <!-- ANIMAÇÃO DO LIVRO MÁGICO DE PORTUGUÊS -->
 			<div class="animacao-tutorial" style="padding: 0; background: none; border: 3px dashed var(--cor-pt); border-radius: 20px; box-shadow: none;">
@@ -1261,8 +1364,69 @@
 	<path d="M2 2 L12 12 M12 2 L2 12" stroke="var(--cor-pt,#ff4757)" stroke-width="3" stroke-linecap="round"/>
 	</svg>`;
 
-	const SVG_CERTO_BTN = `<img src="../../../SVG/certo.svg" class="icon-certo" alt="">`;
-	const SVG_ERRADO_BTN = `<img src="../../../SVG/errado.svg" class="icon-errado" alt="">`;
+	const SVG_CERTO_BTN = `<img src="../../../SVG/certo_2.svg" class="icon-certo" alt="">`;
+	const SVG_ERRADO_BTN = `<img src="../../../SVG/errado_2.svg" class="icon-errado" alt="">`;
+	
+	const SVGS_CATEGORIA = {
+    "Gramática": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#e7f5ff" stroke="#339af0" stroke-width="3"/><path d="M18 20h14v26H18a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3Z" fill="#fff" stroke="#0d47a1" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 20H32v26h14a3 3 0 0 0 3-3V23a3 3 0 0 0-3-3Z" fill="#fff" stroke="#0d47a1" stroke-width="2.5" stroke-linejoin="round"/><line x1="20" y1="27" x2="27" y2="27" stroke="#339af0" stroke-width="2.5" stroke-linecap="round"/><line x1="20" y1="33" x2="27" y2="33" stroke="#339af0" stroke-width="2.5" stroke-linecap="round"/><line x1="37" y1="27" x2="44" y2="27" stroke="#339af0" stroke-width="2.5" stroke-linecap="round"/><line x1="37" y1="33" x2="44" y2="33" stroke="#339af0" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+
+    "Vocabulário": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#fff9c4" stroke="#fbc531" stroke-width="3"/><path d="M16 20h32a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H28l-8 7v-7h-4a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3Z" fill="#fff" stroke="#e3c40d" stroke-width="3" stroke-linejoin="round"/><text x="32" y="36" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="14" fill="#0d47a1">ABC</text></svg>`,
+
+    "Sílabas": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#ebfbee" stroke="#51cf66" stroke-width="3"/><rect x="13" y="24" width="11" height="16" rx="3" fill="#51cf66" stroke="#2b8a3e" stroke-width="2.2"/><rect x="26.5" y="20" width="11" height="20" rx="3" fill="#fbc531" stroke="#b18500" stroke-width="2.2"/><rect x="40" y="24" width="11" height="16" rx="3" fill="#4dabf7" stroke="#0d47a1" stroke-width="2.2"/><circle cx="18.5" cy="32" r="2" fill="#fff"/><circle cx="32" cy="30" r="2" fill="#fff"/><circle cx="45.5" cy="32" r="2" fill="#fff"/></svg>`,
+
+    "Ortografia": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#fff0f6" stroke="#e04d8c" stroke-width="3"/><path d="M22 44l-2 6 6-2 18-18-4-4-18 18Z" fill="#fbc531" stroke="#0d47a1" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 26l4 4 3-3a2.8 2.8 0 0 0-4-4l-3 3Z" fill="#ff6b6b" stroke="#0d47a1" stroke-width="2.5" stroke-linejoin="round"/><line x1="20" y1="50" x2="23" y2="47" stroke="#0d47a1" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+
+    "Pontuação": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#f3f0ff" stroke="#a55eea" stroke-width="3"/><text x="23" y="42" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="30" fill="#a55eea">?</text><text x="41" y="42" text-anchor="middle" font-family="Roboto, sans-serif" font-weight="900" font-size="30" fill="#ff6b6b">!</text></svg>`,
+
+    "Fonética": `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#e6fcf5" stroke="#139ea3" stroke-width="3"/><path d="M18 28h8l10-8v24l-10-8h-8a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z" fill="#139ea3" stroke="#0d47a1" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 25a9 9 0 0 1 0 14" stroke="#0d47a1" stroke-width="3" stroke-linecap="round"/><path d="M46 20a15 15 0 0 1 0 24" stroke="#139ea3" stroke-width="3" stroke-linecap="round"/></svg>`
+};
+
+function preencherFundoMenu() {
+    const contentor = document.getElementById('fundo-svgs-quiz');
+    if (!contentor || typeof SVGS_CATEGORIA === 'undefined') return;
+
+    // 12 posições espalhadas à volta do centro para preencher todo o cartão
+    const posicoes = [
+        { top: '8%',  left: '6%',   size: 56, rot: -12, dur: 6.5, delay: 0 },
+        { top: '12%', left: '84%',  size: 52, rot: 10,  dur: 7.2, delay: 0.5 },
+        { top: '28%', left: '16%',  size: 46, rot: 8,   dur: 5.8, delay: 1.2 },
+        { top: '30%', left: '78%',  size: 48, rot: -8,  dur: 6.8, delay: 0.8 },
+        { top: '52%', left: '5%',   size: 58, rot: -15, dur: 7.5, delay: 1.8 },
+        { top: '54%', left: '88%',  size: 54, rot: 14,  dur: 6.2, delay: 0.3 },
+        { top: '76%', left: '12%',  size: 52, rot: 12,  dur: 7.0, delay: 2.1 },
+        { top: '78%', left: '82%',  size: 56, rot: -10, dur: 6.4, delay: 1.0 },
+        { top: '85%', left: '34%',  size: 44, rot: -6,  dur: 8.0, delay: 0.6 },
+        { top: '84%', left: '62%',  size: 44, rot: 9,   dur: 7.8, delay: 1.5 },
+        { top: '10%', left: '28%',  size: 42, rot: -10, dur: 6.9, delay: 2.4 },
+        { top: '10%', left: '68%',  size: 42, rot: 11,  dur: 7.1, delay: 0.9 }
+    ];
+
+    const chaves = Object.keys(SVGS_CATEGORIA);
+    if (chaves.length === 0) return;
+
+    contentor.innerHTML = '';
+
+    // Percorre as 12 posições e repete os 6 SVGs de forma equilibrada
+    posicoes.forEach((pos, i) => {
+        const cat = chaves[i % chaves.length];
+        const div = document.createElement('div');
+        div.className = 'svg-flutuante-bg';
+        div.style.top = pos.top;
+        div.style.left = pos.left;
+        div.style.width = `${pos.size}px`;
+        div.style.height = `${pos.size}px`;
+        div.style.setProperty('--rot-ini', `${pos.rot}deg`);
+        div.style.setProperty('--rot-fim', `${pos.rot + (pos.rot >= 0 ? -8 : 8)}deg`);
+        div.style.animationDuration = `${pos.dur}s`;
+        div.style.animationDelay = `${pos.delay}s`;
+        div.innerHTML = SVGS_CATEGORIA[cat];
+        contentor.appendChild(div);
+    });
+}
+
+// Chama ao carregar a página
+document.addEventListener('DOMContentLoaded', preencherFundoMenu);
+
 
 	/* ==========================================================================
 	   ESTADO DO JOGO
@@ -1446,8 +1610,13 @@ function atualizarPlacar() {
 		const area = document.getElementById('game-area');
 		if (!area) return;
 
-		// Reseta a área e reconstrói mantendo o Monstro de Feedback intacto
+		const svgCategoria = SVGS_CATEGORIA[ronda.categoria] || SVGS_CATEGORIA["O Planeta"];
+
 		area.innerHTML = `
+			<div class="badge-categoria-wrap">
+				<div class="icone-categoria">${svgCategoria}</div>
+				<span class="nome-categoria">${ronda.categoria}</span>
+			</div>
 			<div class="pergunta-texto">${ronda.pergunta}</div>
 			<div class="opcoes-3-col" id="opcoes-container"></div>
 			<div class="boneco-container" id="boneco-feedback-container">

@@ -77,7 +77,7 @@ const perguntasRevisaoMAT = [
         pergunta: "Que número está representado na imagem?", 
         opcoes: ["305", "350", "35"], 
         correta: "305", 
-        dica: "Observa as argolas nas Centenas, Dezenas e Unidades. Se não houver argolas, é zero!", 
+        dica: "Observa placas, barras e cubinhos!", 
         imagem: "mab_305.png" 
     },
     { 
@@ -154,10 +154,10 @@ const perguntasRevisaoMAT = [
     },
 	{ 
         categoria: "Multiplicação", 
-        pergunta: "4 X 8 =", 
+        pergunta: "4 x 8 =", 
         opcoes: ["26", "32", "36"], 
         correta: "32", 
-        dica: "O quádruplo calcula-se fazendo o número quatro vezes (8 + 8 + 8 + 8 =)." 
+        dica: "Calcula somando quatro vezes o número 8: 8 + 8 + 8 + 8." 
     },
     { 
         categoria: "Multiplicação", 
@@ -244,7 +244,7 @@ const perguntasRevisaoMAT = [
         pergunta: "350 + 150 =", 
         opcoes: ["500", "700", "600"], 
         correta: "500", 
-        dica: "Somas as centenas e depois a dezenas. (300 + 100) + (50 + 50)." 
+        dica: "Somas as centenas e depois as dezenas. (300 + 100) + (50 + 50)." 
     },
     { 
         categoria: "Cálculo Mental", 
@@ -496,7 +496,7 @@ const perguntasRevisaoMAT = [
         pergunta: "De acordo com o gráfico de barras, quantos alunos escolheram a <span class='destaque-texto'>maçã</span>?", 
         opcoes: ["8", "3", "5"], 
         correta: "8", 
-        dica: "Procura a barra que atinge a maior altura no gráfico.", 
+        dica: "Procura a barra da maçã e segue a linha horizontal até ao número no eixo vertical.", 
         imagem: "grafico_frutas.png" 
     },
     { 
