@@ -553,6 +553,27 @@
     height: 90px;
     object-fit: contain;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.15));
+    transform-origin: center bottom;
+}
+
+/* Ativa a animação apenas quando o ecrã de fim aparece */
+#ecra-fim .icon-svg-trofeu {
+    animation:
+        trofeuEntrada 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        trofeuFlutuar 2.2s ease-in-out 0.7s infinite;
+}
+
+@keyframes trofeuEntrada {
+    0%   { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+    60%  { transform: scale(1.18) rotate(8deg); opacity: 1; }
+    80%  { transform: scale(0.95) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes trofeuFlutuar {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25%      { transform: translateY(-6px) rotate(-3deg); }
+    75%      { transform: translateY(-6px) rotate(3deg); }
 }
 
 .msg-excelente {
@@ -824,7 +845,7 @@
             </div>
             <h2 class="end-title" id="end-title-text">Mestre do Cálculo!</h2>
             <div class="end-stats">
-                Dominaste as cascatas perfeitamente!<br>
+                <span id="end-msg-text">Dominaste as cascatas perfeitamente!</span><br>
                 Tiveste <strong id="final-erros" style="color:#ff4757">0</strong> <span id="final-erros-label">erros</span>.
             </div>
             <button class="btn-acao" onclick="reiniciarJogo()">
@@ -1224,9 +1245,18 @@ function atualizarPlacar() {
         document.getElementById('final-erros-label').textContent = errosTotais === 1 ? 'erro' : 'erros';
 
         const titulo = document.getElementById('end-title-text');
-        if (errosTotais === 0) titulo.textContent = "PERFEITO!";
-        else if (errosTotais <= 2) titulo.textContent = "EXCELENTE!";
-        else titulo.textContent = "MESTRE DO CÁLCULO!";
+        const msg = document.getElementById('end-msg-text');
+
+        if (errosTotais === 0) {
+            titulo.textContent = "PERFEITO!";
+            msg.textContent = "Nenhuma falha! Descobriste todos os cálculos à primeira!";
+        } else if (errosTotais <= 2) {
+            titulo.textContent = "EXCELENTE!";
+            msg.textContent = "Os teus cálculos ficaram quase perfeitos!";
+        } else {
+            titulo.textContent = "ARQUITETO DE ELITE!";
+            msg.textContent = "Bom esforço! Continua a treinar para melhorar os cálculos!";
+        }
 
         mostrarEcra('ecra-fim');
         tocarSom('vitoria');
